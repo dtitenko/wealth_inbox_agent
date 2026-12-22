@@ -37,5 +37,6 @@ class Statement(BaseModel):
     cash: float = Field(description="Closing cash balance in base currency")
     fees: float = Field(description="Total fees charged in the period, positive number, 0 if none")
     total: float | None = Field(
-        description="Stated total account value in base currency; null if the document states none"
+        description="Stated total account value in base currency. For a bank statement this is the stated "
+        "closing balance. Null if the document does not print it; never calculate it"
     )

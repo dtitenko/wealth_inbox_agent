@@ -1,7 +1,8 @@
 {
   "smoke": {
-    "classification_acc": 0.8,
-    "field_f1": 0.5,
+    "classification_acc": 0.95,
+    "field_f1": 0.97,
+    "zero_error_rate": 0.9,
     "cost_eur_p50": 0.01
   }
 }
