@@ -13,7 +13,7 @@ from wia.schema import DocType, Extraction, Holding, Statement
 TOL = 0.005 + 1e-9  # half a cent, plus float noise
 
 # A number standing alone: digits inside an ISIN or a word do not count.
-_NUMBER = re.compile(r"(?<![\w.,])-?\d[\d.,]*(?!\w)")
+NUMBER = re.compile(r"(?<![\w.,])-?\d[\d.,]*(?!\w)")
 _EN = re.compile(r"-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?")
 _NL = re.compile(r"-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?")
 
@@ -24,7 +24,7 @@ _MONTHS |= {"mrt": 3, "maa": 3, "mei": 5, "okt": 10}
 def numbers(text: str) -> list[float]:
     """Every number in the text. One that is valid in both notations (1.234) yields both readings."""
     out = []
-    for m in _NUMBER.finditer(text):
+    for m in NUMBER.finditer(text):
         token = m.group().rstrip(".,")
         if _EN.fullmatch(token):
             out.append(float(token.replace(",", "")))
@@ -68,9 +68,9 @@ def quote_holds(s: Statement, field: str, quote: str) -> bool:
     for h in s.holdings:
         if h.isin == field:
             found = numbers(quote)
-            return all(squash(t) in text for t in (h.isin, h.name, h.currency)) and all(
-                _has(v, found) for v in (h.quantity, h.price, h.value)
-            )
+            # Every supported layout prints quantity before price. Swapping them passes quantity * price = value.
+            ordered = any(_has(h.quantity, [n]) and _has(h.price, found[i + 1 :]) for i, n in enumerate(found))
+            return ordered and _has(h.value, found) and all(squash(t) in text for t in (h.isin, h.name, h.currency))
     if field in ("period_start", "period_end"):
         return getattr(s, field) in dates(quote)
     if field == "fees":  # printed as a debit on some statements

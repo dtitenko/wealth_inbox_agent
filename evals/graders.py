@@ -4,7 +4,9 @@ import statistics
 from datetime import date
 from enum import Enum
 
-from wia.schema import Statement
+from wia.extract.locate import Box
+from wia.extract.validate import quote_holds, required_fields
+from wia.schema import DocType, Extraction, Statement
 
 NUM_TOL = 0.005  # absolute: half a cent, or half a unit in the 4th-decimal quantity
 
@@ -63,6 +65,18 @@ def score_doc(truth: Statement, pred: Statement | None) -> dict:
     }
 
 
+def pointer_scores(truth: Statement, pred: Extraction, boxes: list[Box | None]) -> tuple[int, int]:
+    """(fields whose quote holds the true value and was found on the page, printed fields)."""
+    fields = required_fields(truth)
+    if truth.doc_type == DocType.bank_statement and truth.total is None:
+        fields.remove("cash")  # no closing balance printed, so there is nothing to point to
+    ok = sum(
+        any(s.field == f and box and quote_holds(truth, f, s.quote) for s, box in zip(pred.sources, boxes, strict=True))
+        for f in fields
+    )
+    return ok, len(fields)
+
+
 def _p(values: list[float], q: float) -> float:
     if not values:
         return float("nan")
@@ -72,11 +86,15 @@ def _p(values: list[float], q: float) -> float:
 
 
 def aggregate(rows: list[dict]) -> dict:
-    """rows: score_doc() output plus cost_eur and latency_s."""
+    """rows: score_doc() output plus cost_eur and latency_s; pipeline rows also have flagged and pointers."""
     tp, fp, fn = (sum(r[k] for r in rows) for k in ("tp", "fp", "fn"))
     prec = tp / (tp + fp) if tp + fp else 0.0
     rec = tp / (tp + fn) if tp + fn else 0.0
     n = len(rows)
+    flagged = [r["flagged"] for r in rows if "flagged" in r]
+    flagged_correct = [r["flagged"] for r in rows if "flagged" in r and r["zero_errors"]]
+    pointers = [r["pointers"] for r in rows if "pointers" in r]
+    pointed, printed = (sum(p[i] for p in pointers) for i in (0, 1))
     return {
         "n": n,
         "classification_acc": sum(r["class_ok"] for r in rows) / n if n else 0.0,
@@ -86,4 +104,7 @@ def aggregate(rows: list[dict]) -> dict:
         "zero_error_rate": sum(r["zero_errors"] for r in rows) / n if n else 0.0,
         "cost_eur_p50": _p([r["cost_eur"] for r in rows], 0.5),
         "latency_s_p95": _p([r["latency_s"] for r in rows], 0.95),
+        "review_rate": sum(flagged) / len(flagged) if flagged else None,
+        "false_flag_rate": sum(flagged_correct) / len(flagged_correct) if flagged_correct else None,
+        "pointer_rate": pointed / printed if printed else None,
     }
