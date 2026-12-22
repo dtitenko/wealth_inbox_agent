@@ -1,0 +1,93 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "82621761",
+  "currency": "EUR",
+  "period_start": "2025-11-01",
+  "period_end": "2025-11-30",
+  "holdings": [
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 254.0,
+      "price": 64.04,
+      "value": 16266.16,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 337.0,
+      "price": 205.63,
+      "value": 69297.31,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 370.0,
+      "price": 38.8,
+      "value": 14356.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 320.6231,
+      "price": 27.78,
+      "value": 8906.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 380.0,
+      "price": 331.12,
+      "value": 125825.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 242.0,
+      "price": 426.55,
+      "value": 103225.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 375.0,
+      "price": 347.48,
+      "value": 130305.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 243.6321,
+      "price": 33.65,
+      "value": 8198.22,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 87.0,
+      "price": 172.8,
+      "value": 15033.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 368.3383,
+      "price": 276.19,
+      "value": 101731.36,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 2912.03,
+  "fees": 6.22,
+  "total": 596057.29
+}

@@ -1,0 +1,93 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "21408986",
+  "currency": "EUR",
+  "period_start": "2025-03-01",
+  "period_end": "2025-03-31",
+  "holdings": [
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 197.0,
+      "price": 434.7,
+      "value": 85635.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 358.0,
+      "price": 313.7,
+      "value": 112304.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 233.7586,
+      "price": 200.3,
+      "value": 46821.85,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 14.0,
+      "price": 260.46,
+      "value": 3646.44,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 335.0,
+      "price": 294.29,
+      "value": 98587.15,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 377.0,
+      "price": 338.12,
+      "value": 127471.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 225.0,
+      "price": 193.79,
+      "value": 43602.75,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 282.1492,
+      "price": 380.38,
+      "value": 107323.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 129.0,
+      "price": 393.46,
+      "value": 50756.34,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 321.0,
+      "price": 148.26,
+      "value": 47591.46,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 20955.46,
+  "fees": 2.47,
+  "total": 744697.1
+}

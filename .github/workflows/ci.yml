@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model for the full 200-document eval
+        type: choice
+        options: [claude-haiku-5-5, claude-opus-5-5, claude-sonnet-5-5]
+        default: claude-haiku-5-5
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Truth data regenerates identically from the seed
+        run: |
+          python -m evals.synth.generate --truth-only
+          git diff --exit-code -- evals/data/synthetic
+
+  eval-smoke:
+    if: github.event_name == 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e .
+      - run: python -m evals.run --model claude-haiku-5-5 --subset smoke --name ci-smoke --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-smoke, path: "evals/results/ci-smoke.*" }
+
+  eval-full:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -e .
+      - run: python -m evals.run --model ${{ inputs.model }} --subset full --name ci-full-${{ inputs.model }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-full, path: "evals/results/ci-full-*" }

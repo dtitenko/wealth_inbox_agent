@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "65887092",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 21.7982,
+      "price": 207.7,
+      "value": 4527.49,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 245.0,
+      "price": 72.71,
+      "value": 17813.95,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 168.0165,
+      "price": 243.14,
+      "value": 40851.53,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 212.0,
+      "price": 11.03,
+      "value": 2338.36,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 23988.67,
+  "fees": 0.0,
+  "total": 89520.0
+}

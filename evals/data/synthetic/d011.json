@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL46 INGB 0432930119",
+  "currency": "EUR",
+  "period_start": "2026-04-01",
+  "period_end": "2026-04-30",
+  "holdings": [],
+  "cash": 4681.11,
+  "fees": 1.87,
+  "total": 4681.11
+}

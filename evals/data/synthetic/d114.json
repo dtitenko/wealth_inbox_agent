@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "39730858",
+  "currency": "EUR",
+  "period_start": "2025-05-01",
+  "period_end": "2025-05-31",
+  "holdings": [
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 320.0,
+      "price": 68.9,
+      "value": 22048.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 346.0,
+      "price": 16.21,
+      "value": 5608.66,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 49.0,
+      "price": 231.13,
+      "value": 11325.37,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 268.0,
+      "price": 382.53,
+      "value": 102518.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 82.0,
+      "price": 192.9,
+      "value": 15817.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 284.0,
+      "price": 187.65,
+      "value": 53292.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 252.0,
+      "price": 317.17,
+      "value": 79926.84,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8187.52,
+  "fees": 5.38,
+  "total": 298724.83
+}

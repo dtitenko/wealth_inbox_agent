@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "22015288",
+  "currency": "EUR",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 287.0,
+      "price": 73.65,
+      "value": 21137.55,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 372.0,
+      "price": 273.5,
+      "value": 101742.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 248.0,
+      "price": 334.68,
+      "value": 83000.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 32.6318,
+      "price": 13.2,
+      "value": 430.74,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 277.0,
+      "price": 263.84,
+      "value": 73083.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 82.0,
+      "price": 61.58,
+      "value": 5049.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 178.0,
+      "price": 146.43,
+      "value": 26064.54,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 11761.62,
+  "fees": 7.78,
+  "total": 322270.33
+}

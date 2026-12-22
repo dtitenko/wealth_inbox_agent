@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL98 INGB 0925125336",
+  "currency": "EUR",
+  "period_start": "2025-02-01",
+  "period_end": "2025-02-28",
+  "holdings": [],
+  "cash": 11028.57,
+  "fees": 4.16,
+  "total": 11028.57
+}

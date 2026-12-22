@@ -1,0 +1,93 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "6700865",
+  "currency": "EUR",
+  "period_start": "2025-08-01",
+  "period_end": "2025-08-31",
+  "holdings": [
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 23.0,
+      "price": 275.23,
+      "value": 6330.29,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 218.0,
+      "price": 420.99,
+      "value": 91775.82,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 328.9438,
+      "price": 366.09,
+      "value": 120423.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 99.0,
+      "price": 266.99,
+      "value": 26432.01,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 1.0,
+      "price": 253.64,
+      "value": 253.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 314.6026,
+      "price": 413.19,
+      "value": 129990.65,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 26.0,
+      "price": 328.29,
+      "value": 8535.54,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 121.0,
+      "price": 222.31,
+      "value": 26899.51,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 45.0,
+      "price": 82.43,
+      "value": 3709.35,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 363.0,
+      "price": 58.14,
+      "value": 21104.82,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 18675.12,
+  "fees": 1.56,
+  "total": 454129.79
+}

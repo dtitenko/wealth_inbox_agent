@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "52787443",
+  "currency": "EUR",
+  "period_start": "2026-04-01",
+  "period_end": "2026-04-30",
+  "holdings": [
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 204.0,
+      "price": 314.24,
+      "value": 64104.96,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 329.0,
+      "price": 166.72,
+      "value": 54850.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 87.8346,
+      "price": 339.34,
+      "value": 29805.79,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 285.8623,
+      "price": 49.59,
+      "value": 14175.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 182.0,
+      "price": 131.85,
+      "value": 23996.7,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 4850.2,
+  "fees": 1.45,
+  "total": 191784.44
+}

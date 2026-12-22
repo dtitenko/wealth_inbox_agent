@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "38467827",
+  "currency": "EUR",
+  "period_start": "2025-07-01",
+  "period_end": "2025-07-31",
+  "holdings": [
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 254.0,
+      "price": 46.13,
+      "value": 11717.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 105.0,
+      "price": 153.8,
+      "value": 16149.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 254.0,
+      "price": 294.93,
+      "value": 74912.22,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 293.0,
+      "price": 362.08,
+      "value": 106089.44,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 494.77,
+  "fees": 4.09,
+  "total": null
+}

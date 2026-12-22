@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "62174316",
+  "currency": "EUR",
+  "period_start": "2025-06-01",
+  "period_end": "2025-06-30",
+  "holdings": [
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 400.0,
+      "price": 31.23,
+      "value": 12492.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 334.5437,
+      "price": 180.32,
+      "value": 60324.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 226.0,
+      "price": 379.78,
+      "value": 85830.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 222.0,
+      "price": 299.42,
+      "value": 66471.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 350.0,
+      "price": 407.93,
+      "value": 142775.5,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 18514.29,
+  "fees": 0.0,
+  "total": 386408.23
+}

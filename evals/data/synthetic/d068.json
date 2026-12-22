@@ -1,0 +1,93 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "9751115",
+  "currency": "EUR",
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 167.0,
+      "price": 355.87,
+      "value": 59430.29,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 333.0,
+      "price": 442.94,
+      "value": 147499.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 360.0,
+      "price": 60.05,
+      "value": 21618.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 305.7563,
+      "price": 354.79,
+      "value": 108479.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 54.9979,
+      "price": 298.33,
+      "value": 16407.52,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 159.0559,
+      "price": 100.02,
+      "value": 15908.77,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 315.0,
+      "price": 390.28,
+      "value": 122938.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 375.8374,
+      "price": 445.36,
+      "value": 167382.94,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 93.0,
+      "price": 123.58,
+      "value": 11492.94,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 365.0,
+      "price": 136.88,
+      "value": 49961.2,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 15195.92,
+  "fees": 7.84,
+  "total": 736314.08
+}

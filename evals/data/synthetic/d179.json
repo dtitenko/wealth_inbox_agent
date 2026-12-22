@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL22 INGB 0743620735",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [],
+  "cash": 16224.44,
+  "fees": 3.99,
+  "total": 16224.44
+}

@@ -1,0 +1,85 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "4642579",
+  "currency": "EUR",
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "holdings": [
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 302.0,
+      "price": 273.46,
+      "value": 82584.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 178.0,
+      "price": 17.6,
+      "value": 3132.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 131.0,
+      "price": 239.5,
+      "value": 31374.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 149.0,
+      "price": 30.92,
+      "value": 4607.08,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 261.0,
+      "price": 214.13,
+      "value": 55887.93,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 167.0,
+      "price": 309.38,
+      "value": 51666.46,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 211.0,
+      "price": 287.19,
+      "value": 60597.09,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 145.7684,
+      "price": 63.76,
+      "value": 9294.19,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 55.0,
+      "price": 107.02,
+      "value": 5886.1,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 7893.27,
+  "fees": 4.31,
+  "total": 312924.34
+}

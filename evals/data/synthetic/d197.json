@@ -1,0 +1,85 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "34904185",
+  "currency": "EUR",
+  "period_start": "2025-06-01",
+  "period_end": "2025-06-30",
+  "holdings": [
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 116.0,
+      "price": 12.55,
+      "value": 1455.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 307.0,
+      "price": 398.05,
+      "value": 122201.35,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 177.0,
+      "price": 209.81,
+      "value": 37136.37,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 53.4125,
+      "price": 428.13,
+      "value": 22867.49,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 399.0,
+      "price": 83.32,
+      "value": 33244.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 364.0,
+      "price": 173.42,
+      "value": 63124.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 329.0,
+      "price": 424.19,
+      "value": 139558.51,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 399.0,
+      "price": 447.79,
+      "value": 178668.21,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 15.0,
+      "price": 294.25,
+      "value": 4413.75,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 4191.72,
+  "fees": 0.0,
+  "total": 606862.76
+}

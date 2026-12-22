@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL25 INGB 0419800143",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [],
+  "cash": 5538.22,
+  "fees": 3.65,
+  "total": 5538.22
+}

@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "76833178",
+  "currency": "EUR",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "holdings": [
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 115.0,
+      "price": 383.72,
+      "value": 44127.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 397.0,
+      "price": 233.04,
+      "value": 92516.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 129.0,
+      "price": 268.19,
+      "value": 34596.51,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 259.0,
+      "price": 161.5,
+      "value": 41828.5,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 11908.28,
+  "fees": 9.14,
+  "total": 224977.97
+}

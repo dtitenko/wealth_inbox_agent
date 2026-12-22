@@ -1,0 +1,85 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "5539337",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 244.0,
+      "price": 103.25,
+      "value": 25193.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 10.8112,
+      "price": 207.86,
+      "value": 2247.22,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 365.0,
+      "price": 331.82,
+      "value": 121114.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 178.0,
+      "price": 20.3,
+      "value": 3613.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 117.0,
+      "price": 93.92,
+      "value": 10988.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 126.0,
+      "price": 30.85,
+      "value": 3887.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 246.0,
+      "price": 448.47,
+      "value": 110323.62,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 359.0,
+      "price": 367.99,
+      "value": 132108.41,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 119.0,
+      "price": 367.15,
+      "value": 43690.85,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16932.07,
+  "fees": 13.93,
+  "total": 470098.61
+}

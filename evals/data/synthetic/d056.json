@@ -1,0 +1,61 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "1783263",
+  "currency": "EUR",
+  "period_start": "2025-11-01",
+  "period_end": "2025-11-30",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 142.0,
+      "price": 417.18,
+      "value": 59239.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 299.0,
+      "price": 311.58,
+      "value": 93162.42,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 323.9714,
+      "price": 162.22,
+      "value": 52554.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 159.0,
+      "price": 221.02,
+      "value": 35142.18,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 12.0,
+      "price": 305.03,
+      "value": 3660.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 164.0,
+      "price": 316.08,
+      "value": 51837.12,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 20658.32,
+  "fees": 6.36,
+  "total": 316254.6
+}

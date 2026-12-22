@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "12625424",
+  "currency": "EUR",
+  "period_start": "2025-07-01",
+  "period_end": "2025-07-31",
+  "holdings": [
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 44.0,
+      "price": 110.76,
+      "value": 4873.44,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 174.0,
+      "price": 290.96,
+      "value": 50627.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 100.0,
+      "price": 51.75,
+      "value": 5175.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 174.6017,
+      "price": 279.58,
+      "value": 48815.14,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 141.0,
+      "price": 366.59,
+      "value": 51689.19,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 1189.74,
+  "fees": 11.8,
+  "total": 162369.55
+}

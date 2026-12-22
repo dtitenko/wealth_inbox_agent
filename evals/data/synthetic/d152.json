@@ -1,0 +1,69 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "9943689",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 289.6548,
+      "price": 267.49,
+      "value": 77479.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 356.0,
+      "price": 138.92,
+      "value": 49455.52,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 97.0,
+      "price": 440.38,
+      "value": 42716.86,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 183.2054,
+      "price": 448.41,
+      "value": 82151.13,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 151.0,
+      "price": 47.58,
+      "value": 7184.58,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 53.9803,
+      "price": 327.55,
+      "value": 17681.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 169.0,
+      "price": 105.58,
+      "value": 17843.02,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 24715.78,
+  "fees": 0.0,
+  "total": 319227.9
+}

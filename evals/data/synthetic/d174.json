@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "24918991",
+  "currency": "EUR",
+  "period_start": "2025-02-01",
+  "period_end": "2025-02-28",
+  "holdings": [
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 249.0,
+      "price": 70.08,
+      "value": 17449.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 297.0,
+      "price": 268.2,
+      "value": 79655.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 203.0184,
+      "price": 225.97,
+      "value": 45876.07,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 233.0,
+      "price": 79.31,
+      "value": 18479.23,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14150.12,
+  "fees": 7.12,
+  "total": 175610.74
+}

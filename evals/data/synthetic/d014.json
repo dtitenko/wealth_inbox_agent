@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "84013214",
+  "currency": "EUR",
+  "period_start": "2025-02-01",
+  "period_end": "2025-02-28",
+  "holdings": [
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 60.0,
+      "price": 229.89,
+      "value": 13793.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 170.0,
+      "price": 8.06,
+      "value": 1370.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 58.1621,
+      "price": 146.78,
+      "value": 8537.03,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 7640.63,
+  "fees": 5.79,
+  "total": 31341.26
+}

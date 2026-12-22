@@ -1,0 +1,77 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "16364282",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 15.0,
+      "price": 130.32,
+      "value": 1954.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 241.0,
+      "price": 176.64,
+      "value": 42570.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 186.8893,
+      "price": 324.69,
+      "value": 60681.09,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 214.0,
+      "price": 248.52,
+      "value": 53183.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 201.0,
+      "price": 26.56,
+      "value": 5338.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 216.0,
+      "price": 192.83,
+      "value": 41651.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 309.0,
+      "price": 155.78,
+      "value": 48136.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 157.0,
+      "price": 433.03,
+      "value": 67985.71,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 3120.89,
+  "fees": 4.74,
+  "total": 324621.87
+}

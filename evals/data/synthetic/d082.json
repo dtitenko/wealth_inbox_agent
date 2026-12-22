@@ -1,0 +1,93 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "23283873",
+  "currency": "EUR",
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "holdings": [
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 269.0,
+      "price": 312.73,
+      "value": 84124.37,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 10.7925,
+      "price": 235.72,
+      "value": 2544.01,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 24.0,
+      "price": 155.82,
+      "value": 3739.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 40.0,
+      "price": 414.91,
+      "value": 16596.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 274.0,
+      "price": 443.44,
+      "value": 121502.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 254.0,
+      "price": 57.18,
+      "value": 14523.72,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 6.482,
+      "price": 66.43,
+      "value": 430.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 289.0,
+      "price": 175.03,
+      "value": 50583.67,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 218.0,
+      "price": 85.87,
+      "value": 18719.66,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 392.0,
+      "price": 149.86,
+      "value": 58745.12,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 5362.46,
+  "fees": 3.83,
+  "total": 376872.25
+}

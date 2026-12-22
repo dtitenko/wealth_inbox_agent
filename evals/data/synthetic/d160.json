@@ -1,0 +1,37 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "4802766",
+  "currency": "EUR",
+  "period_start": "2025-09-01",
+  "period_end": "2025-09-30",
+  "holdings": [
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 126.0,
+      "price": 130.71,
+      "value": 16469.46,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 329.1655,
+      "price": 19.38,
+      "value": 6379.23,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 110.0,
+      "price": 151.21,
+      "value": 16633.1,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 5806.36,
+  "fees": 13.11,
+  "total": 45288.15
+}

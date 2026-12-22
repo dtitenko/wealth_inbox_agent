@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "67078554",
+  "currency": "EUR",
+  "period_start": "2025-09-01",
+  "period_end": "2025-09-30",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 294.0,
+      "price": 385.18,
+      "value": 113242.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 9.0,
+      "price": 431.0,
+      "value": 3879.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 11.0,
+      "price": 81.02,
+      "value": 891.22,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 129.6727,
+      "price": 366.85,
+      "value": 47570.43,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 147.7526,
+      "price": 209.02,
+      "value": 30883.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 88.566,
+      "price": 368.23,
+      "value": 32612.66,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 315.0,
+      "price": 241.81,
+      "value": 76170.15,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 23021.38,
+  "fees": 1.56,
+  "total": null
+}

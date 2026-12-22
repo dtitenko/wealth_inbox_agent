@@ -1,0 +1,69 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "3043284",
+  "currency": "EUR",
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 151.0,
+      "price": 190.78,
+      "value": 28807.78,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 128.9408,
+      "price": 16.49,
+      "value": 2126.23,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 246.0,
+      "price": 92.94,
+      "value": 22863.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 377.0,
+      "price": 319.4,
+      "value": 120413.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 139.0,
+      "price": 201.49,
+      "value": 28007.11,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 232.5877,
+      "price": 421.04,
+      "value": 97928.73,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 40.0,
+      "price": 358.86,
+      "value": 14354.4,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 23429.78,
+  "fees": 0.7,
+  "total": 337931.07
+}

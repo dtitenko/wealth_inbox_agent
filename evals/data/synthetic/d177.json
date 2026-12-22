@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "87821969",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 102.4171,
+      "price": 433.08,
+      "value": 44354.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 198.8211,
+      "price": 22.77,
+      "value": 4527.16,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 264.0,
+      "price": 37.97,
+      "value": 10024.08,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8983.16,
+  "fees": 0.0,
+  "total": 67889.2
+}

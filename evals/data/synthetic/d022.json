@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "71349086",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 96.6383,
+      "price": 202.69,
+      "value": 19587.62,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 392.0,
+      "price": 133.05,
+      "value": 52155.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 197.0,
+      "price": 269.03,
+      "value": 52998.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 60.0,
+      "price": 154.27,
+      "value": 9256.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 342.0,
+      "price": 383.33,
+      "value": 131098.86,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 48.0,
+      "price": 157.16,
+      "value": 7543.68,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16079.99,
+  "fees": 6.26,
+  "total": 288720.86
+}

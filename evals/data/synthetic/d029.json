@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "75401814",
+  "currency": "EUR",
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "holdings": [
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 90.2501,
+      "price": 259.17,
+      "value": 23390.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 191.0,
+      "price": 338.16,
+      "value": 64588.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 127.2049,
+      "price": 402.68,
+      "value": 51222.87,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14640.55,
+  "fees": 0.0,
+  "total": null
+}

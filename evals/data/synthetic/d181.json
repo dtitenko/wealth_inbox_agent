@@ -1,0 +1,77 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "50715194",
+  "currency": "EUR",
+  "period_start": "2025-07-01",
+  "period_end": "2025-07-31",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 129.2925,
+      "price": 315.34,
+      "value": 40771.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 317.0,
+      "price": 419.25,
+      "value": 132902.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 17.0,
+      "price": 250.07,
+      "value": 4251.19,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 205.0,
+      "price": 214.09,
+      "value": 43888.45,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 184.8271,
+      "price": 211.93,
+      "value": 39170.41,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 363.0,
+      "price": 175.1,
+      "value": 63561.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 13.0,
+      "price": 286.77,
+      "value": 3728.01,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 332.3555,
+      "price": 243.99,
+      "value": 81091.42,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8338.87,
+  "fees": 7.3,
+  "total": 417703.0
+}

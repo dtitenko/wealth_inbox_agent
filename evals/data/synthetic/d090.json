@@ -1,0 +1,77 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "38192144",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 291.9624,
+      "price": 424.61,
+      "value": 123970.15,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 74.0,
+      "price": 328.45,
+      "value": 24305.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 156.0,
+      "price": 205.06,
+      "value": 31989.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 24.606,
+      "price": 440.13,
+      "value": 10829.84,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 223.0,
+      "price": 110.1,
+      "value": 24552.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 234.1984,
+      "price": 170.37,
+      "value": 39900.38,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 260.0,
+      "price": 423.54,
+      "value": 110120.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 390.0,
+      "price": 10.97,
+      "value": 4278.3,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 23867.82,
+  "fees": 6.6,
+  "total": 393813.85
+}

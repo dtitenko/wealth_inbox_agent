@@ -1,0 +1,69 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "5370647",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 169.9896,
+      "price": 46.12,
+      "value": 7839.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 124.1357,
+      "price": 149.1,
+      "value": 18508.63,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 369.0,
+      "price": 28.76,
+      "value": 10612.44,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 108.0,
+      "price": 168.44,
+      "value": 18191.52,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 32.0,
+      "price": 322.97,
+      "value": 10335.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 363.0,
+      "price": 18.06,
+      "value": 6555.78,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 255.666,
+      "price": 207.41,
+      "value": 53027.69,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 1858.16,
+  "fees": 14.74,
+  "total": 126929.18
+}

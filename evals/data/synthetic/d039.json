@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL69 INGB 0410963633",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [],
+  "cash": 20495.2,
+  "fees": 4.18,
+  "total": 20495.2
+}

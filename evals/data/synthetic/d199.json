@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL70 INGB 0598250497",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [],
+  "cash": 3092.1,
+  "fees": 2.75,
+  "total": 3092.1
+}

@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL57 INGB 0320407233",
+  "currency": "EUR",
+  "period_start": "2025-02-01",
+  "period_end": "2025-02-28",
+  "holdings": [],
+  "cash": 16915.26,
+  "fees": 4.02,
+  "total": 16915.26
+}

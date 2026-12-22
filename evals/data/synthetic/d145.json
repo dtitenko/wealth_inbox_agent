@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "83669312",
+  "currency": "EUR",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 315.0,
+      "price": 76.88,
+      "value": 24217.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 360.0,
+      "price": 109.85,
+      "value": 39546.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 221.1754,
+      "price": 45.33,
+      "value": 10025.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 198.0,
+      "price": 350.34,
+      "value": 69367.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 371.0,
+      "price": 243.42,
+      "value": 90308.82,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 180.5887,
+      "price": 256.5,
+      "value": 46321.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 315.0,
+      "price": 41.37,
+      "value": 13031.55,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 18457.7,
+  "fees": 14.05,
+  "total": 311275.47
+}

@@ -1,0 +1,7 @@
+{
+  "smoke": {
+    "classification_acc": 0.8,
+    "field_f1": 0.5,
+    "cost_eur_p50": 0.01
+  }
+}

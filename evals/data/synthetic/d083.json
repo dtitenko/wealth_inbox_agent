@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL32 INGB 0500588615",
+  "currency": "EUR",
+  "period_start": "2026-07-01",
+  "period_end": "2026-07-31",
+  "holdings": [],
+  "cash": 13292.75,
+  "fees": 2.32,
+  "total": 13292.75
+}

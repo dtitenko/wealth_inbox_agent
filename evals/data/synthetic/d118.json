@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "76964335",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 252.0,
+      "price": 313.05,
+      "value": 78888.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 30.0,
+      "price": 395.29,
+      "value": 11858.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 377.0,
+      "price": 128.51,
+      "value": 48448.27,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 273.0,
+      "price": 235.84,
+      "value": 64384.32,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 15919.67,
+  "fees": 5.85,
+  "total": 219499.56
+}

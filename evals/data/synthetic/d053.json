@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "99345378",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 336.2348,
+      "price": 57.37,
+      "value": 19289.79,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 325.5042,
+      "price": 365.64,
+      "value": 119017.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 127.0,
+      "price": 90.86,
+      "value": 11539.22,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 17305.13,
+  "fees": 0.0,
+  "total": null
+}

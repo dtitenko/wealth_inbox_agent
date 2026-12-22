@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "34319325",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 1.3167,
+      "price": 8.35,
+      "value": 10.99,
+      "currency": "USD"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 240.6471,
+      "price": 418.23,
+      "value": 100645.84,
+      "currency": "USD"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 100.0,
+      "price": 383.52,
+      "value": 38352.0,
+      "currency": "USD"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 63.9712,
+      "price": 214.73,
+      "value": 13736.54,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 75.0,
+      "price": 415.35,
+      "value": 31151.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 90.0,
+      "price": 157.32,
+      "value": 14158.8,
+      "currency": "GBP"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 107.0,
+      "price": 43.23,
+      "value": 4625.61,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 23343.27,
+  "fees": 2.69,
+  "total": 210642.86
+}

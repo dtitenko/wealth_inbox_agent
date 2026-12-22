@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL38 INGB 0563291093",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [],
+  "cash": 16148.61,
+  "fees": 3.93,
+  "total": 16148.61
+}

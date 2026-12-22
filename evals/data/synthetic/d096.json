@@ -1,0 +1,85 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "1073437",
+  "currency": "EUR",
+  "period_start": "2025-10-01",
+  "period_end": "2025-10-31",
+  "holdings": [
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 388.0,
+      "price": 152.09,
+      "value": 59010.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 140.4641,
+      "price": 152.97,
+      "value": 21486.79,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 251.0,
+      "price": 278.53,
+      "value": 69911.03,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 195.0,
+      "price": 228.04,
+      "value": 44467.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 185.0,
+      "price": 121.7,
+      "value": 22514.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 191.0,
+      "price": 395.93,
+      "value": 75622.63,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 172.1456,
+      "price": 349.91,
+      "value": 60235.47,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 38.0,
+      "price": 13.29,
+      "value": 505.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 258.0,
+      "price": 55.85,
+      "value": 14409.3,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 2341.01,
+  "fees": 7.88,
+  "total": null
+}

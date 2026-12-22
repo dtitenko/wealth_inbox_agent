@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "97175442",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 365.1262,
+      "price": 253.3,
+      "value": 92486.47,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 372.0,
+      "price": 269.84,
+      "value": 100380.48,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 43.0,
+      "price": 231.54,
+      "value": 9956.22,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14989.78,
+  "fees": 5.97,
+  "total": 217812.95
+}

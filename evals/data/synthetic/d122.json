@@ -1,0 +1,85 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "30745692",
+  "currency": "EUR",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "holdings": [
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 172.0693,
+      "price": 40.6,
+      "value": 6986.01,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 320.8605,
+      "price": 321.91,
+      "value": 103288.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 49.0,
+      "price": 220.25,
+      "value": 10792.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 374.0,
+      "price": 337.23,
+      "value": 126124.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 61.5575,
+      "price": 201.2,
+      "value": 12385.37,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 381.0,
+      "price": 294.59,
+      "value": 112238.79,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 65.0509,
+      "price": 84.42,
+      "value": 5491.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 343.0,
+      "price": 445.09,
+      "value": 152665.87,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 7.0,
+      "price": 105.66,
+      "value": 739.62,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 22239.59,
+  "fees": 2.86,
+  "total": 552951.32
+}

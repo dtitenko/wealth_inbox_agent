@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL31 INGB 0193082426",
+  "currency": "EUR",
+  "period_start": "2025-03-01",
+  "period_end": "2025-03-31",
+  "holdings": [],
+  "cash": 815.29,
+  "fees": 1.88,
+  "total": 815.29
+}

@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "80433479",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 353.0,
+      "price": 444.4,
+      "value": 156873.2,
+      "currency": "USD"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 234.0,
+      "price": 300.23,
+      "value": 70253.82,
+      "currency": "USD"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 54.0,
+      "price": 271.6,
+      "value": 14666.4,
+      "currency": "USD"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 385.0,
+      "price": 291.83,
+      "value": 112354.55,
+      "currency": "GBP"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 273.4621,
+      "price": 213.8,
+      "value": 58466.2,
+      "currency": "USD"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 370.9694,
+      "price": 207.76,
+      "value": 77072.6,
+      "currency": "GBP"
+    }
+  ],
+  "cash": 22978.47,
+  "fees": 0.0,
+  "total": 523578.01
+}

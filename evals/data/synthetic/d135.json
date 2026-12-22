@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL12 INGB 0323134159",
+  "currency": "EUR",
+  "period_start": "2026-01-01",
+  "period_end": "2026-01-31",
+  "holdings": [],
+  "cash": 4785.86,
+  "fees": 3.59,
+  "total": 4785.86
+}

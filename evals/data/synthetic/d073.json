@@ -1,0 +1,93 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "57941593",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 332.0,
+      "price": 174.95,
+      "value": 58083.4,
+      "currency": "USD"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 375.0,
+      "price": 154.45,
+      "value": 57918.75,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 373.0,
+      "price": 182.69,
+      "value": 68143.37,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 274.8402,
+      "price": 244.19,
+      "value": 67113.23,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 198.8621,
+      "price": 304.32,
+      "value": 60517.71,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 256.0,
+      "price": 400.13,
+      "value": 102433.28,
+      "currency": "GBP"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 130.5699,
+      "price": 418.34,
+      "value": 54622.61,
+      "currency": "GBP"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 85.0,
+      "price": 9.93,
+      "value": 844.05,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 255.0,
+      "price": 82.49,
+      "value": 21034.95,
+      "currency": "GBP"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 384.0,
+      "price": 116.78,
+      "value": 44843.52,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 2508.26,
+  "fees": 6.16,
+  "total": 538867.58
+}

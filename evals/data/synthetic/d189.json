@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "46257944",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 189.0,
+      "price": 26.3,
+      "value": 4970.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 217.0,
+      "price": 326.81,
+      "value": 70917.77,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 128.0,
+      "price": 43.79,
+      "value": 5605.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 269.0,
+      "price": 346.33,
+      "value": 93162.77,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 15287.03,
+  "fees": 11.98,
+  "total": 189943.39
+}
