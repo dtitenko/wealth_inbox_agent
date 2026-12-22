@@ -68,8 +68,8 @@ def collect(docs: list[dict], model: str, effort: baseline.Effort, path: Path, w
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
-            if (rec["model"], rec["effort"]) != (model, effort):
-                sys.exit(f"{path.name} holds {rec['model']}/{rec['effort']} results; use another --name")
+            if (rec["model"], rec["effort"], rec["prompt"]) != (model, effort, prompt_hash()):
+                sys.exit(f"{path.name} holds results for another model, effort or prompt; use another --name")
             cached[rec["id"]] = rec
     todo = [d["id"] for d in docs if d["id"] not in cached]
     print(f"{len(docs) - len(todo)} cached, {len(todo)} to run on {model} (effort {effort})")

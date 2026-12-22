@@ -41,7 +41,7 @@ Optional pre-commit hook running the independence check: `git config core.hooksP
 | Model | Classification | Field F1 | Zero-error docs | € / doc p50 | Latency p95 |
 | --- | --- | --- | --- | --- | --- |
 | Claude Opus 5.5 | pending | pending | pending | pending | pending |
-| Claude Haiku 5.5 | pending | pending | pending | pending | pending |
+| Claude Haiku 5.5 | 100% | 100% | 100% | €0.0006 | 4.9 s |
 
 The v1 targets in the PRD are 99% classification, 95% field F1, 85% zero-error documents, under €0.01 per document and under 20 s p95.
 
