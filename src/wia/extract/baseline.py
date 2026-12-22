@@ -1,6 +1,7 @@
 """Plain-prompt baseline: the PDF plus one instruction, structured output, nothing else."""
 
 import base64
+import threading
 import time
 from typing import Literal
 
@@ -11,6 +12,8 @@ from wia.schema import Statement
 PROMPT = "Extract the data from this financial statement."
 
 _client: anthropic.Anthropic | None = None
+# Each client signs in separately, and a workload identity token can only be exchanged once.
+_client_lock = threading.Lock()
 
 
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
@@ -21,7 +24,8 @@ def extract(
 ) -> tuple[Statement | None, dict, float, str | None]:
     """Return (statement or None, usage dict, latency seconds, stop_reason)."""
     global _client
-    _client = _client or anthropic.Anthropic()
+    with _client_lock:
+        _client = _client or anthropic.Anthropic()
     t0 = time.perf_counter()
     resp = _client.messages.parse(
         model=model,
