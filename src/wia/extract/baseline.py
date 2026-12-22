@@ -20,7 +20,11 @@ Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
 def extract(
-    pdf_bytes: bytes, model: str, effort: Effort = "medium"
+    pdf_bytes: bytes,
+    model: str,
+    effort: Effort = "medium",
+    prompt: str = PROMPT,
+    output: type[Statement] = Statement,
 ) -> tuple[Statement | None, dict, float, str | None]:
     """Return (statement or None, usage dict, latency seconds, stop_reason)."""
     global _client
@@ -31,7 +35,7 @@ def extract(
         model=model,
         max_tokens=16000,
         output_config={"effort": effort},
-        output_format=Statement,
+        output_format=output,
         messages=[
             {
                 "role": "user",
@@ -44,7 +48,7 @@ def extract(
                             "data": base64.standard_b64encode(pdf_bytes).decode(),
                         },
                     },
-                    {"type": "text", "text": PROMPT},
+                    {"type": "text", "text": prompt},
                 ],
             }
         ],
