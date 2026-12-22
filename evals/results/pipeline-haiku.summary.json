@@ -1,0 +1,136 @@
+{
+  "overall": {
+    "n": 200,
+    "classification_acc": 1.0,
+    "field_f1": 1.0,
+    "field_precision": 1.0,
+    "field_recall": 1.0,
+    "zero_error_rate": 1.0,
+    "cost_eur_p50": 0.001133595,
+    "latency_s_p95": 8.916649999999999,
+    "review_rate": 0.03,
+    "false_flag_rate": 0.03,
+    "pointer_rate": 1.0
+  },
+  "by_noise": {
+    "clean": {
+      "n": 120,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.0011329649999999999,
+      "latency_s_p95": 8.718950000000001,
+      "review_rate": 0.008333333333333333,
+      "false_flag_rate": 0.008333333333333333,
+      "pointer_rate": 1.0
+    },
+    "missing_total": {
+      "n": 16,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.00109152,
+      "latency_s_p95": 8.74375,
+      "review_rate": 0.25,
+      "false_flag_rate": 0.25,
+      "pointer_rate": 1.0
+    },
+    "multicurrency": {
+      "n": 16,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.0012751200000000002,
+      "latency_s_p95": 9.133000000000001,
+      "review_rate": 0.0,
+      "false_flag_rate": 0.0,
+      "pointer_rate": 1.0
+    },
+    "rotate": {
+      "n": 16,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.0011820150000000002,
+      "latency_s_p95": 9.3085,
+      "review_rate": 0.0625,
+      "false_flag_rate": 0.0625,
+      "pointer_rate": 1.0
+    },
+    "scan": {
+      "n": 32,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.001133595,
+      "latency_s_p95": 8.5047,
+      "review_rate": 0.0,
+      "false_flag_rate": 0.0,
+      "pointer_rate": null
+    }
+  },
+  "by_layout": {
+    "degiro_account": {
+      "n": 50,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.0013088250000000002,
+      "latency_s_p95": 8.6564,
+      "review_rate": 0.02,
+      "false_flag_rate": 0.02,
+      "pointer_rate": 1.0
+    },
+    "degiro_portfolio": {
+      "n": 50,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.001222065,
+      "latency_s_p95": 8.994100000000001,
+      "review_rate": 0.0,
+      "false_flag_rate": 0.0,
+      "pointer_rate": 1.0
+    },
+    "ing_beleggen": {
+      "n": 50,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.001267335,
+      "latency_s_p95": 9.0478,
+      "review_rate": 0.02,
+      "false_flag_rate": 0.02,
+      "pointer_rate": 1.0
+    },
+    "ing_current": {
+      "n": 50,
+      "classification_acc": 1.0,
+      "field_f1": 1.0,
+      "field_precision": 1.0,
+      "field_recall": 1.0,
+      "zero_error_rate": 1.0,
+      "cost_eur_p50": 0.000821655,
+      "latency_s_p95": 6.2208,
+      "review_rate": 0.08,
+      "false_flag_rate": 0.08,
+      "pointer_rate": 1.0
+    }
+  }
+}

@@ -11,6 +11,11 @@ on:
         type: choice
         options: [claude-haiku-5-5, claude-opus-5-5, claude-sonnet-5-5]
         default: claude-haiku-5-5
+      extractor:
+        description: Extractor to run
+        type: choice
+        options: [pipeline, baseline]
+        default: pipeline
 
 # Identifiers, not secrets: the SDK exchanges the job's GitHub OIDC token for a short-lived access token.
 env:
@@ -56,7 +61,7 @@ jobs:
             const token = await core.getIDToken('https://api.anthropic.com');
             core.setSecret(token);
             core.exportVariable('ANTHROPIC_IDENTITY_TOKEN', token);
-      - run: uv run --no-dev python -m evals.run --model claude-haiku-5-5 --subset smoke --name ci-smoke --check
+      - run: uv run --no-dev python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset smoke --name ci-smoke --check
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: eval-smoke, path: "evals/results/ci-smoke.*" }
@@ -80,7 +85,7 @@ jobs:
             const token = await core.getIDToken('https://api.anthropic.com');
             core.setSecret(token);
             core.exportVariable('ANTHROPIC_IDENTITY_TOKEN', token);
-      - run: uv run --no-dev python -m evals.run --model ${{ inputs.model }} --subset full --name ci-full-${{ inputs.model }}
+      - run: uv run --no-dev python -m evals.run --extractor ${{ inputs.extractor }} --model ${{ inputs.model }} --subset full --name ci-full-${{ inputs.extractor }}-${{ inputs.model }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: eval-full, path: "evals/results/ci-full-*" }

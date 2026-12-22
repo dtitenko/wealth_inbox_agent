@@ -40,11 +40,52 @@ Optional pre-commit hook running the independence check: `git config core.hooksP
 
 | Model | Classification | Field F1 | Zero-error docs | € / doc p50 | Latency p95 |
 | --- | --- | --- | --- | --- | --- |
-| Claude Opus 5.5 | pending | pending | pending | pending | pending |
+| Claude Opus 5.5 | 100% | 100% | 100% | €0.0212 | 7.5 s |
 | Claude Haiku 5.5 | 100% | 100% | 100% | €0.0006 | 4.9 s |
 
 The v1 targets in the PRD are 99% classification, 95% field F1, 85% zero-error documents, under €0.01 per document and under 20 s p95.
 
+The plain prompt already gets every field right on this set, so it cannot show accuracy gains. Phase 2 is measured on what the baseline lacks: catching errors and showing where each value came from.
+
+## Phase 2: extraction pipeline
+
+One model call classifies and extracts, and returns a page and a verbatim quote for each printed value (`src/wia/extract/pipeline.py`). Code then finds each quote in the PDF (`locate.py`) and checks the result (`validate.py`): ISIN checksums, missing holdings, quantity × price, holdings plus cash against the total, dates, and whether each quote holds its value and is on the page. Any flag means the document needs review.
+
+Full 200 documents, Haiku 5.5:
+
+| Run | Field F1 | Zero-error docs | Pointers correct | Flagged for review | € / doc p50 | Latency p95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baseline, medium effort | 100% | 100% | none | none | €0.0006 | 4.9 s |
+| Pipeline, medium effort | 100% | 100% | 100% | 3% | €0.0011 | 8.9 s |
+| Pipeline, low effort | 100% | 100% | 100% | 3% | €0.0011 | 8.4 s |
+
+- **Pointers** are scored on PDFs with a text layer. Scans get a page and a quote but no box, because there is no text to match.
+- **All 6 flagged documents were extracted correctly.** Four are ING statements that print no closing balance, so the cash figure is calculated and should be reviewed. Two cover December 2026 and were run before that month ended; they are not flagged from 31 December 2026 on.
+
+**Errors caught.** The model made no errors here, so `evals/faults.py` injects known ones into the correct, unflagged predictions, changing value and quote together (dropped holdings and swapped quantity and price have no quote to change). Medium effort run:
+
+| Injected fault | Caught |
+| --- | --- |
+| Digits transposed | 96.9% |
+| Decimal separator misread | 95.4% |
+| Cash and fees swapped | 94.8% |
+| Quantity and price swapped | 100% |
+| Holding dropped | 100% |
+| Wrong ISIN character | 99.3% |
+| Period shifted by a month | 83.5% |
+| Total invented | 100% |
+| **All faults (1,209)** | **95.3%** |
+| **Scans only (192)** | **75.0%** |
+
+Scans are the weak spot: a quote cannot be checked against the page, so a shifted period is never caught there. These rates describe the injected faults, not errors seen in real use.
+
+```bash
+uv run python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset full --name my-pipeline
+uv run python -m evals.faults --name my-pipeline    # no API calls
+```
+
+Every run is a row in `evals/experiments.csv`.
+
 ## CI
 
-Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. Every PR also runs the smoke subset on Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no API key is stored in the repo.
+Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. Every PR also runs the pipeline on the smoke subset with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no API key is stored in the repo.

@@ -150,7 +150,7 @@ def main() -> None:
         if (
             not rec["pred"]
             or rec["flags"]
-            or not score_doc(truth, Extraction.model_validate(rec["pred"]))["zero_errors"]
+            or not score_doc(truth, Statement.model_validate(rec["pred"]))["zero_errors"]
         ):
             continue
         used += 1
@@ -161,6 +161,9 @@ def main() -> None:
                 hit = bool(validate(ex, [locate(s, pages) for s in ex.sources], pages))
                 caught["fault"][fault.__name__].append(hit)
                 caught["noise"][noise[rec["id"]]].append(hit)
+
+    if not used:
+        raise SystemExit(f"{name} has no correct, unflagged predictions to inject faults into")
 
     def rate(hits: list[bool]) -> dict:
         return {"n": len(hits), "caught": round(sum(hits) / len(hits), 4)}
