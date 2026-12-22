@@ -86,12 +86,10 @@ uv run python -m evals.faults --name my-pipeline    # no API calls
 
 Every run is a row in `evals/experiments.csv`.
 
-**Tracing.** Off by default. With an OTLP endpoint set, each document becomes one trace: the model call (model, tokens, latency), `locate` and `validate`, plus its review flags. For Langfuse Cloud EU:
+**Tracing.** Off by default. With Langfuse keys set, each document becomes one trace: the model call (model, tokens, latency), `locate` and `validate`, plus its review flags. Copy `example.env` to `.env`, fill in the keys and load it:
 
 ```bash
-export OTEL_EXPORTER_OTLP_ENDPOINT="https://cloud.langfuse.com/api/public/otel"
-export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer <secret key>,langfuse-project-id=<project id>,x-langfuse-ingestion-version=4"
-export ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content   # optional: adds prompts and responses, synthetic documents only
+uv run --env-file .env python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset smoke --name my-traced-run
 ```
 
 ## CI

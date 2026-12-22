@@ -25,8 +25,9 @@ def test_one_document_span_holds_the_steps(monkeypatch):
     assert document.attributes and flags and document.attributes["wia.review_flags"] == tuple(flags)
 
 
-def test_setup_is_off_without_an_endpoint(monkeypatch):
-    monkeypatch.delenv("OTEL_EXPORTER_OTLP_ENDPOINT", raising=False)
+def test_setup_is_off_without_keys(monkeypatch):
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "")  # as in an unfilled copy of example.env
+    monkeypatch.delenv("LANGFUSE_SECRET_KEY", raising=False)
     before = trace.get_tracer_provider()
     tracing.setup()
     assert trace.get_tracer_provider() is before
