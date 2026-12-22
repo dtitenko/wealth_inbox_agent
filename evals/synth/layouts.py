@@ -45,12 +45,12 @@ def _table(rows, col_widths=None, align_right_from=1):
     return t
 
 
-def _footer(canvas, doc):
-    canvas.saveState()
-    canvas.setFont("Helvetica", 7)
-    canvas.drawString(15 * mm, 10 * mm, "SYNTHETIC TEST DATA - not a real document")
-    canvas.drawRightString(195 * mm, 10 * mm, f"{doc.page}")
-    canvas.restoreState()
+def _footer(c, doc):
+    c.saveState()
+    c.setFont("Helvetica", 7)
+    c.drawString(15 * mm, 10 * mm, "SYNTHETIC TEST DATA - not a real document")
+    c.drawRightString(195 * mm, 10 * mm, f"{doc.page}")
+    c.restoreState()
 
 
 def _build(flow) -> bytes:
