@@ -21,6 +21,7 @@ from pathlib import Path
 import anthropic
 
 from evals.graders import aggregate, pointer_scores, score_doc
+from wia import tracing
 from wia.extract import baseline, pipeline
 from wia.schema import Extraction, Statement
 
@@ -154,6 +155,7 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="fail if below evals/thresholds.json")
     a = ap.parse_args()
 
+    tracing.setup()
     RESULTS.mkdir(exist_ok=True)
     docs = load_manifest(a.subset)
     path = RESULTS / f"{a.name}.jsonl"

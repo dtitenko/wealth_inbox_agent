@@ -1,9 +1,15 @@
 """One call classifies and extracts with sources, then code locates the quotes and validates the result."""
 
+import hashlib
+
+from opentelemetry import trace
+
 from wia.extract import baseline
 from wia.extract.locate import Box, locate, page_words
 from wia.extract.validate import validate
 from wia.schema import Extraction
+
+_tracer = trace.get_tracer("wia")
 
 PROMPT = """Extract the data from this financial statement.
 
@@ -19,9 +25,18 @@ def run(
     pdf_bytes: bytes, model: str, effort: baseline.Effort = "medium"
 ) -> tuple[Extraction | None, dict, float, str | None, list[str], list[Box | None]]:
     """Return baseline.extract()'s values plus the review flags and one box (or None) per source."""
-    pred, usage, latency, stop = baseline.extract(pdf_bytes, model, effort, PROMPT, Extraction)
-    if not isinstance(pred, Extraction):
-        return None, usage, latency, stop, ["extraction_failed"], []
-    pages = page_words(pdf_bytes)
-    boxes = [locate(s, pages) for s in pred.sources]
-    return pred, usage, latency, stop, validate(pred, boxes, pages), boxes
+    # The Anthropic SDK adds its own span for the call, with model, tokens and latency.
+    with _tracer.start_as_current_span("document") as span:
+        span.set_attribute("wia.document.sha256", hashlib.sha256(pdf_bytes).hexdigest())
+        pred, usage, latency, stop = baseline.extract(pdf_bytes, model, effort, PROMPT, Extraction)
+        flags, boxes = ["extraction_failed"], []
+        if isinstance(pred, Extraction):
+            with _tracer.start_as_current_span("locate"):
+                pages = page_words(pdf_bytes)
+                boxes = [locate(s, pages) for s in pred.sources]
+            with _tracer.start_as_current_span("validate"):
+                flags = validate(pred, boxes, pages)
+        else:
+            pred = None
+        span.set_attribute("wia.review_flags", flags)
+        return pred, usage, latency, stop, flags, boxes

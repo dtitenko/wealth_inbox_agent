@@ -86,6 +86,14 @@ uv run python -m evals.faults --name my-pipeline    # no API calls
 
 Every run is a row in `evals/experiments.csv`.
 
+**Tracing.** Off by default. With an OTLP endpoint set, each document becomes one trace: the model call (model, tokens, latency), `locate` and `validate`, plus its review flags. For Langfuse Cloud EU:
+
+```bash
+export OTEL_EXPORTER_OTLP_ENDPOINT="https://cloud.langfuse.com/api/public/otel"
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer <secret key>,langfuse-project-id=<project id>,x-langfuse-ingestion-version=4"
+export ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content   # optional: adds prompts and responses, synthetic documents only
+```
+
 ## CI
 
 Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. Every PR also runs the pipeline on the smoke subset with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no API key is stored in the repo.
