@@ -3,6 +3,8 @@
     "classification_acc": 0.95,
     "field_f1": 0.97,
     "zero_error_rate": 0.9,
+    "pointer_rate": 0.97,
+    "false_flag_rate": 0.1,
     "cost_eur_p50": 0.01
   }
 }

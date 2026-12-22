@@ -2,6 +2,7 @@
 
     python -m evals.run --model claude-haiku-5-5 --subset smoke --name dev
     python -m evals.run --model claude-opus-5-5 --subset full --name baseline-opus
+    python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset full --name pipeline-haiku
     python -m evals.run ... --check     # exit 1 if below evals/thresholds.json (CI)
 
 Predictions are cached in evals/results/<name>.jsonl: a rerun only calls the API for missing docs.
@@ -19,9 +20,10 @@ from pathlib import Path
 
 import anthropic
 
-from evals.graders import aggregate, score_doc
-from wia.extract import baseline
-from wia.schema import Statement
+from evals.graders import aggregate, pointer_scores, score_doc
+from wia import tracing
+from wia.extract import baseline, pipeline
+from wia.schema import Extraction, Statement
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "synthetic"
@@ -39,8 +41,9 @@ def cost_eur(model: str, usage: dict) -> float:
     return (usage["input_tokens"] * pin + usage["output_tokens"] * pout) / 1e6 * USD_TO_EUR
 
 
-def prompt_hash() -> str:
-    blob = baseline.PROMPT + json.dumps(Statement.model_json_schema(), sort_keys=True)
+def prompt_hash(extractor: str) -> str:
+    prompt, schema = (pipeline.PROMPT, Extraction) if extractor == "pipeline" else (baseline.PROMPT, Statement)
+    blob = prompt + json.dumps(schema.model_json_schema(), sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:8]
 
 
@@ -49,33 +52,43 @@ def load_manifest(subset: str) -> list[dict]:
     return [r for r in rows if subset == "full" or r["smoke"] == "1"]
 
 
-def _run_one(doc_id: str, model: str, effort: baseline.Effort) -> dict:
-    pred, usage, latency, stop = baseline.extract((DATA / f"{doc_id}.pdf").read_bytes(), model, effort)
+def _run_one(doc_id: str, extractor: str, model: str, effort: baseline.Effort) -> dict:
+    pdf = (DATA / f"{doc_id}.pdf").read_bytes()
+    extra: dict = {}
+    pred: Statement | None
+    if extractor == "pipeline":
+        pred, usage, latency, stop, flags, boxes = pipeline.run(pdf, model, effort)
+        extra = {"flags": flags, "boxes": boxes}
+    else:
+        pred, usage, latency, stop = baseline.extract(pdf, model, effort)
     return {
         "id": doc_id,
+        "extractor": extractor,
         "model": model,
         "effort": effort,
-        "prompt": prompt_hash(),
+        "prompt": prompt_hash(extractor),
         "stop_reason": stop,
         "usage": usage,
         "latency_s": round(latency, 3),
         "pred": pred.model_dump(mode="json") if pred else None,
-    }
+    } | extra
 
 
-def collect(docs: list[dict], model: str, effort: baseline.Effort, path: Path, workers: int) -> int:
+def collect(docs: list[dict], extractor: str, model: str, effort: baseline.Effort, path: Path, workers: int) -> int:
     cached = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
-            if (rec["model"], rec["effort"]) != (model, effort):
-                sys.exit(f"{path.name} holds {rec['model']}/{rec['effort']} results; use another --name")
+            if (rec["model"], rec["effort"], rec["prompt"]) != (model, effort, prompt_hash(extractor)):
+                sys.exit(
+                    f"{path.name} holds results for another extractor, model, effort or prompt; use another --name"
+                )
             cached[rec["id"]] = rec
     todo = [d["id"] for d in docs if d["id"] not in cached]
     print(f"{len(docs) - len(todo)} cached, {len(todo)} to run on {model} (effort {effort})")
     failed = 0
     with ThreadPoolExecutor(workers) as ex, open(path, "a", encoding="utf-8", newline="\n") as out:
-        futs = {ex.submit(_run_one, i, model, effort): i for i in todo}
+        futs = {ex.submit(_run_one, i, extractor, model, effort): i for i in todo}
         for n, fut in enumerate(as_completed(futs), 1):
             try:
                 rec = fut.result()
@@ -101,6 +114,12 @@ def score(docs: list[dict], path: Path, model: str) -> dict:
         truth = Statement.model_validate_json((DATA / f"{d['id']}.json").read_text(encoding="utf-8"))
         pred = Statement.model_validate(rec["pred"]) if rec["pred"] else None
         row = score_doc(truth, pred) | {"cost_eur": cost_eur(model, rec["usage"]), "latency_s": rec["latency_s"]}
+        if "flags" in rec:
+            row["flagged"] = bool(rec["flags"])
+            if d["noise"] != "scan":  # a scan has no text layer to point into
+                row["pointers"] = (
+                    pointer_scores(truth, Extraction.model_validate(rec["pred"]), rec["boxes"]) if pred else (0, 0)
+                )
         rows.append(row)
         by["noise"][d["noise"]].append(row)
         by["layout"][d["layout"]].append(row)
@@ -112,6 +131,8 @@ def score(docs: list[dict], path: Path, model: str) -> dict:
 
 def _print(summary: dict) -> None:
     keys = ["n", "classification_acc", "field_f1", "zero_error_rate", "cost_eur_p50", "latency_s_p95"]
+    if summary["overall"]["review_rate"] is not None:
+        keys += ["review_rate", "false_flag_rate", "pointer_rate"]
 
     def fmt(v: object) -> str:
         return f"{v:.4f}" if isinstance(v, float) else str(v)
@@ -125,6 +146,7 @@ def _print(summary: dict) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--extractor", choices=["baseline", "pipeline"], default="baseline")
     ap.add_argument("--model", required=True, choices=sorted(PRICES))
     ap.add_argument("--subset", choices=["smoke", "full"], default="smoke")
     ap.add_argument("--name", required=True, help="experiment name; results go to evals/results/<name>.jsonl")
@@ -133,10 +155,11 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="fail if below evals/thresholds.json")
     a = ap.parse_args()
 
+    tracing.setup()
     RESULTS.mkdir(exist_ok=True)
     docs = load_manifest(a.subset)
     path = RESULTS / f"{a.name}.jsonl"
-    ran = collect(docs, a.model, a.effort, path, a.workers)
+    ran = collect(docs, a.extractor, a.model, a.effort, path, a.workers)
     summary = score(docs, path, a.model)
     (RESULTS / f"{a.name}.summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
@@ -149,14 +172,15 @@ def main() -> None:
             m = summary["overall"]
             w = csv.writer(f, lineterminator="\n")
             if new:
-                w.writerow(["date", "name", "model", "effort", "prompt", "subset", *m])
+                w.writerow(["date", "name", "extractor", "model", "effort", "prompt", "subset", *m])
             w.writerow(
                 [
                     datetime.now(UTC).date().isoformat(),
                     a.name,
+                    a.extractor,
                     a.model,
                     a.effort,
-                    prompt_hash(),
+                    prompt_hash(a.extractor),
                     a.subset,
                     *(round(v, 4) if isinstance(v, float) else v for v in m.values()),
                 ]
@@ -167,7 +191,11 @@ def main() -> None:
         low = {
             k: (summary["overall"][k], v)
             for k, v in floors.items()
-            if (summary["overall"][k] > v if k.startswith(("cost", "latency")) else summary["overall"][k] < v)
+            if (
+                summary["overall"][k] > v
+                if k.startswith(("cost", "latency", "false_flag"))
+                else summary["overall"][k] < v
+            )
         }
         if low:
             sys.exit(f"below threshold: {low}")

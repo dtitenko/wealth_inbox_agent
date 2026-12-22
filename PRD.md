@@ -178,7 +178,7 @@ Documents flow left to right and only reach the ledger after the user approves t
 | --- | --- | --- |
 | AI services | Python, FastAPI, Pydantic | One language end to end; Python is what AI-engineer roles ask for, and Pydantic gives typed structured output |
 | Agent loop | LangGraph | State, checkpoints and human-in-the-loop interrupts match the approve-the-diff flow |
-| Models | One frontier model for extraction, one small model for classification | Cost and latency, both measured in evals |
+| Models | One small model (Claude Haiku 5.5) classifies and extracts in a single call | With the same prompt it matches Claude Opus 5.5 on all 200 synthetic documents at about 1/30 of the cost, so a separate classification step would only add latency |
 | Storage | Postgres for the ledger, S3-compatible store for raw files | Boring and reliable |
 | Inbound email | Postmark or Mailgun inbound webhooks | No mail server to run |
 | MCP | Official MCP Python SDK, streamable HTTP, OAuth | Works with Claude and ChatGPT clients |

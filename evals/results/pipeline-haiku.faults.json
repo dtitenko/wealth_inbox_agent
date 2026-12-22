@@ -1,0 +1,63 @@
+{
+  "documents": 194,
+  "overall": {
+    "n": 1209,
+    "caught": 0.9529
+  },
+  "by_fault": {
+    "cash_fees_swapped": {
+      "n": 173,
+      "caught": 0.948
+    },
+    "digits_transposed": {
+      "n": 192,
+      "caught": 0.9688
+    },
+    "holding_dropped": {
+      "n": 148,
+      "caught": 1.0
+    },
+    "isin_character": {
+      "n": 148,
+      "caught": 0.9932
+    },
+    "period_shifted": {
+      "n": 194,
+      "caught": 0.8351
+    },
+    "quantity_price_swapped": {
+      "n": 148,
+      "caught": 1.0
+    },
+    "separator_misread": {
+      "n": 194,
+      "caught": 0.9536
+    },
+    "total_invented": {
+      "n": 12,
+      "caught": 1.0
+    }
+  },
+  "by_noise": {
+    "clean": {
+      "n": 734,
+      "caught": 1.0
+    },
+    "missing_total": {
+      "n": 93,
+      "caught": 0.9032
+    },
+    "multicurrency": {
+      "n": 99,
+      "caught": 1.0
+    },
+    "rotate": {
+      "n": 91,
+      "caught": 1.0
+    },
+    "scan": {
+      "n": 192,
+      "caught": 0.75
+    }
+  }
+}
