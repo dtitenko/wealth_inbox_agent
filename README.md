@@ -21,15 +21,20 @@ Evals come first. This repo starts with the eval harness and a plain-prompt base
 
 ## Reproduce
 
+Needs [uv](https://docs.astral.sh/uv/).
+
 ```bash
-python -m venv .venv && .venv/Scripts/activate   # or source .venv/bin/activate
-pip install -e ".[dev]"
-pytest                                            # graders, ISIN, dataset consistency
+uv sync
+uv run pytest                                     # graders, ISIN, dataset consistency
+uv run ruff check . && uv run ruff format --check . && uv run mypy
+uv run python scripts/check_independence.py
 ant auth login                                    # or set ANTHROPIC_API_KEY
-python -m evals.run --model claude-haiku-5-5 --subset smoke --name my-run
+uv run python -m evals.run --model claude-haiku-5-5 --subset smoke --name my-run
 ```
 
-`python -m evals.synth.generate --seed 42` rebuilds the dataset. The truth JSON is reproducible exactly. Scan PDF bytes are not, so the committed PDFs are the reference.
+Optional pre-commit hook running the independence check: `git config core.hooksPath scripts/hooks`.
+
+`uv run python -m evals.synth.generate --seed 42` rebuilds the dataset. The truth JSON is reproducible exactly. Scan PDF bytes are not, so the committed PDFs are the reference.
 
 ## Baseline (plain prompt, effort medium)
 
@@ -42,4 +47,4 @@ The v1 targets in the PRD are 99% classification, 95% field F1, 85% zero-error d
 
 ## CI
 
-Every push runs the unit tests and checks that the truth data regenerates identically. Every PR also runs the smoke subset on Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen model. Both eval jobs need the `ANTHROPIC_API_KEY` repo secret.
+Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. Every PR also runs the smoke subset on Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen model. Both eval jobs need the `ANTHROPIC_API_KEY` repo secret.

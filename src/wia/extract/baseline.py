@@ -1,6 +1,8 @@
 """Plain-prompt baseline: the PDF plus one instruction, structured output, nothing else."""
+
 import base64
 import time
+from typing import Literal
 
 import anthropic
 
@@ -11,7 +13,12 @@ PROMPT = "Extract the data from this financial statement."
 _client: anthropic.Anthropic | None = None
 
 
-def extract(pdf_bytes: bytes, model: str, effort: str = "medium") -> tuple[Statement | None, dict, float, str]:
+Effort = Literal["low", "medium", "high", "xhigh", "max"]
+
+
+def extract(
+    pdf_bytes: bytes, model: str, effort: Effort = "medium"
+) -> tuple[Statement | None, dict, float, str | None]:
     """Return (statement or None, usage dict, latency seconds, stop_reason)."""
     global _client
     _client = _client or anthropic.Anthropic()
@@ -21,16 +28,22 @@ def extract(pdf_bytes: bytes, model: str, effort: str = "medium") -> tuple[State
         max_tokens=16000,
         output_config={"effort": effort},
         output_format=Statement,
-        messages=[{
-            "role": "user",
-            "content": [
-                {"type": "document", "source": {
-                    "type": "base64", "media_type": "application/pdf",
-                    "data": base64.standard_b64encode(pdf_bytes).decode(),
-                }},
-                {"type": "text", "text": PROMPT},
-            ],
-        }],
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "document",
+                        "source": {
+                            "type": "base64",
+                            "media_type": "application/pdf",
+                            "data": base64.standard_b64encode(pdf_bytes).decode(),
+                        },
+                    },
+                    {"type": "text", "text": PROMPT},
+                ],
+            }
+        ],
     )
     latency = time.perf_counter() - t0
     usage = {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}

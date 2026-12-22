@@ -6,6 +6,7 @@
 
 Predictions are cached in evals/results/<name>.jsonl: a rerun only calls the API for missing docs.
 """
+
 import argparse
 import csv
 import hashlib
@@ -13,7 +14,7 @@ import json
 import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import anthropic
@@ -48,14 +49,21 @@ def load_manifest(subset: str) -> list[dict]:
     return [r for r in rows if subset == "full" or r["smoke"] == "1"]
 
 
-def _run_one(doc_id: str, model: str, effort: str) -> dict:
+def _run_one(doc_id: str, model: str, effort: baseline.Effort) -> dict:
     pred, usage, latency, stop = baseline.extract((DATA / f"{doc_id}.pdf").read_bytes(), model, effort)
-    return {"id": doc_id, "model": model, "effort": effort, "prompt": prompt_hash(), "stop_reason": stop,
-            "usage": usage, "latency_s": round(latency, 3),
-            "pred": pred.model_dump(mode="json") if pred else None}
+    return {
+        "id": doc_id,
+        "model": model,
+        "effort": effort,
+        "prompt": prompt_hash(),
+        "stop_reason": stop,
+        "usage": usage,
+        "latency_s": round(latency, 3),
+        "pred": pred.model_dump(mode="json") if pred else None,
+    }
 
 
-def collect(docs: list[dict], model: str, effort: str, path: Path, workers: int) -> int:
+def collect(docs: list[dict], model: str, effort: baseline.Effort, path: Path, workers: int) -> int:
     cached = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -86,7 +94,8 @@ def score(docs: list[dict], path: Path, model: str) -> dict:
     missing = [d["id"] for d in docs if d["id"] not in recs]
     if missing:
         sys.exit(f"{len(missing)} docs have no prediction yet (API errors?): rerun to fill {missing[:5]}")
-    rows, by = [], {"noise": defaultdict(list), "layout": defaultdict(list)}
+    rows: list[dict] = []
+    by: dict[str, defaultdict[str, list[dict]]] = {"noise": defaultdict(list), "layout": defaultdict(list)}
     for d in docs:
         rec = recs[d["id"]]
         truth = Statement.model_validate_json((DATA / f"{d['id']}.json").read_text(encoding="utf-8"))
@@ -95,16 +104,22 @@ def score(docs: list[dict], path: Path, model: str) -> dict:
         rows.append(row)
         by["noise"][d["noise"]].append(row)
         by["layout"][d["layout"]].append(row)
-    return {"overall": aggregate(rows),
-            **{f"by_{k}": {g: aggregate(r) for g, r in sorted(v.items())} for k, v in by.items()}}
+    return {
+        "overall": aggregate(rows),
+        **{f"by_{k}": {g: aggregate(r) for g, r in sorted(v.items())} for k, v in by.items()},
+    }
 
 
 def _print(summary: dict) -> None:
     keys = ["n", "classification_acc", "field_f1", "zero_error_rate", "cost_eur_p50", "latency_s_p95"]
-    fmt = lambda v: f"{v:.4f}" if isinstance(v, float) else str(v)
+
+    def fmt(v: object) -> str:
+        return f"{v:.4f}" if isinstance(v, float) else str(v)
+
     print("\n" + "group".ljust(28) + "".join(k.rjust(20) for k in keys))
     for label, m in [("overall", summary["overall"])] + [
-        (f"{k[3:]}={g}", m) for k in ("by_noise", "by_layout") for g, m in summary[k].items()]:
+        (f"{k[3:]}={g}", m) for k in ("by_noise", "by_layout") for g, m in summary[k].items()
+    ]:
         print(label.ljust(28) + "".join(fmt(m[k]).rjust(20) for k in keys))
 
 
@@ -123,7 +138,9 @@ def main() -> None:
     path = RESULTS / f"{a.name}.jsonl"
     ran = collect(docs, a.model, a.effort, path, a.workers)
     summary = score(docs, path, a.model)
-    (RESULTS / f"{a.name}.summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (RESULTS / f"{a.name}.summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     _print(summary)
 
     if ran:  # re-scoring a finished run does not add a duplicate row
@@ -133,13 +150,25 @@ def main() -> None:
             w = csv.writer(f, lineterminator="\n")
             if new:
                 w.writerow(["date", "name", "model", "effort", "prompt", "subset", *m])
-            w.writerow([datetime.now(timezone.utc).date().isoformat(), a.name, a.model, a.effort, prompt_hash(), a.subset,
-                        *(round(v, 4) if isinstance(v, float) else v for v in m.values())])
+            w.writerow(
+                [
+                    datetime.now(UTC).date().isoformat(),
+                    a.name,
+                    a.model,
+                    a.effort,
+                    prompt_hash(),
+                    a.subset,
+                    *(round(v, 4) if isinstance(v, float) else v for v in m.values()),
+                ]
+            )
 
     if a.check:
         floors = json.loads(THRESHOLDS.read_text())[a.subset]
-        low = {k: (summary["overall"][k], v) for k, v in floors.items()
-               if (summary["overall"][k] > v if k.startswith(("cost", "latency")) else summary["overall"][k] < v)}
+        low = {
+            k: (summary["overall"][k], v)
+            for k, v in floors.items()
+            if (summary["overall"][k] > v if k.startswith(("cost", "latency")) else summary["overall"][k] < v)
+        }
         if low:
             sys.exit(f"below threshold: {low}")
         print("thresholds ok")

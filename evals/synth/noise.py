@@ -1,4 +1,5 @@
 """Degrade a clean PDF: fake scan (raster, skew, blur, grain, JPEG) or one rotated page."""
+
 import io
 import random
 
@@ -9,10 +10,10 @@ from PIL import Image, ImageFilter
 def scan(pdf: bytes, rng: random.Random, dpi: int = 150) -> bytes:
     src = fitz.open(stream=pdf, filetype="pdf")
     out = fitz.open()
-    for page in src:
+    for page in src.pages():
         pix = page.get_pixmap(dpi=dpi, colorspace=fitz.csGRAY)
         img = Image.frombytes("L", (pix.width, pix.height), pix.samples)
-        img = img.rotate(rng.uniform(-1.5, 1.5), resample=Image.BICUBIC, expand=False, fillcolor=255)
+        img = img.rotate(rng.uniform(-1.5, 1.5), resample=Image.Resampling.BICUBIC, expand=False, fillcolor=255)
         img = img.filter(ImageFilter.GaussianBlur(rng.uniform(0.4, 0.9)))
         # shortcut: effect_noise ignores our seed, so scan PDF bytes differ per run; the committed set is the reference.
         img = Image.blend(img, Image.effect_noise(img.size, 40), 0.08)

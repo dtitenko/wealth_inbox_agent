@@ -1,4 +1,5 @@
 """Four synthetic statement layouts. Provider names appear as plain text only: no logos, no real branding."""
+
 import io
 from datetime import date
 
@@ -35,13 +36,17 @@ def dt(d: date, style: str) -> str:
 
 def _table(rows, col_widths=None, align_right_from=1):
     t = Table(rows, colWidths=col_widths, repeatRows=1)
-    t.setStyle(TableStyle([
-        ("FONTSIZE", (0, 0), (-1, -1), 8),
-        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-        ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.black),
-        ("ALIGN", (align_right_from, 1), (-1, -1), "RIGHT"),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f2f2")]),
-    ]))
+    t.setStyle(
+        TableStyle(
+            [
+                ("FONTSIZE", (0, 0), (-1, -1), 8),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("LINEBELOW", (0, 0), (-1, 0), 0.5, colors.black),
+                ("ALIGN", (align_right_from, 1), (-1, -1), "RIGHT"),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f2f2")]),
+            ]
+        )
+    )
     return t
 
 
@@ -55,8 +60,9 @@ def _footer(c, doc):
 
 def _build(flow) -> bytes:
     buf = io.BytesIO()
-    SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm,
-                      topMargin=15 * mm, bottomMargin=18 * mm).build(flow, onFirstPage=_footer, onLaterPages=_footer)
+    SimpleDocTemplate(
+        buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=15 * mm, bottomMargin=18 * mm
+    ).build(flow, onFirstPage=_footer, onLaterPages=_footer)
     return buf.getvalue()
 
 
@@ -71,7 +77,14 @@ def degiro_portfolio(s: Statement, extra: dict) -> bytes:
     head = ["Product", "ISIN", "Qty", "Price", "Ccy", "Value"] + (["Value EUR"] if multi else [])
     rows = [head]
     for h in s.holdings:
-        r = [h.name, h.isin, num(h.quantity, st, extra["qty_dp"][h.isin]), num(h.price, st), h.currency, num(h.value, st)]
+        r = [
+            h.name,
+            h.isin,
+            num(h.quantity, st, extra["qty_dp"][h.isin]),
+            num(h.price, st),
+            h.currency,
+            num(h.value, st),
+        ]
         if multi:
             r.append(num(h.value * extra["fx"][h.currency], st))
         rows.append(r)
@@ -99,7 +112,16 @@ def degiro_account(s: Statement, extra: dict) -> bytes:
         mv.append([dt(d, "dash"), desc, num(amt, st)])
     pos = [["ISIN", "Product", "Aantal", "Koers", "Valuta", "Waarde"]]
     for h in s.holdings:
-        pos.append([h.isin, h.name, num(h.quantity, st, extra["qty_dp"][h.isin]), num(h.price, st), h.currency, num(h.value, st)])
+        pos.append(
+            [
+                h.isin,
+                h.name,
+                num(h.quantity, st, extra["qty_dp"][h.isin]),
+                num(h.price, st),
+                h.currency,
+                num(h.value, st),
+            ]
+        )
     flow = [
         Paragraph("DEGIRO", H),
         Paragraph("Rekeningoverzicht", P),
@@ -152,7 +174,16 @@ def ing_beleggen(s: Statement, extra: dict) -> bytes:
         summary.append(["Totale waarde", num(s.total, st)])
     rows = [["Fonds / aandeel", "ISIN", "Stuks", "Koers", "Valuta", "Waarde"]]
     for h in s.holdings:
-        rows.append([h.name, h.isin, num(h.quantity, st, extra["qty_dp"][h.isin]), num(h.price, st), h.currency, num(h.value, st)])
+        rows.append(
+            [
+                h.name,
+                h.isin,
+                num(h.quantity, st, extra["qty_dp"][h.isin]),
+                num(h.price, st),
+                h.currency,
+                num(h.value, st),
+            ]
+        )
     flow = [
         Paragraph("ING", H),
         Paragraph("Beleggingsoverzicht", P),

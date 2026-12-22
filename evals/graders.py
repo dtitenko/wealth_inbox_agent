@@ -1,4 +1,5 @@
 """Pure scoring functions. Exact match for numbers (with tolerance), dates and enums; no LLM judge."""
+
 import statistics
 from datetime import date
 from enum import Enum
@@ -53,8 +54,13 @@ def classification_correct(truth: Statement, pred: Statement | None) -> bool:
 
 def score_doc(truth: Statement, pred: Statement | None) -> dict:
     tp, fp, fn = field_scores(truth, pred)
-    return {"tp": tp, "fp": fp, "fn": fn, "zero_errors": fp == 0 and fn == 0,
-            "class_ok": classification_correct(truth, pred)}
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "zero_errors": fp == 0 and fn == 0,
+        "class_ok": classification_correct(truth, pred),
+    }
 
 
 def _p(values: list[float], q: float) -> float:

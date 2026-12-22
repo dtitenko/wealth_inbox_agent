@@ -1,4 +1,5 @@
 """ISIN check digit (ISO 6166): letters -> numbers (A=10..Z=35), then Luhn."""
+
 import random
 import string
 
