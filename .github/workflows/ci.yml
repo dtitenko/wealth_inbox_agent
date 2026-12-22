@@ -12,6 +12,13 @@ on:
         options: [claude-haiku-5-5, claude-opus-5-5, claude-sonnet-5-5]
         default: claude-haiku-5-5
 
+# Identifiers, not secrets: the SDK exchanges the job's GitHub OIDC token for a short-lived access token.
+env:
+  ANTHROPIC_FEDERATION_RULE_ID: fdrl_01MDhVLtvK28w7fegH3pygMB
+  ANTHROPIC_ORGANIZATION_ID: 9b49267a-0355-4e44-9213-f7dee6b73e73
+  ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01LbSLWFo3YJwz475V3CNHSK
+  ANTHROPIC_WORKSPACE_ID: wrkspc_01YUpucNKBf4T1LKyoWF8ZQS
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -34,13 +41,21 @@ jobs:
     if: github.event_name == 'pull_request'
     needs: test
     runs-on: ubuntu-latest
-    env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with: { enable-cache: true }
       - run: uv sync --locked --no-dev
+      - name: Fetch GitHub OIDC token
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const token = await core.getIDToken('https://api.anthropic.com');
+            core.setSecret(token);
+            core.exportVariable('ANTHROPIC_IDENTITY_TOKEN', token);
       - run: uv run --no-dev python -m evals.run --model claude-haiku-5-5 --subset smoke --name ci-smoke --check
       - uses: actions/upload-artifact@v4
         if: always()
@@ -50,13 +65,21 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     needs: test
     runs-on: ubuntu-latest
-    env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with: { enable-cache: true }
       - run: uv sync --locked --no-dev
+      - name: Fetch GitHub OIDC token
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const token = await core.getIDToken('https://api.anthropic.com');
+            core.setSecret(token);
+            core.exportVariable('ANTHROPIC_IDENTITY_TOKEN', token);
       - run: uv run --no-dev python -m evals.run --model ${{ inputs.model }} --subset full --name ci-full-${{ inputs.model }}
       - uses: actions/upload-artifact@v4
         if: always()

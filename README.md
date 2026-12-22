@@ -47,4 +47,4 @@ The v1 targets in the PRD are 99% classification, 95% field F1, 85% zero-error d
 
 ## CI
 
-Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. Every PR also runs the smoke subset on Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen model. Both eval jobs need the `ANTHROPIC_API_KEY` repo secret.
+Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. Every PR also runs the smoke subset on Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no API key is stored in the repo.
