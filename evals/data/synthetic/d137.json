@@ -1,0 +1,93 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "66667991",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 305.2961,
+      "price": 221.45,
+      "value": 67607.82,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 189.0,
+      "price": 144.94,
+      "value": 27393.66,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 45.0,
+      "price": 131.1,
+      "value": 5899.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 360.0,
+      "price": 255.67,
+      "value": 92041.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 26.0,
+      "price": 423.24,
+      "value": 11004.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 134.0137,
+      "price": 151.33,
+      "value": 20280.29,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 279.0,
+      "price": 46.73,
+      "value": 13037.67,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 96.0,
+      "price": 268.46,
+      "value": 25772.16,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 25.0081,
+      "price": 292.72,
+      "value": 7320.37,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 291.0,
+      "price": 27.2,
+      "value": 7915.2,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 2224.34,
+  "fees": 8.57,
+  "total": 280496.45
+}

@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL78 INGB 0743462226",
+  "currency": "EUR",
+  "period_start": "2025-09-01",
+  "period_end": "2025-09-30",
+  "holdings": [],
+  "cash": 23652.49,
+  "fees": 4.12,
+  "total": null
+}

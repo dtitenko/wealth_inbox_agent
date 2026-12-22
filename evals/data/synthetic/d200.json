@@ -1,0 +1,45 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "9007730",
+  "currency": "EUR",
+  "period_start": "2025-09-01",
+  "period_end": "2025-09-30",
+  "holdings": [
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 170.0,
+      "price": 40.67,
+      "value": 6913.9,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 161.0,
+      "price": 16.33,
+      "value": 2629.13,
+      "currency": "GBP"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 187.3137,
+      "price": 81.62,
+      "value": 15288.54,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 11.0,
+      "price": 340.16,
+      "value": 3741.76,
+      "currency": "USD"
+    }
+  ],
+  "cash": 8631.73,
+  "fees": 9.54,
+  "total": 36556.87
+}

@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "45657353",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 352.366,
+      "price": 340.62,
+      "value": 120022.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 160.0,
+      "price": 298.42,
+      "value": 47747.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 248.1697,
+      "price": 287.39,
+      "value": 71321.49,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 251.0,
+      "price": 436.38,
+      "value": 109531.38,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 302.0,
+      "price": 264.11,
+      "value": 79761.22,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 255.0,
+      "price": 293.87,
+      "value": 74936.85,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 333.0,
+      "price": 149.4,
+      "value": 49750.2,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 22632.45,
+  "fees": 12.6,
+  "total": 575703.7
+}

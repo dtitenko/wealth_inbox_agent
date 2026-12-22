@@ -1,0 +1,43 @@
+[project]
+name = "wealth-inbox-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=1.0",
+  "pydantic>=2.7",
+  "reportlab>=4.2",
+  "pymupdf>=1.24",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["scripts/check_independence.py"]  # vendored verbatim from voice-delegate
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+files = ["src", "evals", "tests", "scripts"]
+python_version = "3.11"
+
+[[tool.mypy.overrides]]
+module = ["reportlab.*"]
+ignore_missing_imports = true

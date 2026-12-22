@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "69807367",
+  "currency": "EUR",
+  "period_start": "2025-03-01",
+  "period_end": "2025-03-31",
+  "holdings": [
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 258.0,
+      "price": 174.2,
+      "value": 44943.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 323.0,
+      "price": 351.08,
+      "value": 113398.84,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 333.0,
+      "price": 280.06,
+      "value": 93259.98,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 232.6273,
+      "price": 188.58,
+      "value": 43868.86,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 319.2772,
+      "price": 264.0,
+      "value": 84289.18,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 10514.43,
+  "fees": 0.92,
+  "total": 390274.89
+}

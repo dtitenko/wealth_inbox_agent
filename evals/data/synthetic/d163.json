@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL86 INGB 0270022378",
+  "currency": "EUR",
+  "period_start": "2025-11-01",
+  "period_end": "2025-11-30",
+  "holdings": [],
+  "cash": 22567.98,
+  "fees": 4.38,
+  "total": 22567.98
+}

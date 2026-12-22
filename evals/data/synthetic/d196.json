@@ -1,0 +1,37 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "7146202",
+  "currency": "EUR",
+  "period_start": "2025-05-01",
+  "period_end": "2025-05-31",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 255.0,
+      "price": 431.74,
+      "value": 110093.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 259.0,
+      "price": 410.3,
+      "value": 106267.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 113.0,
+      "price": 16.05,
+      "value": 1813.65,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 17704.4,
+  "fees": 10.25,
+  "total": 235879.45
+}

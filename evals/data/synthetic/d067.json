@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL70 INGB 0806875352",
+  "currency": "EUR",
+  "period_start": "2026-04-01",
+  "period_end": "2026-04-30",
+  "holdings": [],
+  "cash": 1081.08,
+  "fees": 1.84,
+  "total": null
+}

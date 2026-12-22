@@ -1,0 +1,93 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "81377543",
+  "currency": "EUR",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 262.1138,
+      "price": 120.92,
+      "value": 31694.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 169.0,
+      "price": 150.83,
+      "value": 25490.27,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 334.0,
+      "price": 383.94,
+      "value": 128235.96,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 201.1257,
+      "price": 72.99,
+      "value": 14680.16,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 299.0,
+      "price": 182.12,
+      "value": 54453.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 41.0,
+      "price": 339.04,
+      "value": 13900.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 18.0,
+      "price": 248.57,
+      "value": 4474.26,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 243.0,
+      "price": 390.34,
+      "value": 94852.62,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 65.0,
+      "price": 414.89,
+      "value": 26967.85,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 93.0,
+      "price": 353.32,
+      "value": 32858.76,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 22180.12,
+  "fees": 3.23,
+  "total": 449789.32
+}

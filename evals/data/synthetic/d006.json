@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "44272871",
+  "currency": "EUR",
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "holdings": [
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 129.0,
+      "price": 130.84,
+      "value": 16878.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 58.0,
+      "price": 49.48,
+      "value": 2869.84,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 213.0,
+      "price": 246.86,
+      "value": 52581.18,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 282.5347,
+      "price": 192.73,
+      "value": 54452.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 40.2786,
+      "price": 69.99,
+      "value": 2819.1,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 11628.78,
+  "fees": 3.89,
+  "total": 141230.17
+}

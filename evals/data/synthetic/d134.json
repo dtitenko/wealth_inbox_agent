@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "54781180",
+  "currency": "EUR",
+  "period_start": "2025-11-01",
+  "period_end": "2025-11-30",
+  "holdings": [
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 241.0,
+      "price": 8.01,
+      "value": 1930.41,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 123.6424,
+      "price": 221.5,
+      "value": 27386.79,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 386.0,
+      "price": 370.36,
+      "value": 142958.96,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 337.341,
+      "price": 29.8,
+      "value": 10052.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 85.0,
+      "price": 61.85,
+      "value": 5257.25,
+      "currency": "GBP"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 27.6159,
+      "price": 281.13,
+      "value": 7763.66,
+      "currency": "USD"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 165.0,
+      "price": 29.6,
+      "value": 4884.0,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 5551.11,
+  "fees": 2.31,
+  "total": 185072.45
+}

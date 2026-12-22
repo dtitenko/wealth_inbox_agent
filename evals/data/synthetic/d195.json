@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL48 INGB 0233490141",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [],
+  "cash": 13829.64,
+  "fees": 2.95,
+  "total": 13829.64
+}

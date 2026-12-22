@@ -1,0 +1,85 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "90717310",
+  "currency": "EUR",
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 397.0,
+      "price": 292.81,
+      "value": 116245.57,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 110.8537,
+      "price": 160.73,
+      "value": 17817.52,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 42.9588,
+      "price": 121.07,
+      "value": 5201.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 351.7587,
+      "price": 99.25,
+      "value": 34912.05,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 37.6756,
+      "price": 66.94,
+      "value": 2522.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 178.0,
+      "price": 247.63,
+      "value": 44078.14,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 69.0,
+      "price": 100.99,
+      "value": 6968.31,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 327.0,
+      "price": 271.05,
+      "value": 88633.35,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 353.0,
+      "price": 190.34,
+      "value": 67190.02,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 23948.32,
+  "fees": 8.68,
+  "total": 407516.3
+}

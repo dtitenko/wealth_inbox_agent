@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL54 INGB 0640747737",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [],
+  "cash": 4471.26,
+  "fees": 1.81,
+  "total": 4471.26
+}

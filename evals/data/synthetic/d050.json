@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "25469734",
+  "currency": "EUR",
+  "period_start": "2025-06-01",
+  "period_end": "2025-06-30",
+  "holdings": [
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 44.0,
+      "price": 189.45,
+      "value": 8335.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 128.0,
+      "price": 186.15,
+      "value": 23827.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 80.0,
+      "price": 348.56,
+      "value": 27884.8,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 24548.3,
+  "fees": 8.65,
+  "total": 84596.1
+}

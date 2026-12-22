@@ -1,0 +1,77 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "6949705",
+  "currency": "EUR",
+  "period_start": "2025-10-01",
+  "period_end": "2025-10-31",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 134.0,
+      "price": 289.2,
+      "value": 38752.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 131.2752,
+      "price": 146.69,
+      "value": 19256.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 170.0,
+      "price": 177.14,
+      "value": 30113.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 118.0,
+      "price": 37.01,
+      "value": 4367.18,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 214.0,
+      "price": 318.84,
+      "value": 68231.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 73.0,
+      "price": 326.8,
+      "value": 23856.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 140.0,
+      "price": 361.22,
+      "value": 50570.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 41.0,
+      "price": 70.02,
+      "value": 2870.82,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 6601.01,
+  "fees": 4.43,
+  "total": 244621.33
+}

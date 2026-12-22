@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "37934383",
+  "currency": "EUR",
+  "period_start": "2025-10-01",
+  "period_end": "2025-10-31",
+  "holdings": [
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 23.0,
+      "price": 387.2,
+      "value": 8905.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 13.0,
+      "price": 75.72,
+      "value": 984.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 242.0,
+      "price": 374.32,
+      "value": 90585.44,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 269.14,
+  "fees": 0.0,
+  "total": 100744.54
+}

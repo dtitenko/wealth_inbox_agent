@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL73 INGB 0620399114",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [],
+  "cash": 3926.88,
+  "fees": 4.5,
+  "total": 3926.88
+}

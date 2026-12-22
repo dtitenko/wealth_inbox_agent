@@ -1,0 +1,93 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "2428761",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 41.28,
+      "price": 13.16,
+      "value": 543.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 22.0,
+      "price": 220.76,
+      "value": 4856.72,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 334.0,
+      "price": 113.69,
+      "value": 37972.46,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 185.5377,
+      "price": 286.52,
+      "value": 53160.26,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 7.0,
+      "price": 312.32,
+      "value": 2186.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 69.0,
+      "price": 124.28,
+      "value": 8575.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 100.0,
+      "price": 277.84,
+      "value": 27784.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 10.0,
+      "price": 209.87,
+      "value": 2098.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 247.0,
+      "price": 175.79,
+      "value": 43420.13,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 346.0,
+      "price": 389.26,
+      "value": 134683.96,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 2550.33,
+  "fees": 13.72,
+  "total": 317831.36
+}

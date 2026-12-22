@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "53087273",
+  "currency": "EUR",
+  "period_start": "2025-06-01",
+  "period_end": "2025-06-30",
+  "holdings": [
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 15.0,
+      "price": 226.87,
+      "value": 3403.05,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 191.1096,
+      "price": 242.9,
+      "value": 46420.52,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 160.0025,
+      "price": 313.0,
+      "value": 50080.78,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 52.0,
+      "price": 388.78,
+      "value": 20216.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 49.5306,
+      "price": 313.91,
+      "value": 15548.15,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 392.0,
+      "price": 365.01,
+      "value": 143083.92,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 6767.77,
+  "fees": 10.41,
+  "total": 285520.75
+}

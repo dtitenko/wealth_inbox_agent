@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "64899890",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 356.0,
+      "price": 27.78,
+      "value": 9889.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 358.5011,
+      "price": 101.48,
+      "value": 36380.69,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 325.0,
+      "price": 209.2,
+      "value": 67990.0,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16037.29,
+  "fees": 13.78,
+  "total": 130297.66
+}

@@ -1,0 +1,77 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "18958898",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 74.0,
+      "price": 113.1,
+      "value": 8369.4,
+      "currency": "USD"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 68.0,
+      "price": 358.32,
+      "value": 24365.76,
+      "currency": "GBP"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 308.0,
+      "price": 446.99,
+      "value": 137672.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 320.3221,
+      "price": 421.77,
+      "value": 135102.25,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 58.0,
+      "price": 442.12,
+      "value": 25642.96,
+      "currency": "GBP"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 270.5958,
+      "price": 307.87,
+      "value": 83308.33,
+      "currency": "USD"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 271.0,
+      "price": 99.97,
+      "value": 27091.87,
+      "currency": "USD"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 66.0,
+      "price": 323.05,
+      "value": 21321.3,
+      "currency": "GBP"
+    }
+  ],
+  "cash": 111.56,
+  "fees": 1.89,
+  "total": 459040.38
+}

@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL36 INGB 0685229214",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [],
+  "cash": 6476.27,
+  "fees": 4.31,
+  "total": 6476.27
+}

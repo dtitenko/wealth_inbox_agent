@@ -1,0 +1,61 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "1845832",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 24.1081,
+      "price": 190.35,
+      "value": 4588.98,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 353.0,
+      "price": 429.73,
+      "value": 151694.69,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 234.0,
+      "price": 266.17,
+      "value": 62283.78,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 235.0,
+      "price": 136.38,
+      "value": 32049.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 398.719,
+      "price": 159.81,
+      "value": 63719.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 253.0,
+      "price": 248.55,
+      "value": 62883.15,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14573.83,
+  "fees": 2.28,
+  "total": 391793.01
+}

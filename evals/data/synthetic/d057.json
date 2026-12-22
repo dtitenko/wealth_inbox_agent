@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "14385311",
+  "currency": "EUR",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "holdings": [
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 88.0,
+      "price": 107.89,
+      "value": 9494.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 29.3529,
+      "price": 43.85,
+      "value": 1287.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 373.0134,
+      "price": 26.83,
+      "value": 10007.95,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 305.0,
+      "price": 204.04,
+      "value": 62232.2,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 21699.97,
+  "fees": 4.11,
+  "total": 104721.56
+}

@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "96144941",
+  "currency": "EUR",
+  "period_start": "2025-06-01",
+  "period_end": "2025-06-30",
+  "holdings": [
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 259.0,
+      "price": 47.22,
+      "value": 12229.98,
+      "currency": "USD"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 146.0,
+      "price": 216.01,
+      "value": 31537.46,
+      "currency": "GBP"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 97.0,
+      "price": 274.35,
+      "value": 26611.95,
+      "currency": "GBP"
+    }
+  ],
+  "cash": 18371.04,
+  "fees": 6.89,
+  "total": 96247.45
+}

@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "48126812",
+  "currency": "EUR",
+  "period_start": "2026-01-01",
+  "period_end": "2026-01-31",
+  "holdings": [
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 345.3139,
+      "price": 219.58,
+      "value": 75824.03,
+      "currency": "USD"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 269.1808,
+      "price": 413.06,
+      "value": 111187.82,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 189.0,
+      "price": 120.77,
+      "value": 22825.53,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 104.0,
+      "price": 389.84,
+      "value": 40543.36,
+      "currency": "GBP"
+    }
+  ],
+  "cash": 14585.96,
+  "fees": 0.97,
+  "total": 265198.96
+}

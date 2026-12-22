@@ -1,0 +1,77 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "7889308",
+  "currency": "EUR",
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-31",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 172.3908,
+      "price": 118.39,
+      "value": 20409.35,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 138.026,
+      "price": 92.7,
+      "value": 12795.01,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 330.0,
+      "price": 420.07,
+      "value": 138623.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 95.644,
+      "price": 48.73,
+      "value": 4660.73,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 385.0,
+      "price": 69.4,
+      "value": 26719.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 324.0,
+      "price": 143.92,
+      "value": 46630.08,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 120.0,
+      "price": 72.0,
+      "value": 8640.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 254.0594,
+      "price": 134.25,
+      "value": 34107.47,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8256.42,
+  "fees": 12.26,
+  "total": 300841.16
+}

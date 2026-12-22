@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "3858929",
+  "currency": "EUR",
+  "period_start": "2025-08-01",
+  "period_end": "2025-08-31",
+  "holdings": [
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 280.0,
+      "price": 357.37,
+      "value": 100063.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 253.0,
+      "price": 213.51,
+      "value": 54018.03,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 308.0501,
+      "price": 406.34,
+      "value": 125173.08,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 169.0,
+      "price": 247.31,
+      "value": 41795.39,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 385.0,
+      "price": 234.15,
+      "value": 90147.75,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16797.95,
+  "fees": 0.0,
+  "total": 427995.8
+}

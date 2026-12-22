@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "85838111",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 189.0,
+      "price": 249.07,
+      "value": 47074.23,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 371.7968,
+      "price": 66.77,
+      "value": 24824.87,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 269.3348,
+      "price": 324.47,
+      "value": 87391.06,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 322.0,
+      "price": 306.03,
+      "value": 98541.66,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 374.3187,
+      "price": 202.89,
+      "value": 75945.52,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 135.0,
+      "price": 64.17,
+      "value": 8662.95,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 399.0,
+      "price": 324.46,
+      "value": 129459.54,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 5116.38,
+  "fees": 12.07,
+  "total": 477016.21
+}

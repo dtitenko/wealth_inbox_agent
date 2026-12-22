@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "87299777",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 36.516,
+      "price": 318.25,
+      "value": 11621.22,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 47.0,
+      "price": 281.3,
+      "value": 13221.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 346.0,
+      "price": 31.48,
+      "value": 10892.08,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 3218.32,
+  "fees": 4.89,
+  "total": 38952.72
+}

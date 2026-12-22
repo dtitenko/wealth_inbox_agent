@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL51 INGB 0370319020",
+  "currency": "EUR",
+  "period_start": "2025-08-01",
+  "period_end": "2025-08-31",
+  "holdings": [],
+  "cash": 2493.61,
+  "fees": 3.48,
+  "total": 2493.61
+}

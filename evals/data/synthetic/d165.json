@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "72969762",
+  "currency": "EUR",
+  "period_start": "2025-06-01",
+  "period_end": "2025-06-30",
+  "holdings": [
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 341.0,
+      "price": 150.7,
+      "value": 51388.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 71.8745,
+      "price": 109.19,
+      "value": 7847.98,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 94.0,
+      "price": 408.99,
+      "value": 38445.06,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 11310.18,
+  "fees": 0.0,
+  "total": 108991.92
+}

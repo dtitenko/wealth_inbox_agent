@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "87182079",
+  "currency": "EUR",
+  "period_start": "2025-07-01",
+  "period_end": "2025-07-31",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 342.0,
+      "price": 85.59,
+      "value": 29271.78,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 256.0,
+      "price": 161.85,
+      "value": 41433.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 151.4528,
+      "price": 54.37,
+      "value": 8234.49,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 128.0,
+      "price": 29.52,
+      "value": 3778.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 40.0367,
+      "price": 404.19,
+      "value": 16182.43,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 346.0,
+      "price": 362.66,
+      "value": 125480.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 94.0,
+      "price": 448.53,
+      "value": 42161.82,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 21243.97,
+  "fees": 6.05,
+  "total": 287787.01
+}

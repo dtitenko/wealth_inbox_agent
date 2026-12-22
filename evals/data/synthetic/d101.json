@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "10359577",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 314.2656,
+      "price": 12.67,
+      "value": 3981.75,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 102.0,
+      "price": 244.07,
+      "value": 24895.14,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 114.0,
+      "price": 246.1,
+      "value": 28055.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 13.0,
+      "price": 159.44,
+      "value": 2072.72,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 5.0,
+      "price": 419.21,
+      "value": 2096.05,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 22802.55,
+  "fees": 0.0,
+  "total": 83903.61
+}

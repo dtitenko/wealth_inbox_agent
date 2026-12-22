@@ -1,0 +1,37 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "7585787",
+  "currency": "EUR",
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "holdings": [
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 364.0,
+      "price": 113.31,
+      "value": 41244.84,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 104.0,
+      "price": 97.58,
+      "value": 10148.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 338.0,
+      "price": 84.58,
+      "value": 28588.04,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 18786.78,
+  "fees": 3.65,
+  "total": 98767.98
+}

@@ -1,0 +1,61 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "8241715",
+  "currency": "EUR",
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 162.0,
+      "price": 368.89,
+      "value": 59760.18,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 90.0,
+      "price": 223.17,
+      "value": 20085.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 374.0,
+      "price": 54.18,
+      "value": 20263.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 112.0,
+      "price": 445.32,
+      "value": 49875.84,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 5.3936,
+      "price": 123.78,
+      "value": 667.62,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 2.0,
+      "price": 442.92,
+      "value": 885.84,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8138.85,
+  "fees": 8.78,
+  "total": null
+}

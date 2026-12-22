@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "80758385",
+  "currency": "EUR",
+  "period_start": "2025-02-01",
+  "period_end": "2025-02-28",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 282.932,
+      "price": 132.71,
+      "value": 37547.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 306.0,
+      "price": 238.89,
+      "value": 73100.34,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 352.0,
+      "price": 149.18,
+      "value": 52511.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 292.0,
+      "price": 346.3,
+      "value": 101119.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 71.0,
+      "price": 22.41,
+      "value": 1591.11,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 9761.69,
+  "fees": 0.93,
+  "total": 275632.01
+}

@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "15157087",
+  "currency": "EUR",
+  "period_start": "2025-10-01",
+  "period_end": "2025-10-31",
+  "holdings": [
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 134.6787,
+      "price": 267.88,
+      "value": 36077.73,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 360.0,
+      "price": 345.33,
+      "value": 124318.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 132.1374,
+      "price": 20.51,
+      "value": 2710.14,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 122.0,
+      "price": 131.22,
+      "value": 16008.84,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 218.0,
+      "price": 210.17,
+      "value": 45817.06,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 204.0,
+      "price": 214.0,
+      "value": 43656.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 266.0,
+      "price": 163.46,
+      "value": 43480.36,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16949.59,
+  "fees": 3.91,
+  "total": 329018.52
+}

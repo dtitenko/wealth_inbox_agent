@@ -1,0 +1,93 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "22625759",
+  "currency": "EUR",
+  "period_start": "2025-05-01",
+  "period_end": "2025-05-31",
+  "holdings": [
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 228.0,
+      "price": 413.17,
+      "value": 94202.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 130.0,
+      "price": 55.74,
+      "value": 7246.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 272.7248,
+      "price": 402.6,
+      "value": 109799.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 162.0,
+      "price": 432.23,
+      "value": 70021.26,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 254.0,
+      "price": 430.01,
+      "value": 109222.54,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 248.0,
+      "price": 93.87,
+      "value": 23279.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 247.0,
+      "price": 27.95,
+      "value": 6903.65,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 300.719,
+      "price": 114.89,
+      "value": 34549.61,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 179.0,
+      "price": 262.8,
+      "value": 47041.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 354.4182,
+      "price": 449.33,
+      "value": 159250.73,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14808.35,
+  "fees": 3.0,
+  "total": 676325.06
+}

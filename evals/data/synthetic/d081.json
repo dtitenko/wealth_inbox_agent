@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "44582969",
+  "currency": "EUR",
+  "period_start": "2025-08-01",
+  "period_end": "2025-08-31",
+  "holdings": [
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 364.5305,
+      "price": 209.35,
+      "value": 76314.46,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 34.0,
+      "price": 91.35,
+      "value": 3105.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 236.9627,
+      "price": 176.46,
+      "value": 41814.44,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 315.0,
+      "price": 391.8,
+      "value": 123417.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 353.4263,
+      "price": 108.17,
+      "value": 38230.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 219.0,
+      "price": 399.4,
+      "value": 87468.6,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 21308.6,
+  "fees": 13.28,
+  "total": 391659.12
+}

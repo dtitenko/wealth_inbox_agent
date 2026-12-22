@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "1074706",
+  "currency": "EUR",
+  "period_start": "2025-05-01",
+  "period_end": "2025-05-31",
+  "holdings": [
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 232.0,
+      "price": 374.95,
+      "value": 86988.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 274.0,
+      "price": 115.97,
+      "value": 31775.78,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 393.0555,
+      "price": 29.41,
+      "value": 11559.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 168.0,
+      "price": 235.41,
+      "value": 39548.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 25.0,
+      "price": 324.83,
+      "value": 8120.75,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14276.3,
+  "fees": 14.27,
+  "total": 192269.87
+}

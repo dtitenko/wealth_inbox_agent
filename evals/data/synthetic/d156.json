@@ -1,0 +1,61 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "9685874",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 203.0,
+      "price": 189.97,
+      "value": 38563.91,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 265.0,
+      "price": 410.52,
+      "value": 108787.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 253.0,
+      "price": 21.77,
+      "value": 5507.81,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 388.0,
+      "price": 245.24,
+      "value": 95153.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 245.0,
+      "price": 45.92,
+      "value": 11250.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 267.9348,
+      "price": 159.26,
+      "value": 42671.3,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14706.9,
+  "fees": 14.68,
+  "total": 316641.24
+}

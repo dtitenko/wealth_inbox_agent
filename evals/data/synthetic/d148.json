@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "6340260",
+  "currency": "EUR",
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-30",
+  "holdings": [
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 25.0,
+      "price": 337.66,
+      "value": 8441.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 4.0,
+      "price": 109.64,
+      "value": 438.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 247.0,
+      "price": 94.15,
+      "value": 23255.05,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 71.0573,
+      "price": 191.81,
+      "value": 13629.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 391.0,
+      "price": 260.82,
+      "value": 101980.62,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 4061.72,
+  "fees": 12.29,
+  "total": 151806.95
+}

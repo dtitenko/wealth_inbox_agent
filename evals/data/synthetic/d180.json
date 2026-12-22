@@ -1,0 +1,45 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "2228671",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 222.0,
+      "price": 294.44,
+      "value": 65365.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 259.0,
+      "price": 153.02,
+      "value": 39632.18,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 286.9446,
+      "price": 350.79,
+      "value": 100657.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 71.0,
+      "price": 71.81,
+      "value": 5098.51,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 23513.32,
+  "fees": 7.73,
+  "total": 234266.99
+}

@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "75916717",
+  "currency": "EUR",
+  "period_start": "2026-04-01",
+  "period_end": "2026-04-30",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 143.6573,
+      "price": 191.58,
+      "value": 27521.87,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 142.0,
+      "price": 105.63,
+      "value": 14999.46,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 159.0,
+      "price": 305.74,
+      "value": 48612.66,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 301.0,
+      "price": 372.84,
+      "value": 112224.84,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 25.0245,
+      "price": 313.55,
+      "value": 7846.43,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16240.28,
+  "fees": 1.79,
+  "total": 227445.54
+}

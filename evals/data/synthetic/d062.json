@@ -1,0 +1,77 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "59071760",
+  "currency": "EUR",
+  "period_start": "2026-07-01",
+  "period_end": "2026-07-31",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 202.0,
+      "price": 98.37,
+      "value": 19870.74,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 56.0,
+      "price": 200.19,
+      "value": 11210.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 46.0739,
+      "price": 31.85,
+      "value": 1467.45,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 341.0,
+      "price": 390.08,
+      "value": 133017.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 188.0,
+      "price": 309.94,
+      "value": 58268.72,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 95.0,
+      "price": 188.02,
+      "value": 17861.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 198.0,
+      "price": 57.48,
+      "value": 11381.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 146.4236,
+      "price": 37.03,
+      "value": 5422.07,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 12841.38,
+  "fees": 8.5,
+  "total": 271341.22
+}

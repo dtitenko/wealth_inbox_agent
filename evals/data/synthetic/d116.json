@@ -1,0 +1,85 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "8748153",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 339.1817,
+      "price": 423.35,
+      "value": 143592.57,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 364.0,
+      "price": 71.92,
+      "value": 26178.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 269.0,
+      "price": 24.95,
+      "value": 6711.55,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 322.0,
+      "price": 36.27,
+      "value": 11678.94,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 238.0,
+      "price": 37.5,
+      "value": 8925.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 101.0,
+      "price": 325.34,
+      "value": 32859.34,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 248.0,
+      "price": 44.73,
+      "value": 11093.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 220.0,
+      "price": 195.4,
+      "value": 42988.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 63.0,
+      "price": 111.15,
+      "value": 7002.45,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 5147.97,
+  "fees": 0.0,
+  "total": 296177.74
+}

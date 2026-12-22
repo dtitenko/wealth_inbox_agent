@@ -1,0 +1,69 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "19915279",
+  "currency": "EUR",
+  "period_start": "2025-06-01",
+  "period_end": "2025-06-30",
+  "holdings": [
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 336.0,
+      "price": 66.99,
+      "value": 22508.64,
+      "currency": "USD"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 218.6412,
+      "price": 145.21,
+      "value": 31748.89,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 330.6055,
+      "price": 97.87,
+      "value": 32356.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 362.0,
+      "price": 178.89,
+      "value": 64758.18,
+      "currency": "GBP"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 230.0,
+      "price": 83.37,
+      "value": 19175.1,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 42.0,
+      "price": 197.08,
+      "value": 8277.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 39.0,
+      "price": 206.45,
+      "value": 8051.55,
+      "currency": "GBP"
+    }
+  ],
+  "cash": 16722.48,
+  "fees": 3.1,
+  "total": 213422.52
+}

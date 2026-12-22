@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "21900998",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 227.0,
+      "price": 319.21,
+      "value": 72460.67,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 252.0,
+      "price": 174.91,
+      "value": 44077.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 149.0,
+      "price": 46.51,
+      "value": 6929.99,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 157.0,
+      "price": 400.38,
+      "value": 62859.66,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 9.0,
+      "price": 76.06,
+      "value": 684.54,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 12691.93,
+  "fees": 4.27,
+  "total": 199704.11
+}

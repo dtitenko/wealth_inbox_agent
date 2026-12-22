@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL50 INGB 0903425993",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [],
+  "cash": 8320.0,
+  "fees": 2.31,
+  "total": 8320.0
+}

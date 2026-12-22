@@ -1,0 +1,45 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "9945593",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 218.2256,
+      "price": 245.44,
+      "value": 53561.29,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 344.7843,
+      "price": 264.75,
+      "value": 91281.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 143.0,
+      "price": 297.9,
+      "value": 42599.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 230.0,
+      "price": 46.22,
+      "value": 10630.6,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16232.18,
+  "fees": 11.89,
+  "total": 214305.41
+}

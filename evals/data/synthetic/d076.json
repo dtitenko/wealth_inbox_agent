@@ -1,0 +1,77 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "3346639",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 96.0,
+      "price": 162.8,
+      "value": 15628.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 70.0,
+      "price": 369.44,
+      "value": 25860.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 64.0,
+      "price": 408.85,
+      "value": 26166.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 52.33,
+      "price": 302.36,
+      "value": 15822.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 230.0,
+      "price": 371.58,
+      "value": 85463.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 108.0,
+      "price": 395.65,
+      "value": 42730.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 185.5791,
+      "price": 243.72,
+      "value": 45229.34,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 279.1298,
+      "price": 347.01,
+      "value": 96860.83,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 22530.88,
+  "fees": 4.23,
+  "total": 376293.15
+}

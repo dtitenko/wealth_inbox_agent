@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL91 INGB 0141536352",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [],
+  "cash": 23906.21,
+  "fees": 1.63,
+  "total": 23906.21
+}

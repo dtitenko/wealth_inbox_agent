@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "9122744",
+  "currency": "EUR",
+  "period_start": "2025-05-01",
+  "period_end": "2025-05-31",
+  "holdings": [
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 157.8221,
+      "price": 31.37,
+      "value": 4950.88,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 58.9675,
+      "price": 418.24,
+      "value": 24662.57,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 260.0,
+      "price": 394.87,
+      "value": 102666.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 381.0,
+      "price": 17.31,
+      "value": 6595.11,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 227.0,
+      "price": 231.69,
+      "value": 52593.63,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8090.63,
+  "fees": 7.66,
+  "total": 199559.02
+}

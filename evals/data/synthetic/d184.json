@@ -1,0 +1,77 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "7714318",
+  "currency": "EUR",
+  "period_start": "2026-07-01",
+  "period_end": "2026-07-31",
+  "holdings": [
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 32.0,
+      "price": 64.64,
+      "value": 2068.48,
+      "currency": "USD"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 181.0,
+      "price": 333.54,
+      "value": 60370.74,
+      "currency": "GBP"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 52.0,
+      "price": 430.97,
+      "value": 22410.44,
+      "currency": "USD"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 12.0,
+      "price": 9.08,
+      "value": 108.96,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 281.0,
+      "price": 120.39,
+      "value": 33829.59,
+      "currency": "GBP"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 205.8294,
+      "price": 370.36,
+      "value": 76230.98,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 201.3923,
+      "price": 313.44,
+      "value": 63124.4,
+      "currency": "USD"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 173.0,
+      "price": 118.47,
+      "value": 20495.31,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 13132.54,
+  "fees": 6.34,
+  "total": 294375.37
+}

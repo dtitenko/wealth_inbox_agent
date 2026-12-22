@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL45 INGB 0361286687",
+  "currency": "EUR",
+  "period_start": "2025-02-01",
+  "period_end": "2025-02-28",
+  "holdings": [],
+  "cash": 12360.32,
+  "fees": 2.32,
+  "total": 12360.32
+}

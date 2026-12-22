@@ -1,0 +1,85 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "98283956",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 259.2949,
+      "price": 97.77,
+      "value": 25351.26,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 130.0,
+      "price": 6.58,
+      "value": 855.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 248.6214,
+      "price": 356.7,
+      "value": 88683.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 324.0,
+      "price": 304.1,
+      "value": 98528.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 200.0,
+      "price": 389.92,
+      "value": 77984.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 288.0,
+      "price": 402.73,
+      "value": 115986.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 347.0,
+      "price": 421.28,
+      "value": 146184.16,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 150.8646,
+      "price": 82.06,
+      "value": 12379.95,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 129.0,
+      "price": 27.85,
+      "value": 3592.65,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 15465.93,
+  "fees": 4.16,
+  "total": 585011.24
+}

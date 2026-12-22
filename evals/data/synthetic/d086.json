@@ -1,0 +1,85 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "48949164",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 189.0,
+      "price": 250.16,
+      "value": 47280.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 10.0,
+      "price": 29.46,
+      "value": 294.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 304.1011,
+      "price": 138.75,
+      "value": 42194.03,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 3.3449,
+      "price": 105.36,
+      "value": 352.42,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 170.0,
+      "price": 332.48,
+      "value": 56521.6,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 199.0,
+      "price": 367.9,
+      "value": 73212.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 366.0,
+      "price": 200.65,
+      "value": 73437.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 298.0,
+      "price": 85.9,
+      "value": 25598.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 3.0,
+      "price": 366.96,
+      "value": 1100.88,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 11006.87,
+  "fees": 1.1,
+  "total": 330998.84
+}

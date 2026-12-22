@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "16643774",
+  "currency": "EUR",
+  "period_start": "2026-06-01",
+  "period_end": "2026-06-30",
+  "holdings": [
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 397.0,
+      "price": 48.21,
+      "value": 19139.37,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 385.0,
+      "price": 126.34,
+      "value": 48640.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 381.0,
+      "price": 38.88,
+      "value": 14813.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 72.0,
+      "price": 147.45,
+      "value": 10616.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 229.0,
+      "price": 174.52,
+      "value": 39965.08,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 1236.02,
+  "fees": 11.05,
+  "total": 134411.05
+}

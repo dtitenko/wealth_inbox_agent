@@ -1,0 +1,77 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "7099957",
+  "currency": "EUR",
+  "period_start": "2025-04-01",
+  "period_end": "2025-04-30",
+  "holdings": [
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 121.0,
+      "price": 331.81,
+      "value": 40149.01,
+      "currency": "USD"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 387.0,
+      "price": 83.32,
+      "value": 32244.84,
+      "currency": "GBP"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 204.7964,
+      "price": 176.39,
+      "value": 36124.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 180.0,
+      "price": 60.65,
+      "value": 10917.0,
+      "currency": "USD"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 305.0,
+      "price": 201.6,
+      "value": 61488.0,
+      "currency": "GBP"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 219.0,
+      "price": 441.2,
+      "value": 96622.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 44.0,
+      "price": 384.48,
+      "value": 16917.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 135.5717,
+      "price": 49.6,
+      "value": 6724.36,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 14278.46,
+  "fees": 8.68,
+  "total": 319963.75
+}

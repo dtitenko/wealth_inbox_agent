@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "3811153",
+  "currency": "EUR",
+  "period_start": "2025-02-01",
+  "period_end": "2025-02-28",
+  "holdings": [
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 370.0,
+      "price": 298.21,
+      "value": 110337.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 16.0,
+      "price": 436.21,
+      "value": 6979.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 358.0,
+      "price": 10.24,
+      "value": 3665.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 303.0,
+      "price": 272.8,
+      "value": 82658.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 267.0,
+      "price": 50.95,
+      "value": 13603.65,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 2361.45,
+  "fees": 1.22,
+  "total": 219606.48
+}

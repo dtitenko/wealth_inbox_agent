@@ -1,0 +1,77 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "1822272",
+  "currency": "EUR",
+  "period_start": "2026-07-01",
+  "period_end": "2026-07-31",
+  "holdings": [
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 275.0,
+      "price": 108.05,
+      "value": 29713.75,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 196.2874,
+      "price": 87.98,
+      "value": 17269.37,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 158.0,
+      "price": 227.55,
+      "value": 35952.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 355.9953,
+      "price": 25.49,
+      "value": 9074.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 147.0,
+      "price": 30.13,
+      "value": 4429.11,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 171.0,
+      "price": 132.77,
+      "value": 22703.67,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 99.0,
+      "price": 354.75,
+      "value": 35120.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 349.7027,
+      "price": 372.81,
+      "value": 130372.66,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16820.39,
+  "fees": 6.54,
+  "total": 301456.42
+}

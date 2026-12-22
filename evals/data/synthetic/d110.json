@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "14026862",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 83.0,
+      "price": 123.88,
+      "value": 10282.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 208.0,
+      "price": 291.64,
+      "value": 60661.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 273.0,
+      "price": 392.54,
+      "value": 107163.42,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 227.0474,
+      "price": 276.27,
+      "value": 62726.39,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 22499.13,
+  "fees": 1.15,
+  "total": 263332.1
+}

@@ -1,0 +1,77 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "1301908",
+  "currency": "EUR",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 337.0,
+      "price": 20.35,
+      "value": 6857.95,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 36.749,
+      "price": 270.34,
+      "value": 9934.72,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 384.0,
+      "price": 208.86,
+      "value": 80202.24,
+      "currency": "USD"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 209.0,
+      "price": 322.27,
+      "value": 67354.43,
+      "currency": "USD"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 316.0,
+      "price": 439.39,
+      "value": 138847.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 107.0,
+      "price": 270.75,
+      "value": 28970.25,
+      "currency": "USD"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 256.0,
+      "price": 67.91,
+      "value": 17384.96,
+      "currency": "GBP"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 134.0,
+      "price": 134.94,
+      "value": 18081.96,
+      "currency": "USD"
+    }
+  ],
+  "cash": 22786.43,
+  "fees": 14.32,
+  "total": 380257.95
+}

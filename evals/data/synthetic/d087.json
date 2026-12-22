@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL41 INGB 0740234243",
+  "currency": "EUR",
+  "period_start": "2025-10-01",
+  "period_end": "2025-10-31",
+  "holdings": [],
+  "cash": 1057.49,
+  "fees": 4.12,
+  "total": 1057.49
+}

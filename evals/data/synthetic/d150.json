@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "45392381",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 16.0,
+      "price": 161.76,
+      "value": 2588.16,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 141.0,
+      "price": 263.32,
+      "value": 37128.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 54.2902,
+      "price": 113.62,
+      "value": 6168.45,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 25.0,
+      "price": 271.94,
+      "value": 6798.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 201.0,
+      "price": 160.1,
+      "value": 32180.1,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 10010.97,
+  "fees": 4.34,
+  "total": 94874.3
+}

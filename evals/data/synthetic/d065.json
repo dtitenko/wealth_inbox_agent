@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "62929427",
+  "currency": "EUR",
+  "period_start": "2025-09-01",
+  "period_end": "2025-09-30",
+  "holdings": [
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 78.0,
+      "price": 292.39,
+      "value": 22806.42,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 247.0,
+      "price": 30.41,
+      "value": 7511.27,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 126.0,
+      "price": 267.9,
+      "value": 33755.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 243.0,
+      "price": 36.58,
+      "value": 8888.94,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 474.79,
+  "fees": 8.85,
+  "total": 73436.82
+}

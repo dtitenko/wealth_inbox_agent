@@ -1,0 +1,45 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "8156679",
+  "currency": "EUR",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "holdings": [
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 327.3394,
+      "price": 132.41,
+      "value": 43343.01,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 393.0,
+      "price": 276.31,
+      "value": 108589.83,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 153.0,
+      "price": 223.68,
+      "value": 34223.04,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 199.1425,
+      "price": 332.79,
+      "value": 66272.63,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 9022.47,
+  "fees": 0.0,
+  "total": 261450.98
+}

@@ -1,0 +1,45 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "2916027",
+  "currency": "EUR",
+  "period_start": "2026-01-01",
+  "period_end": "2026-01-31",
+  "holdings": [
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 81.0,
+      "price": 395.35,
+      "value": 32023.35,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 114.0,
+      "price": 67.91,
+      "value": 7741.74,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 262.0521,
+      "price": 329.8,
+      "value": 86424.78,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 111.0,
+      "price": 353.38,
+      "value": 39225.18,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 9074.61,
+  "fees": 2.48,
+  "total": 174489.66
+}

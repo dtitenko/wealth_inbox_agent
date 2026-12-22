@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL82 INGB 0847744210",
+  "currency": "EUR",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "holdings": [],
+  "cash": 3937.27,
+  "fees": 2.24,
+  "total": 3937.27
+}

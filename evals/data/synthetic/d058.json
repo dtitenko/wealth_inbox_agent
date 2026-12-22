@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "96950364",
+  "currency": "EUR",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 393.0,
+      "price": 172.22,
+      "value": 67682.46,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 96.0,
+      "price": 333.58,
+      "value": 32023.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 336.0,
+      "price": 82.96,
+      "value": 27874.56,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 21459.15,
+  "fees": 4.27,
+  "total": 149039.85
+}

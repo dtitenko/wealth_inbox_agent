@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "4930027",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 189.5493,
+      "price": 89.86,
+      "value": 17032.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 50.0,
+      "price": 311.81,
+      "value": 15590.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 152.0,
+      "price": 78.18,
+      "value": 11883.36,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 143.0,
+      "price": 249.06,
+      "value": 35615.58,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 280.5383,
+      "price": 79.16,
+      "value": 22207.41,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 10508.98,
+  "fees": 6.35,
+  "total": null
+}

@@ -1,0 +1,178 @@
+"""Run an extractor over the synthetic set, score it, log the experiment.
+
+    python -m evals.run --model claude-haiku-5-5 --subset smoke --name dev
+    python -m evals.run --model claude-opus-5-5 --subset full --name baseline-opus
+    python -m evals.run ... --check     # exit 1 if below evals/thresholds.json (CI)
+
+Predictions are cached in evals/results/<name>.jsonl: a rerun only calls the API for missing docs.
+"""
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
+from pathlib import Path
+
+import anthropic
+
+from evals.graders import aggregate, score_doc
+from wia.extract import baseline
+from wia.schema import Statement
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data" / "synthetic"
+RESULTS = ROOT / "results"
+EXPERIMENTS = ROOT / "experiments.csv"
+THRESHOLDS = ROOT / "thresholds.json"
+
+# shortcut: hardcoded list prices (USD per MTok in/out) and FX; update when pricing changes.
+PRICES = {"claude-opus-5-5": (4.00, 20.00), "claude-sonnet-5-5": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50)}
+USD_TO_EUR = 0.90
+
+
+def cost_eur(model: str, usage: dict) -> float:
+    pin, pout = PRICES[model]
+    return (usage["input_tokens"] * pin + usage["output_tokens"] * pout) / 1e6 * USD_TO_EUR
+
+
+def prompt_hash() -> str:
+    blob = baseline.PROMPT + json.dumps(Statement.model_json_schema(), sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:8]
+
+
+def load_manifest(subset: str) -> list[dict]:
+    rows = list(csv.DictReader(open(DATA / "manifest.csv", encoding="utf-8")))
+    return [r for r in rows if subset == "full" or r["smoke"] == "1"]
+
+
+def _run_one(doc_id: str, model: str, effort: baseline.Effort) -> dict:
+    pred, usage, latency, stop = baseline.extract((DATA / f"{doc_id}.pdf").read_bytes(), model, effort)
+    return {
+        "id": doc_id,
+        "model": model,
+        "effort": effort,
+        "prompt": prompt_hash(),
+        "stop_reason": stop,
+        "usage": usage,
+        "latency_s": round(latency, 3),
+        "pred": pred.model_dump(mode="json") if pred else None,
+    }
+
+
+def collect(docs: list[dict], model: str, effort: baseline.Effort, path: Path, workers: int) -> int:
+    cached = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            rec = json.loads(line)
+            if (rec["model"], rec["effort"]) != (model, effort):
+                sys.exit(f"{path.name} holds {rec['model']}/{rec['effort']} results; use another --name")
+            cached[rec["id"]] = rec
+    todo = [d["id"] for d in docs if d["id"] not in cached]
+    print(f"{len(docs) - len(todo)} cached, {len(todo)} to run on {model} (effort {effort})")
+    failed = 0
+    with ThreadPoolExecutor(workers) as ex, open(path, "a", encoding="utf-8", newline="\n") as out:
+        futs = {ex.submit(_run_one, i, model, effort): i for i in todo}
+        for n, fut in enumerate(as_completed(futs), 1):
+            try:
+                rec = fut.result()
+            except anthropic.APIError as e:  # infra failure, not a model error: leave uncached so a rerun retries
+                failed += 1
+                print(f"  {futs[fut]}: API error, will retry on rerun: {e}", file=sys.stderr)
+                continue
+            out.write(json.dumps(rec) + "\n")
+            out.flush()
+            print(f"  [{n}/{len(todo)}] {rec['id']} {rec['stop_reason']} {rec['latency_s']}s")
+    return len(todo) - failed
+
+
+def score(docs: list[dict], path: Path, model: str) -> dict:
+    recs = {r["id"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
+    missing = [d["id"] for d in docs if d["id"] not in recs]
+    if missing:
+        sys.exit(f"{len(missing)} docs have no prediction yet (API errors?): rerun to fill {missing[:5]}")
+    rows: list[dict] = []
+    by: dict[str, defaultdict[str, list[dict]]] = {"noise": defaultdict(list), "layout": defaultdict(list)}
+    for d in docs:
+        rec = recs[d["id"]]
+        truth = Statement.model_validate_json((DATA / f"{d['id']}.json").read_text(encoding="utf-8"))
+        pred = Statement.model_validate(rec["pred"]) if rec["pred"] else None
+        row = score_doc(truth, pred) | {"cost_eur": cost_eur(model, rec["usage"]), "latency_s": rec["latency_s"]}
+        rows.append(row)
+        by["noise"][d["noise"]].append(row)
+        by["layout"][d["layout"]].append(row)
+    return {
+        "overall": aggregate(rows),
+        **{f"by_{k}": {g: aggregate(r) for g, r in sorted(v.items())} for k, v in by.items()},
+    }
+
+
+def _print(summary: dict) -> None:
+    keys = ["n", "classification_acc", "field_f1", "zero_error_rate", "cost_eur_p50", "latency_s_p95"]
+
+    def fmt(v: object) -> str:
+        return f"{v:.4f}" if isinstance(v, float) else str(v)
+
+    print("\n" + "group".ljust(28) + "".join(k.rjust(20) for k in keys))
+    for label, m in [("overall", summary["overall"])] + [
+        (f"{k[3:]}={g}", m) for k in ("by_noise", "by_layout") for g, m in summary[k].items()
+    ]:
+        print(label.ljust(28) + "".join(fmt(m[k]).rjust(20) for k in keys))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True, choices=sorted(PRICES))
+    ap.add_argument("--subset", choices=["smoke", "full"], default="smoke")
+    ap.add_argument("--name", required=True, help="experiment name; results go to evals/results/<name>.jsonl")
+    ap.add_argument("--effort", default="medium", choices=["low", "medium", "high", "xhigh", "max"])
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--check", action="store_true", help="fail if below evals/thresholds.json")
+    a = ap.parse_args()
+
+    RESULTS.mkdir(exist_ok=True)
+    docs = load_manifest(a.subset)
+    path = RESULTS / f"{a.name}.jsonl"
+    ran = collect(docs, a.model, a.effort, path, a.workers)
+    summary = score(docs, path, a.model)
+    (RESULTS / f"{a.name}.summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    _print(summary)
+
+    if ran:  # re-scoring a finished run does not add a duplicate row
+        new = not EXPERIMENTS.exists()
+        with open(EXPERIMENTS, "a", newline="", encoding="utf-8") as f:
+            m = summary["overall"]
+            w = csv.writer(f, lineterminator="\n")
+            if new:
+                w.writerow(["date", "name", "model", "effort", "prompt", "subset", *m])
+            w.writerow(
+                [
+                    datetime.now(UTC).date().isoformat(),
+                    a.name,
+                    a.model,
+                    a.effort,
+                    prompt_hash(),
+                    a.subset,
+                    *(round(v, 4) if isinstance(v, float) else v for v in m.values()),
+                ]
+            )
+
+    if a.check:
+        floors = json.loads(THRESHOLDS.read_text())[a.subset]
+        low = {
+            k: (summary["overall"][k], v)
+            for k, v in floors.items()
+            if (summary["overall"][k] > v if k.startswith(("cost", "latency")) else summary["overall"][k] < v)
+        }
+        if low:
+            sys.exit(f"below threshold: {low}")
+        print("thresholds ok")
+
+
+if __name__ == "__main__":
+    main()

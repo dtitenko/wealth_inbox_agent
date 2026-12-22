@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "23473511",
+  "currency": "EUR",
+  "period_start": "2026-01-01",
+  "period_end": "2026-01-31",
+  "holdings": [
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 389.0,
+      "price": 447.49,
+      "value": 174073.61,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 395.0,
+      "price": 130.06,
+      "value": 51373.7,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 181.0,
+      "price": 21.24,
+      "value": 3844.44,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8451.96,
+  "fees": 14.54,
+  "total": 237743.71
+}

@@ -1,0 +1,69 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "5798881",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 170.0,
+      "price": 325.3,
+      "value": 55301.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 120.0,
+      "price": 359.17,
+      "value": 43100.4,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 36.0,
+      "price": 111.2,
+      "value": 4003.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 370.0,
+      "price": 250.59,
+      "value": 92718.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 316.0604,
+      "price": 142.05,
+      "value": 44896.38,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 361.0,
+      "price": 127.84,
+      "value": 46150.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 172.0,
+      "price": 203.18,
+      "value": 34946.96,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 22427.49,
+  "fees": 11.89,
+  "total": 343543.97
+}

@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "38376333",
+  "currency": "EUR",
+  "period_start": "2026-11-01",
+  "period_end": "2026-11-30",
+  "holdings": [
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 134.0,
+      "price": 31.86,
+      "value": 4269.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 59.0,
+      "price": 439.98,
+      "value": 25958.82,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 68.0,
+      "price": 66.5,
+      "value": 4522.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 349.0,
+      "price": 19.19,
+      "value": 6697.31,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 134.0,
+      "price": 250.58,
+      "value": 33577.72,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 17863.56,
+  "fees": 0.0,
+  "total": 92888.65
+}
