@@ -16,7 +16,7 @@ class DocType(StrEnum):
     bank_statement = "bank_statement"
 
 
-# shortcut: money as float, graded with tolerance; switch to Decimal at the ledger boundary (Phase 3).
+# shortcut: money as float, graded with tolerance; the ledger reads the JSON as Decimal instead.
 class Holding(BaseModel):
     isin: str = Field(description="12-character ISIN")
     name: str

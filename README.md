@@ -1,6 +1,6 @@
 # wealth_inbox_agent
 
-A personal wealth tracker that updates itself: forward a financial statement, and an agent extracts the figures, reconciles them and flags anything worth acting on. See [PRD.md](PRD.md).
+A personal wealth tracker that updates itself: forward a financial statement, and an agent extracts the figures, reconciles them and flags anything worth acting on. See [PRD.md](PRD.md) and the [architecture](docs/architecture.md).
 
 Evals come first. This repo starts with the eval harness and a plain-prompt baseline, and every later change has to beat it.
 
@@ -92,6 +92,32 @@ Every run is a row in `evals/experiments.csv`.
 uv run --env-file .env python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset smoke --name my-traced-run
 ```
 
+## Phase 3: ingestion and reconciliation
+
+A web app takes in statements by upload or email, shows each page next to what it would change, and writes to the ledger only on approval. It runs on Cloudflare; upload, email and extraction have all been run there.
+
+| Piece | Where |
+| --- | --- |
+| Web app, queue consumer and email handler (Python Worker) | `app/src/` |
+| Ledger: proposals, diffs, approval | `app/src/ledger.py`, `app/migrations/` |
+| Extraction server (container) and the Worker that starts it | `src/wia/server.py`, `extractor/` |
+
+- **Exact amounts.** Money is stored as cents, other numbers as decimal text. All 200 saved predictions go through the ledger in the tests and match the truth data to the cent.
+- **One approval, one write.** A double click or an outdated diff writes nothing.
+- **Any order.** Months can arrive out of order. A corrected statement replaces the old one, which is kept.
+
+**Run it locally** (works on Windows without Docker). Copy `app/.dev.vars.example` to `app/.dev.vars`, and put `EXTRACTOR_URL=http://127.0.0.1:8080/` in `extractor/.dev.vars`. Then, in two terminals:
+
+```bash
+uv run python -m wia.server                       # extraction; calls the Claude API
+
+(cd extractor && npm ci) && cd app && uv sync
+uv run pywrangler d1 migrations apply wealth-inbox --local
+uv run pywrangler dev -c wrangler.jsonc -c ../extractor/wrangler.jsonc    # http://localhost:8787
+```
+
+To put it online, follow [docs/deploy.md](docs/deploy.md).
+
 ## CI
 
-Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. Every PR also runs the pipeline on the smoke subset with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no API key is stored in the repo.
+Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. It also builds both Workers and checks that the extractor Worker can start its container. Every PR also runs the pipeline on the smoke subset with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no API key is stored in the repo.

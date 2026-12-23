@@ -42,6 +42,33 @@ jobs:
           uv run python -m evals.synth.generate --truth-only
           git diff --exit-code -- evals/data/synthetic
 
+  workers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { enable-cache: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: extractor/package-lock.json }
+      - run: npm ci
+        working-directory: extractor
+      - run: npx tsc
+        working-directory: extractor
+      - run: npx wrangler deploy --dry-run
+        working-directory: extractor
+      - run: uv sync --locked && uv run pywrangler deploy --dry-run
+        working-directory: app
+      - name: The Worker starts the container and gets its answer
+        working-directory: extractor
+        run: |
+          npx wrangler dev --enable-containers --port 8787 > dev.log 2>&1 &
+          for _ in $(seq 60); do
+            code=$(curl -s -m 70 -o reply.json -w '%{http_code}' --data-binary 'not a pdf' localhost:8787 || true)
+            [ "$code" = 422 ] && grep unreadable reply.json && exit 0
+            sleep 2
+          done
+          cat dev.log reply.json; exit 1
+
   eval-smoke:
     if: github.event_name == 'pull_request'
     needs: test

@@ -1,6 +1,6 @@
 """Deterministic checks on an extraction. Any flag sends the document to review.
 
-Flags name the check and the field, never the amounts, so they are safe to log and trace.
+Flags name the check and the field, never the amounts. The field can be an ISIN, so do not log or trace them whole.
 """
 
 import re

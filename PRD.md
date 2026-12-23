@@ -177,14 +177,15 @@ Documents flow left to right and only reach the ledger after the user approves t
 | Layer | Choice | Why |
 | --- | --- | --- |
 | AI services | Python, FastAPI, Pydantic | One language end to end; Python is what AI-engineer roles ask for, and Pydantic gives typed structured output |
-| Agent loop | LangGraph | State, checkpoints and human-in-the-loop interrupts match the approve-the-diff flow |
+| Agent loop | Plain Python; LangGraph only where a flow needs it | Approvals can wait for days and the UI must query them, so their state lives in the database |
 | Models | One small model (Claude Haiku 5.5) classifies and extracts in a single call | With the same prompt it matches Claude Opus 5.5 on all 200 synthetic documents at about 1/30 of the cost, so a separate classification step would only add latency |
-| Storage | Postgres for the ledger, S3-compatible store for raw files | Boring and reliable |
-| Inbound email | Postmark or Mailgun inbound webhooks | No mail server to run |
+| Hosting | Cloudflare Workers and Queues, with a container for extraction | One platform for UI, jobs and storage; PyMuPDF needs a full Python runtime |
+| Storage | Cloudflare D1 for the ledger, R2 for raw files | Managed, with an EU location option |
+| Inbound email | Cloudflare Email Routing | No mail server to run, and no extra company sees the documents |
 | MCP | Official MCP Python SDK, streamable HTTP, OAuth | Works with Claude and ChatGPT clients |
 | Observability | Langfuse | Open source, self-hostable, traces plus eval datasets |
 | Evals in CI | pytest graders + GitHub Actions | Regressions fail the build |
-| UI | Next.js or server-rendered templates | Thin by design |
+| UI | Server-rendered templates, sign-in through Cloudflare Access | Thin by design |
 
 ## Milestones and success metrics
 
@@ -192,7 +193,7 @@ The plan assumes about 10 hours a week over 8 weeks. Each milestone ends with so
 
 1. **Weeks 1–2: Eval harness first.** Synthetic statement generator, 200-document set, graders, CI job. A plain-prompt baseline score is published.
 2. **Weeks 3–4: Extraction pipeline.** Classification, structured extraction, validation pass, source pointers, tracing. Beat the baseline and show the experiments log.
-3. **Week 5: Ingestion and reconciliation.** Forwarding address, dedupe, diff and approve flow, thin review UI.
+3. **Week 5: Ingestion and reconciliation.** Forwarding address, dedupe, diff and approve flow, thin review UI. Done and live, PDF only: CSV, XLSX, email bodies and pension statements are still to do.
 4. **Week 6: MCP server.** Read tools plus `propose_entry`, OAuth, MCP eval set. Demo it working inside Claude.
 5. **Week 7: Proactive agent.** Four alert types, alert eval set, injection eval set.
 6. **Week 8: Hardening and write-up.** Cost and latency tuning, dashboards, README with results, a 3-minute demo video, a short blog post on what the evals taught you.
@@ -217,7 +218,8 @@ The plan assumes about 10 hours a week over 8 weeks. Each milestone ends with so
 ### Decisions
 
 - **Language:** Python end to end: backend, AI services and MCP server.
-- **Agent framework:** LangGraph.
+- **Agent framework:** none by default; LangGraph only where a flow needs it.
+- **Hosting:** Cloudflare, in the EU. Details are in [docs/architecture.md](docs/architecture.md).
 - **First providers:** DEGIRO and ING.
 - **Observability:** Langfuse.
 - **Repository:** private first; decide on going public after v1.

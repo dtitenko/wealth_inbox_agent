@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.filename }}{% endblock %}
+{% block main %}
+<h1>{{ doc.filename }}</h1>
+<p>{{ doc.state|replace("_", " ")|capitalize }}{% if doc.sender %} · from {{ doc.sender }}{% endif %}</p>
+{% if outdated %}<p class="notice" role="alert">Nothing was written: this document or its account changed while the page was open. This is the current version.</p>{% endif %}
+{% if doc.error %}<p class="notice">{{ doc.error|error }}</p>{% endif %}
+{% if doc.state == "quarantined" %}<p class="notice">This came from a sender that is not verified. Run it only if you expected it.</p>{% endif %}
+{% if doc.state == "received" %}<p>Extraction is running. Reload the page in a few seconds.</p>{% endif %}
+
+{% if p %}
+<div class="split">
+<section>
+  <h2>{{ p.provider|upper }} {{ p.account_number }}</h2>
+  <p>{{ p.period_start }} to {{ p.period_end }}</p>
+  {% if p.flags %}
+  <div class="notice"><strong>Check before approving</strong>
+    <ul>{% for f in p.flags %}<li>{{ f|flag }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  {% if not p.text_layer %}<p class="notice">This is a scan, so the figures could not be compared with the text on the page. Check them yourself.</p>{% endif %}
+
+  {% if pending %}
+  <p>
+    {% if diff.first %}No earlier statement for this account.
+    {% elif diff.correction %}Replaces the approved statement for this period.
+    {% else %}Compared with {{ base.period_end }}.{% endif %}
+  </p>
+  {% endif %}
+  <table>
+    <thead><tr><th>Amount</th>{% if base %}<th class="n">Before</th>{% endif %}<th class="n">{{ "New" if base else "Value" }}</th></tr></thead>
+    <tbody>
+    {% for name, old, new in diff.amounts %}
+      <tr{% if base and old != new %} class="changed"{% endif %}>
+        <td>{{ name|capitalize }}{% if name == "total" and p.total_calculated %} <small>calculated, not printed</small>{% endif %}</td>
+        {% if base %}<td class="n">{{ old|money }} {{ base.currency }}</td>{% endif %}
+        <td class="n">{{ new|money }} {{ p.currency }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if diff.positions %}
+  <table>
+    <thead><tr><th>Position</th>{% if base %}<th>Change</th><th class="n">Before</th>{% endif %}<th class="n">{{ "New" if base else "Value" }}</th></tr></thead>
+    <tbody>
+    {% for x in diff.positions %}
+      <tr{% if base and x.kind != "unchanged" %} class="changed"{% endif %}>
+        <td>{{ x.name }}<br><small>{{ x.isin }}</small></td>
+        {% if base %}<td>{{ x.kind }}</td>{% endif %}
+        {% for side in ([x.old, x.new] if base else [x.new]) %}
+        <td class="n">{% if side %}{{ "{:,.2f}".format(side.value) }} {{ x.currency }}<br><small>{{ "{:f}".format(side.quantity) }} units</small>{% else %}none{% endif %}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if pending %}
+  <div class="actions">
+    <form method="post" action="/documents/{{ doc.id }}/approve?proposal={{ p.id }}&base={{ base.id if base else '' }}"><button class="primary">Approve</button></form>
+    <form method="post" action="/documents/{{ doc.id }}/reject?proposal={{ p.id }}"><button>Reject</button></form>
+  </div>
+  {% endif %}
+</section>
+<section>
+  <p><small>Blue boxes show where values were found. Red boxes need a check.</small></p>
+  {% for n in range(1, p.page_count + 1) %}<img src="/documents/{{ doc.id }}/pages/{{ n }}" alt="Page {{ n }} of the statement" loading="lazy">{% endfor %}
+</section>
+</div>
+{% endif %}
+{% if can_rerun %}
+<form method="post" action="/documents/{{ doc.id }}/rerun"><button>{{ "Run extraction" if doc.state == "quarantined" else "Run again" }}</button></form>
+{% endif %}
+{% endblock %}

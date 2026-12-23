@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · Wealth inbox</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <nav><a href="/">Net worth</a> <a href="/inbox">Inbox</a> <a href="/review">To review</a></nav>
+  <main>{% block main %}{% endblock %}</main>
+</body>
+</html>

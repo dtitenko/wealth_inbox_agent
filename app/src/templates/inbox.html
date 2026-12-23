@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<h1>{{ title }}</h1>
+{% if upload %}
+<form id="upload">
+  <label for="files">Upload statements (PDF, up to 50 files of 20 MB)</label>
+  <input id="files" type="file" accept="application/pdf,.pdf" multiple required>
+  <button>Upload</button>
+  <ul id="progress" role="status"></ul>
+</form>
+<script src="/static/app.js" defer></script>
+{% endif %}
+{% if docs %}
+<table>
+  <thead><tr><th>File</th><th>Statement</th><th>Received</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for d in docs %}
+    <tr>
+      <td><a href="/documents/{{ d.id }}">{{ d.filename }}</a>{% if d.sender %}<br><small>from {{ d.sender }}</small>{% endif %}</td>
+      <td>{% if d.provider %}{{ d.provider|upper }} {{ d.account_number }}, {{ d.period_end }}{% endif %}</td>
+      <td>{{ d.received_at[:16]|replace("T", " ") }}</td>
+      <td>
+        {{ d.state|replace("_", " ") }}
+        {% if d.state == "pending_review" and d.flags %}<strong class="bad">{{ d.flags|length }} to check</strong>{% endif %}
+        {% if d.error %}<br><small>{{ d.error|error }}</small>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>{{ "No documents yet." if upload else "Nothing to review." }}</p>
+{% endif %}
+{% endblock %}

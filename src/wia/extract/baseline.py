@@ -1,6 +1,8 @@
 """Plain-prompt baseline: the PDF plus one instruction, structured output, nothing else."""
 
 import base64
+import hashlib
+import json
 import threading
 import time
 from typing import Literal
@@ -17,6 +19,12 @@ _client_lock = threading.Lock()
 
 
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
+
+
+def prompt_hash(prompt: str = PROMPT, output: type[Statement] = Statement) -> str:
+    """Identifies the prompt and output schema a result came from."""
+    blob = prompt + json.dumps(output.model_json_schema(), sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:8]
 
 
 def extract(

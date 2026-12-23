@@ -1,0 +1,4 @@
+# Local settings: copy to .dev.vars. DEV_LOGIN skips sign-in and only works on localhost.
+OWNER_EMAIL=you@example.com
+DEV_LOGIN=1
+MAIL_SENDERS=you@example.com
