@@ -1,6 +1,6 @@
 # wealth_inbox_agent
 
-A personal wealth tracker that updates itself: forward a financial statement, and an agent extracts the figures, reconciles them and flags anything worth acting on. See [PRD.md](PRD.md).
+A personal wealth tracker that updates itself: forward a financial statement, and an agent extracts the figures, reconciles them and flags anything worth acting on. See [PRD.md](PRD.md) and the draft [architecture](docs/architecture.md).
 
 Evals come first. This repo starts with the eval harness and a plain-prompt baseline, and every later change has to beat it.
 
