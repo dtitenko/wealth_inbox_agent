@@ -3,12 +3,14 @@
 import json
 
 import jobs
+import js
 import ledger
+import mail
 import web
 from fastapi import Request
 from workers import Response, asgi, fetch
 
-SETTINGS = ("OWNER_EMAIL", "ACCESS_TEAM_DOMAIN", "ACCESS_AUD", "DEV_LOGIN")
+SETTINGS = ("OWNER_EMAIL", "ACCESS_TEAM_DOMAIN", "ACCESS_AUD", "DEV_LOGIN", "MAIL_SENDERS")
 DEAD_LETTERS = "wealth-inbox-dead"
 
 
@@ -76,3 +78,8 @@ class Default(asgi.entrypoint(web.app)):
             except Exception as e:
                 print(f"job {job['job_id']} will be retried: {type(e).__name__}")  # no message: it could hold figures
                 message.retry()
+
+    async def email(self, message, *_):
+        raw = (await js.Response.new(message.raw).arrayBuffer()).to_bytes()
+        if reason := await mail.receive(services(self.env), raw):
+            message.setReject(reason)
