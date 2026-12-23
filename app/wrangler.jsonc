@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["python_workers"],
   "preview_urls": false,
-  "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "local", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "386bc438-16ea-4451-85f7-c7ca7298d6c5", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "wealth-inbox", "jurisdiction": "eu" }],
   "queues": {
     "producers": [{ "binding": "JOBS", "queue": "wealth-inbox-jobs" }],
@@ -22,6 +22,6 @@
       { "queue": "wealth-inbox-dead", "max_batch_size": 1, "max_batch_timeout": 0 }
     ]
   },
-  "rules": [{ "type": "Data", "globs": ["templates/*"], "fallthrough": true }],
+  "rules": [{ "type": "Data", "globs": ["templates/*.css", "templates/*.js"], "fallthrough": true }],
   "services": [{ "binding": "EXTRACTOR", "service": "wealth-inbox-extractor" }]
 }
