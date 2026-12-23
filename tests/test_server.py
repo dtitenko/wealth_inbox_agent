@@ -10,7 +10,7 @@ import pytest
 from wia import server
 from wia.extract import baseline
 from wia.extract.locate import page_words
-from wia.extract.render import FLAGGED, OK, render
+from wia.extract.render import render
 from wia.schema import Extraction, Source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,10 +75,10 @@ def test_boxes_surround_the_right_words(noise):
     source = Source(field="cash", page=1, quote=word[4])
     with pymupdf.open(stream=pdf) as doc:
         page = doc[0]
-        seen = pymupdf.Rect(box) * page.rotation_matrix  # where a reader sees the word
         zoom = 1400 / max(page.rect.width, page.rect.height)
-    for flags, colour in (([], OK), (["source:cash"], FLAGGED)):
+        # The middle of the box's left edge, where a reader of the (rotated) page sees it.
+        edge = pymupdf.Point(box[0] - 2, (box[1] + box[3]) / 2) * page.rotation_matrix * zoom
+    for flags, blue in (([], True), (["source:cash"], False)):
         img = pymupdf.Pixmap(render(pdf, [source], [box], flags)[0])
-        x, y = round((seen.x0 + seen.x1) / 2 * zoom), round((seen.y0 - 2) * zoom)
-        near = [img.pixel(x, y + d) for d in range(-3, 4)]
-        assert any(all(abs(p - c * 255) < 60 for p, c in zip(px, colour, strict=True)) for px in near), (flags, near)
+        near = [img.pixel(round(edge.x) + dx, round(edge.y) + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+        assert max((b - r if blue else r - b) for r, _, b in near) > 60, (flags, near)

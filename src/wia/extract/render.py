@@ -24,7 +24,7 @@ def render(pdf_bytes: bytes, sources: list[Source], boxes: list[Box | None], fla
         for number, page in enumerate(doc.pages(), 1):
             for bad, on_page, box in marks:
                 if on_page == number:
-                    page.draw_rect(pymupdf.Rect(box) + (-2, -2, 2, 2), color=FLAGGED if bad else OK, width=1.2)
+                    page.draw_rect(pymupdf.Rect(box) + (-2, 0, 2, 0), color=FLAGGED if bad else OK, width=0.8)
             zoom = LONG_SIDE / max(page.rect.width, page.rect.height)
             out.append(page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom)).tobytes("jpeg", jpg_quality=75))
     return out

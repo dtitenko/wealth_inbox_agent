@@ -1,0 +1,219 @@
+import asyncio
+import time
+
+import auth
+import jobs
+import jwt
+import ledger
+import pytest
+import web
+from cryptography.hazmat.primitives.asymmetric import rsa
+from fastapi.testclient import TestClient
+
+from tests.app_fakes import World, reply
+from tests.test_ledger import statement
+
+OWNER = "owner@example.com"
+U = jobs.user_id(OWNER)
+PDF = b"%PDF-1.7 test"
+
+
+@pytest.fixture
+def world():
+    w = World(OWNER_EMAIL=OWNER, DEV_LOGIN="1")
+    web.app.dependency_overrides[web.services] = lambda: w
+    yield w
+    web.app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def client(world):
+    return TestClient(web.app, base_url="http://localhost", headers={"origin": "http://localhost"})
+
+
+def work(w: World) -> None:
+    """Deliver every waiting job once."""
+    while w.queue:
+        job = w.queue.pop(0)
+        asyncio.run(jobs.consume(w, job["document_id"], job["job_id"]))
+
+
+def upload(client, w, extraction, data=PDF, **kw) -> str:
+    url = client.post("/documents", content=data, headers={"x-filename": "jan%20uari.pdf"}).json()["url"]
+    w.answer = (200, reply(extraction, **kw))
+    work(w)
+    return url
+
+
+def form_action(html: str, name: str) -> str:
+    return next(p for p in html.split('"') if f"/{name}" in p).replace("&amp;", "&")
+
+
+def test_upload_review_approve_shows_in_net_worth(client, world):
+    url = upload(client, world, statement(cash=1234.5))
+    html = client.get(url).text
+    assert "jan uari.pdf" in html and "1,234.50 EUR" in html and "No earlier statement" in html
+    assert client.get(f"{url}/pages/1").content == b"jpeg" and client.get(f"{url}/pages/2").status_code == 404
+    approve = form_action(html, "approve")
+    assert "1,255.50" not in client.get("/").text
+    assert client.post(approve, follow_redirects=False).headers["location"] == "/review"
+    assert "1,255.50 EUR" in client.get("/").text
+    again = client.post(approve)  # the double click
+    assert "Nothing was written" in again.text and "Approve<" not in again.text
+
+
+def test_page_opened_before_another_approval_is_outdated(client, world):
+    march = client.get(upload(client, world, statement(3), PDF + b"3")).text
+    feb = client.get(upload(client, world, statement(2, cash=7), PDF + b"2")).text
+    client.post(form_action(feb, "approve"))
+    r = client.post(form_action(march, "approve"))
+    assert "Nothing was written" in r.text and "Compared with 2026-02-28" in r.text
+    assert client.post(form_action(r.text, "approve"), follow_redirects=False).headers["location"] == "/review"
+
+
+def test_same_file_twice_is_one_document(client, world):
+    first, second = (client.post("/documents", content=PDF).json() for _ in range(2))
+    assert first["new"] and not second["new"] and first["url"] == second["url"]
+    assert len(world.queue) == 1 and len(world.files) == 1
+
+
+@pytest.mark.parametrize("data", [b"", b"PK\x03\x04 a spreadsheet", b"%PDF-" + bytes(jobs.MAX_BYTES)])
+def test_other_files_are_refused(client, world, data):
+    r = client.post("/documents", content=data)
+    assert r.status_code == 422 and r.json()["error"] and not world.files and not world.queue
+
+
+def test_repeated_job_calls_the_model_once(client, world):
+    client.post("/documents", content=PDF)
+    world.queue *= 2
+    world.answer = (200, reply(statement()))
+    work(world)
+    assert world.calls == 1
+
+
+def test_outage_leaves_the_job_for_a_retry(client, world):
+    url = client.post("/documents", content=PDF).json()["url"]
+    job = world.queue[0]
+    with pytest.raises(RuntimeError):
+        work(world)
+    assert "Extraction is running" in client.get(url).text
+    asyncio.run(ledger.fail(world.db, job["document_id"], job["job_id"], "gave_up"))  # what the dead letter queue does
+    assert "Run again" in client.get(url).text
+    client.post(f"{url}/rerun")
+    client.post(f"{url}/rerun")
+    assert len(world.queue) == 1
+    world.answer = (200, reply(statement()))
+    work(world)
+    assert "Approve<" in client.get(url).text
+
+
+@pytest.mark.parametrize(
+    "answer, text",
+    [
+        ((422, '{"error": "password_protected"}'), "password-protected"),
+        ((200, reply(statement(cash=1.005))), "cannot be stored exactly"),
+    ],
+)
+def test_permanent_failures_are_explained(client, world, answer, text):
+    url = client.post("/documents", content=PDF).json()["url"]
+    world.answer = answer
+    work(world)
+    html = client.get(url).text
+    assert text in html and "Approve<" not in html and text in client.get("/inbox").text
+
+
+def test_review_queue_puts_flagged_documents_first(client, world):
+    flagged = upload(client, world, statement(1), PDF + b"1", flags=["total", "source:cash"], text_layer=False)
+    clean = upload(client, world, statement(2), PDF + b"2")
+    html = client.get("/review").text
+    assert html.index(flagged) < html.index(clean) and "2 to check" in html
+    page = client.get(flagged).text
+    assert "do not add up" in page and "quoted for this value (cash)" in page and "This is a scan" in page
+
+
+def test_document_text_is_escaped(client, world):
+    s = statement()
+    s["holdings"][0]["name"] = "<script>alert(1)</script>"
+    html = client.get(upload(client, world, s, flags=["source:<img src=x>"])).text
+    assert "<script>alert" not in html and "<img src=x>" not in html
+
+
+def test_rejecting_writes_nothing(client, world):
+    url = upload(client, world, statement())
+    html = client.post(form_action(client.get(url).text, "reject")).text
+    assert "Rejected" in html and "Run again" in html and "Nothing approved yet" in client.get("/").text
+
+
+def test_posts_from_other_sites_are_refused(client, world):
+    for origin in ("https://evil.example", "null", ""):
+        assert client.post("/documents", content=PDF, headers={"origin": origin}).status_code == 403
+    assert not world.files
+
+
+def test_other_users_documents_do_not_exist(client, world):
+    doc = asyncio.run(ledger.add_document(world.db, "someone-else", "theirs", "hash", "f.pdf"))
+    asyncio.run(ledger.fail(world.db, doc["id"], doc["job_id"], "x"))
+    for method, path in [("GET", ""), ("GET", "/pages/1"), ("POST", "/rerun"), ("POST", "/reject?proposal=p")]:
+        assert client.request(method, "/documents/theirs" + path).status_code == 404
+    assert "theirs" not in client.get("/inbox").text and not world.queue
+
+
+# --- sign-in ---
+
+KEY, OTHER = (rsa.generate_private_key(public_exponent=65537, key_size=2048) for _ in range(2))
+ACCESS = dict(OWNER_EMAIL=OWNER, ACCESS_TEAM_DOMAIN="team.example", ACCESS_AUD="aud")
+
+
+def token(key=KEY, kid="k1", **claims) -> str:
+    good = {"iss": "https://team.example", "aud": ["aud"], "exp": time.time() + 60, "email": OWNER}
+    return jwt.encode(good | claims, key, "RS256", headers={"kid": kid})
+
+
+def sign_in(tok, host="app.example", **settings) -> str:
+    w = World(**settings or ACCESS)
+    w.jwks = {"keys": [jwt.algorithms.RSAAlgorithm.to_jwk(KEY.public_key(), as_dict=True) | {"kid": "k1"}]}
+    auth._keys.clear()
+    return asyncio.run(auth.user(w, tok, host))
+
+
+def test_access_token_signs_the_owner_in():
+    assert sign_in(token()) == sign_in(token(email=OWNER.upper())) == U
+
+
+@pytest.mark.parametrize(
+    "tok",
+    [
+        None,
+        "",
+        "garbage",
+        token(OTHER),
+        token(kid="unknown"),
+        token(aud=["another app"]),
+        token(iss="https://evil.example"),
+        token(exp=time.time() - 60),
+        token(email="friend@example.com"),
+        jwt.encode({"email": OWNER}, None, "none"),  # type: ignore[arg-type]
+    ],
+)
+def test_bad_tokens_are_refused(tok):
+    with pytest.raises(auth.Denied):
+        sign_in(tok)
+
+
+def test_missing_configuration_refuses_everyone():
+    for missing in ACCESS:
+        with pytest.raises(auth.Denied):
+            sign_in(token(), **{k: v for k, v in ACCESS.items() if k != missing})
+
+
+def test_dev_login_only_works_on_localhost():
+    with pytest.raises(auth.Denied):
+        sign_in(None, host="app.example", **ACCESS, DEV_LOGIN="1")
+    assert sign_in(None, host="localhost:8787", **ACCESS, DEV_LOGIN="1") == U
+
+
+def test_every_page_needs_a_sign_in(client, world):
+    del world.settings["DEV_LOGIN"]
+    for path in ("/", "/inbox", "/review", "/documents/x", "/documents/x/pages/1", "/static/app.js"):
+        assert client.get(path).status_code == 403, path
+    assert client.post("/documents", content=PDF).status_code == 403 and not world.files

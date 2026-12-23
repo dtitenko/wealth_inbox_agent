@@ -1,0 +1,26 @@
+{
+  "$schema": "../extractor/node_modules/wrangler/config-schema.json",
+  "name": "wealth-inbox-app",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["python_workers"],
+  "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "local", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "wealth-inbox", "jurisdiction": "eu" }],
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "wealth-inbox-jobs" }],
+    "consumers": [
+      {
+        "queue": "wealth-inbox-jobs",
+        "max_batch_size": 1,
+        "max_batch_timeout": 0,
+        "max_concurrency": 1, // the extractor runs a single container
+        "max_retries": 3,
+        "retry_delay": 60,
+        "dead_letter_queue": "wealth-inbox-dead"
+      },
+      { "queue": "wealth-inbox-dead", "max_batch_size": 1, "max_batch_timeout": 0 }
+    ]
+  },
+  "rules": [{ "type": "Data", "globs": ["templates/*"], "fallthrough": true }],
+  "services": [{ "binding": "EXTRACTOR", "service": "wealth-inbox-extractor" }]
+}
