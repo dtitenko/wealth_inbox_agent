@@ -193,7 +193,7 @@ The plan assumes about 10 hours a week over 8 weeks. Each milestone ends with so
 
 1. **Weeks 1–2: Eval harness first.** Synthetic statement generator, 200-document set, graders, CI job. A plain-prompt baseline score is published.
 2. **Weeks 3–4: Extraction pipeline.** Classification, structured extraction, validation pass, source pointers, tracing. Beat the baseline and show the experiments log.
-3. **Week 5: Ingestion and reconciliation.** Forwarding address, dedupe, diff and approve flow, thin review UI. PDF only for now: CSV, XLSX, email bodies and pension statements are still to do.
+3. **Week 5: Ingestion and reconciliation.** Forwarding address, dedupe, diff and approve flow, thin review UI. Done and live, PDF only: CSV, XLSX, email bodies and pension statements are still to do.
 4. **Week 6: MCP server.** Read tools plus `propose_entry`, OAuth, MCP eval set. Demo it working inside Claude.
 5. **Week 7: Proactive agent.** Four alert types, alert eval set, injection eval set.
 6. **Week 8: Hardening and write-up.** Cost and latency tuning, dashboards, README with results, a 3-minute demo video, a short blog post on what the evals taught you.

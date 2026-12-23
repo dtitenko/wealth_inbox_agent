@@ -51,8 +51,8 @@ Until step 5 is done, every page answers 403. That is intended.
 ## 5. Sign-in
 
 1. In the dashboard, open the `wealth-inbox-app` Worker and turn on **Cloudflare Access** for its `workers.dev` address.
-2. Limit the policy to your own email address.
-3. Copy the application's audience tag (AUD), and set both values:
+2. Limit the policy to yourself. The default, *Cloudflare Account Member*, admits every member of your account; add a **require** rule with your own email address. Never use *Emails ending in* with a public mail domain such as gmail.com.
+3. Copy the application's audience tag (AUD), and set both values. The team domain is the host of the login page that a signed-out visit redirects to.
 
 ```bash
 uv run pywrangler secret put ACCESS_AUD
@@ -63,7 +63,7 @@ Check: signed out, the address shows the Access login. Signed in, it shows the n
 
 ## 6. Email
 
-1. Add your domain under **Email Routing** in the dashboard. Existing mail (MX) records for another provider block this, so use a domain or subdomain without mail.
+1. Add your domain under **Email Routing** in the dashboard. Existing mail (MX) records for another provider block this, so use a domain without mail. A null MX record counts too.
 2. Create a custom address that cannot be guessed, for example `u-` plus the output of `openssl rand -hex 8`, with the action **Send to a Worker → wealth-inbox-app**.
 3. Set who may send statements, separated by commas:
 
@@ -72,6 +72,14 @@ uv run pywrangler secret put MAIL_SENDERS
 ```
 
 Forwarding by hand sends from your own address. An automatic forwarding rule can keep the bank's address as the sender, so add that address too. A message that is not on the list, or fails DMARC, waits in the inbox as *quarantined*.
+
+Check: send a synthetic statement from `evals/data/synthetic/` to the address. It should reach *pending review* within a minute or so. Reject it afterwards.
+
+## Logs
+
+Both Workers keep their logs, under **Observability** in the dashboard. A failed job shows there as `job ... will be retried`; the reason is in the container's log, under **Containers**. Our own messages contain no figures or addresses, but Cloudflare also records each request and email event, which can include document IDs and mail addresses.
+
+Wrangler may warn that `issue_detection` is an unexpected field. The deploy still works.
 
 ## Delete everything
 
