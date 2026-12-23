@@ -32,6 +32,8 @@ npx wrangler deploy
 npx wrangler secret put ANTHROPIC_API_KEY
 ```
 
+The key must be scoped to one workspace; an organization-wide key is refused. A running container keeps the old key, so after changing it wait 5 idle minutes before running a document.
+
 Optional tracing: also set `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL`.
 
 ## 4. App
