@@ -38,5 +38,6 @@ def run(
                 flags = validate(pred, boxes, pages)
         else:
             pred = None
-        span.set_attribute("wia.review_flags", flags)
+        # Only the check names: the full flags contain ISINs, which show what the user owns.
+        span.set_attribute("wia.review_flags", sorted({f.split(":")[0] for f in flags}))
         return pred, usage, latency, stop, flags, boxes

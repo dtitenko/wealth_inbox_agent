@@ -22,7 +22,9 @@ def test_one_document_span_holds_the_steps(monkeypatch):
     assert document.parent is None and document.context
     for child in (locate, validate):
         assert child.parent and child.parent.span_id == document.context.span_id
-    assert document.attributes and flags and document.attributes["wia.review_flags"] == tuple(flags)
+    assert document.attributes and any(":" in f for f in flags)
+    # check names only: the part after the colon can be an ISIN
+    assert document.attributes["wia.review_flags"] == tuple(sorted({f.split(":")[0] for f in flags}))
 
 
 def test_setup_is_off_without_keys(monkeypatch):

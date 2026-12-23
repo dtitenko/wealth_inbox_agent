@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wealth-inbox-extractor",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "dev": { "enable_containers": false }, // not supported on Windows; see EXTRACTOR_URL in src/index.ts
+  "containers": [
+    {
+      "class_name": "Extractor",
+      "image": "./Dockerfile",
+      "image_build_context": "..",
+      "instance_type": "basic",
+      "max_instances": 1,
+      "constraints": { "jurisdiction": "eu" }
+    }
+  ],
+  "durable_objects": { "bindings": [{ "name": "EXTRACTOR", "class_name": "Extractor" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Extractor"] }]
+}

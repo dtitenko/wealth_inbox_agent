@@ -10,7 +10,6 @@ Predictions are cached in evals/results/<name>.jsonl: a rerun only calls the API
 
 import argparse
 import csv
-import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -42,9 +41,7 @@ def cost_eur(model: str, usage: dict) -> float:
 
 
 def prompt_hash(extractor: str) -> str:
-    prompt, schema = (pipeline.PROMPT, Extraction) if extractor == "pipeline" else (baseline.PROMPT, Statement)
-    blob = prompt + json.dumps(schema.model_json_schema(), sort_keys=True)
-    return hashlib.sha256(blob.encode()).hexdigest()[:8]
+    return baseline.prompt_hash(pipeline.PROMPT, Extraction) if extractor == "pipeline" else baseline.prompt_hash()
 
 
 def load_manifest(subset: str) -> list[dict]:

@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Cloudflare Workers
+node_modules/
+.wrangler/
+.dev.vars
+.venv-workers/
+python_modules/
