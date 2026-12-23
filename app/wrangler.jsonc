@@ -4,6 +4,7 @@
   "main": "src/entry.py",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["python_workers"],
+  "preview_urls": false,
   "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "local", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "wealth-inbox", "jurisdiction": "eu" }],
   "queues": {
