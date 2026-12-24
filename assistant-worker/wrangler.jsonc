@@ -1,0 +1,24 @@
+{
+  // The MCP server. The code is in app/src, next to the ledger it reads; only the dependencies differ.
+  // A separate Worker because the app already uses most of its 128 MB of memory.
+  "$schema": "../extractor/node_modules/wrangler/config-schema.json",
+  "name": "wealth-inbox-assistant",
+  "main": "../app/src/assistant_entry.py",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["python_workers"],
+  "preview_urls": false,
+  "observability": {
+    // As in app/wrangler.jsonc.
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true,
+      "destinations": ["grafana-logs"]
+    },
+    "traces": { "enabled": false, "head_sampling_rate": 1, "persist": true },
+    "issue_detection": { "enabled": false }
+  },
+  // The app owns the migrations.
+  "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "386bc438-16ea-4451-85f7-c7ca7298d6c5" }]
+}

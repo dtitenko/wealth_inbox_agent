@@ -344,3 +344,12 @@ async def latest_snapshots(db: Db, user: str) -> list[Row]:
         " (SELECT MAX(period_end) FROM snapshots WHERE account_id = a.id AND active = 1) ORDER BY a.provider, a.number",
         user,
     )
+
+
+def totals(snapshots: list[Row]) -> dict[str, int | None]:
+    """Per currency: converting between them needs a rate source we do not have. None if any part is unknown."""
+    out: dict[str, int | None] = {}
+    for s in snapshots:
+        known = out.get(s["currency"], 0)
+        out[s["currency"]] = None if known is None or s["total"] is None else known + s["total"]
+    return out

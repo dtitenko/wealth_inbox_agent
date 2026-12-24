@@ -58,6 +58,8 @@ jobs:
         working-directory: extractor
       - run: uv sync --locked && uv run pywrangler deploy --dry-run
         working-directory: app
+      - run: uv sync --locked && uv run pywrangler deploy --dry-run
+        working-directory: assistant-worker
       - name: The Worker starts the container and gets its answer
         working-directory: extractor
         run: |
@@ -123,6 +125,8 @@ jobs:
         working-directory: app
       - run: uv run pywrangler deploy
         working-directory: app
+      - run: uv sync --locked && uv run pywrangler deploy
+        working-directory: assistant-worker
 
   eval-smoke:
     if: github.event_name == 'pull_request'
