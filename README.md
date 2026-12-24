@@ -116,7 +116,7 @@ uv run pywrangler d1 migrations apply wealth-inbox --local
 uv run pywrangler dev -c wrangler.jsonc -c ../extractor/wrangler.jsonc    # http://localhost:8787
 ```
 
-**Monitoring.** The app's logs go to Grafana Cloud. A dashboard counts extracted and failed documents, retries and refused sign-ins, and an alert is sent when a document runs out of retries. Both are code, in `infra/`.
+**Monitoring.** The app's logs go to Grafana Cloud. A dashboard counts extracted and failed documents, retries and refused sign-ins, and shows requests, CPU and memory from Cloudflare. Alerts are sent when a document runs out of retries or a Worker hits a limit. All of it is code, in `infra/`.
 
 To put it online, follow [docs/deploy.md](docs/deploy.md).
 

@@ -14,19 +14,20 @@ set -a; . ./.env; set +a
 
 ## 2. Grafana
 
-A dashboard and an alert, on [Grafana Cloud](https://grafana.com/products/cloud/)'s free plan. OpenTofu creates both, but not the account or the connection from Cloudflare:
+A dashboard and two alerts, on [Grafana Cloud](https://grafana.com/products/cloud/)'s free plan. OpenTofu creates them, but not the account or the connection from Cloudflare:
 
 1. Create an account and a stack in an **EU region**.
 2. In the stack, under **Administration → Users and access → Service accounts**, create an account with the *Admin* role and add a token (`glsa_...`). *Editor* is not enough: it cannot read the folder it creates. Put the token in `.env` as `GRAFANA_AUTH`, and the stack's address (`https://<stack>.grafana.net`) as `GRAFANA_URL`.
 3. In the Grafana Cloud portal, open **OpenTelemetry → Configure** on the stack and create a token (`glc_...`). Note the endpoint and the instance ID. The wizard's connection test looks for traces, so it fails here; ignore it.
 4. In the Cloudflare dashboard, under **Observability → Destinations**, add a *logs* destination named exactly `grafana-logs`: the endpoint followed by `/v1/logs`, with the header `Authorization` set to `Basic ` plus the base64 of `<instance ID>:<token>`. The bare token gives *Bad Request*.
-5. In Grafana, under **Alerting → Contact points**, put your address in the default contact point and press **Test**.
+5. In Cloudflare, create a second API token with only *Account Analytics: Read*, for this account only. Put it in `.env` as `CLOUDFLARE_ANALYTICS_TOKEN`. Grafana uses it to query requests, CPU and memory, so do not reuse the token from step 1, which can edit. OpenTofu also keeps it in its state, in the private R2 bucket.
+6. In Grafana, under **Alerting → Contact points**, put your address in the default contact point and press **Test**.
 
 Check that the Loki data source has the UID `grafanacloud-logs` (it is in the address of its settings page). `infra/grafana.tf` and `infra/dashboard.json` refer to it.
 
 ## 3. Storage and dashboard
 
-[OpenTofu](https://opentofu.org) manages the database, the bucket, the two queues, the dashboard and the alert, in `infra/`. Its state is in an R2 bucket. `scripts/tofu.sh` runs it with the credentials from `.env`:
+[OpenTofu](https://opentofu.org) manages the database, the bucket, the two queues, the dashboard and the alerts, in `infra/`. Its state is in an R2 bucket. `scripts/tofu.sh` runs it with the credentials from `.env`:
 
 ```bash
 scripts/tofu.sh init
@@ -97,6 +98,7 @@ CI reads its credentials from the GitHub environment `production`. Give it token
 
 ```bash
 gh secret set CLOUDFLARE_API_TOKEN --env production
+gh secret set CLOUDFLARE_ANALYTICS_TOKEN --env production
 gh variable set CLOUDFLARE_ACCOUNT_ID --env production
 gh secret set GRAFANA_AUTH --env production
 gh variable set GRAFANA_URL --env production
@@ -109,9 +111,11 @@ The Worker secrets from steps 4 to 7 stay in Cloudflare; a deploy keeps them.
 
 ## Logs and alerts
 
-The app's logs also go to Grafana, where the **Wealth inbox** dashboard counts extracted and failed documents, retries and refused sign-ins. An alert is sent when a job has used up its retries. The dashboard and the alert search for the text of the log lines, so change them together.
+The app's logs also go to Grafana, where the **Wealth inbox** dashboard counts extracted and failed documents, retries and refused sign-ins. An alert is sent when a job has used up its retries. The dashboard and that alert search for the text of the log lines, so change them together.
 
 Check: upload a synthetic statement. Within several minutes *Documents extracted* goes up by one.
+
+The dashboard also shows requests, errors, CPU and memory for both Workers and the container. Grafana does not store these: it queries Cloudflare each time, which keeps about 90 days for Workers and 32 for containers, and answers for at most 32 days at once. A second alert is sent when Cloudflare stops a request at its CPU or memory limit. The app normally uses 110 to 125 of its 128 MB, so there is no alert for coming close.
 
 Both Workers keep their logs, under **Observability** in the dashboard. A failed job shows there as `job ... will be retried`; the reason is in the container's log, under **Containers**. Our own messages contain job IDs but no figures or addresses. Cloudflare can also record each request and email event, with document IDs and mail addresses. That is off for the app (`invocation_logs`), because its logs leave Cloudflare.
 
@@ -119,7 +123,7 @@ Wrangler may warn that `issue_detection` is an unexpected field. The deploy stil
 
 ## Delete everything
 
-First turn off the `deploy` job, or the next push creates the storage again. Delete the Grafana stack in its portal, and the `grafana-logs` destination in Cloudflare.
+First turn off the `deploy` job, or the next push creates the storage again. Delete the Grafana stack in its portal, and the `grafana-logs` destination and the analytics token in Cloudflare.
 
 ```bash
 npx wrangler d1 delete wealth-inbox     # D1 can restore deleted rows for 30 days; deleting the database is separate

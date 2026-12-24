@@ -162,7 +162,7 @@ Traces carry only the names of failed checks. The full flags contain ISINs, whic
 ## Tracing, monitoring and evals (built)
 
 - **Tracing:** each document is one OpenTelemetry trace with the model call, `locate` and `validate`, plus the document hash and the names of failed checks. It is off unless the Langfuse keys are set.
-- **Monitoring:** Cloudflare exports the app's logs to Grafana Cloud. The dashboard and the alert are in `infra/` and match the text of the log lines.
+- **Monitoring:** Cloudflare exports the app's logs to Grafana Cloud. Grafana queries Cloudflare's analytics API for requests, CPU and memory. The dashboard and the alerts are in `infra/`; those about jobs match the text of the log lines.
 - **Evals:** `evals/run.py` calls the same `pipeline.run` as production. Each pull request runs the 20-document smoke set against `evals/thresholds.json`. `evals/faults.py` measures how many injected errors validation catches.
 
 ## Decisions
