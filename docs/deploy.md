@@ -17,9 +17,9 @@ set -a; . ./.env; set +a
 A dashboard and an alert, on [Grafana Cloud](https://grafana.com/products/cloud/)'s free plan. OpenTofu creates both, but not the account or the connection from Cloudflare:
 
 1. Create an account and a stack in an **EU region**.
-2. In the stack, under **Administration → Users and access → Service accounts**, create an account with the *Editor* role and add a token. Put it in `.env` as `GRAFANA_AUTH`, and the stack's address (`https://<stack>.grafana.net`) as `GRAFANA_URL`.
-3. In the Grafana Cloud portal, open **OpenTelemetry → Configure** on the stack and create a token. Note the endpoint and the `Authorization` header.
-4. In the Cloudflare dashboard, under **Observability → Destinations**, add a *logs* destination named exactly `grafana-logs`: the endpoint followed by `/v1/logs`, with that `Authorization` header.
+2. In the stack, under **Administration → Users and access → Service accounts**, create an account with the *Admin* role and add a token (`glsa_...`). *Editor* is not enough: it cannot read the folder it creates. Put the token in `.env` as `GRAFANA_AUTH`, and the stack's address (`https://<stack>.grafana.net`) as `GRAFANA_URL`.
+3. In the Grafana Cloud portal, open **OpenTelemetry → Configure** on the stack and create a token (`glc_...`). Note the endpoint and the instance ID. The wizard's connection test looks for traces, so it fails here; ignore it.
+4. In the Cloudflare dashboard, under **Observability → Destinations**, add a *logs* destination named exactly `grafana-logs`: the endpoint followed by `/v1/logs`, with the header `Authorization` set to `Basic ` plus the base64 of `<instance ID>:<token>`. The bare token gives *Bad Request*.
 5. In Grafana, under **Alerting → Contact points**, put your address in the default contact point and press **Test**.
 
 Check that the Loki data source has the UID `grafanacloud-logs` (it is in the address of its settings page). `infra/grafana.tf` and `infra/dashboard.json` refer to it.
