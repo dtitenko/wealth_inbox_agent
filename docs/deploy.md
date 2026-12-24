@@ -81,11 +81,11 @@ Check: send a synthetic statement from `evals/data/synthetic/` to the address. I
 
 A push to `main` runs the checks, then applies `infra/`, deploys the extractor, applies the D1 migrations and deploys the app. The first failure stops the rest. Pull requests show the OpenTofu plan in the log of the `infra` job.
 
-CI needs two repository secrets. Give it a token of its own, with the permissions from step 1:
+CI reads the token and the account ID from the GitHub environment `production`. Give it a token of its own, with the permissions from step 1:
 
 ```bash
-gh secret set CLOUDFLARE_API_TOKEN
-gh secret set CLOUDFLARE_ACCOUNT_ID
+gh secret set CLOUDFLARE_API_TOKEN --env production
+gh variable set CLOUDFLARE_ACCOUNT_ID --env production
 ```
 
 The Worker secrets from steps 3 to 6 stay in Cloudflare; a deploy keeps them.
