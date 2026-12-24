@@ -99,3 +99,5 @@ async def consume(s: Services, document_id: str, job_id: str) -> None:
         await ledger.propose(s.db, document_id, job_id, reply)
     except ValidationError:
         await ledger.fail(s.db, document_id, job_id, "invalid_figures")
+        return
+    print(f"job {job_id} succeeded")  # the Grafana dashboard matches this text

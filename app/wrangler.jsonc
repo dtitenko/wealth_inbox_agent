@@ -6,7 +6,14 @@
   "compatibility_flags": ["python_workers"],
   "preview_urls": false,
   "observability": {
-    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true, "persist": true },
+    // Logs also go to Grafana. invocation_logs is off because those records can hold mail addresses.
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true,
+      "destinations": ["grafana-logs"]
+    },
     "traces": { "enabled": false, "head_sampling_rate": 1, "persist": true },
     "issue_detection": { "enabled": false }
   },

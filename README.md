@@ -116,10 +116,12 @@ uv run pywrangler d1 migrations apply wealth-inbox --local
 uv run pywrangler dev -c wrangler.jsonc -c ../extractor/wrangler.jsonc    # http://localhost:8787
 ```
 
+**Monitoring.** The app's logs go to Grafana Cloud. A dashboard counts extracted and failed documents, retries and refused sign-ins, and an alert is sent when a document runs out of retries. Both are code, in `infra/`.
+
 To put it online, follow [docs/deploy.md](docs/deploy.md).
 
 ## CI
 
-Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. It also builds both Workers and checks that the extractor Worker can start its container. Every PR also shows the OpenTofu plan for the storage and runs the pipeline on the smoke subset with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no Anthropic API key is stored in the repo.
+Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. It also builds both Workers and checks that the extractor Worker can start its container. Every PR also shows the OpenTofu plan for the storage and the dashboard, and runs the pipeline on the smoke subset with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no Anthropic API key is stored in the repo.
 
-A push to `main` then deploys: storage, extractor, database migrations, app. See [Releases](docs/deploy.md#releases).
+A push to `main` then deploys: storage and dashboard, extractor, database migrations, app. See [Releases](docs/deploy.md#releases).

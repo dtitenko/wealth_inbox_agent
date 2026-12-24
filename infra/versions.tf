@@ -6,6 +6,10 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "~> 5.29"
     }
+    grafana = {
+      source  = "grafana/grafana"
+      version = "~> 5.3"
+    }
   }
 
   # The bucket is shared with another project in the same account; the key must stay unique to this one.
@@ -29,3 +33,6 @@ terraform {
 
 # Authenticates with CLOUDFLARE_API_TOKEN.
 provider "cloudflare" {}
+
+# Authenticates with GRAFANA_URL and GRAFANA_AUTH.
+provider "grafana" {}
