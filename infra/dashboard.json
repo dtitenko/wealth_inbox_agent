@@ -333,6 +333,433 @@
       }
     },
     {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Requests per hour",
+      "description": "Every start of a Worker: web requests, emails and queue jobs.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cloudflare-metrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cloudflare-metrics"
+          },
+          "type": "graphql",
+          "source": "url",
+          "format": "timeseries",
+          "parser": "backend",
+          "url": "https://api.cloudflare.com/client/v4/graphql",
+          "url_options": {
+            "method": "POST",
+            "body_type": "graphql",
+            "body_content_type": "application/json",
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName_in: [\"wealth-inbox-app\", \"wealth-inbox-extractor\"]}) { sum { requests } dimensions { datetimeHour scriptName } } } } }"
+          },
+          "root_selector": "data.viewer.accounts[0].workersInvocationsAdaptive",
+          "columns": [
+            {
+              "selector": "dimensions.datetimeHour",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "dimensions.scriptName",
+              "text": "worker",
+              "type": "string"
+            },
+            {
+              "selector": "sum.requests",
+              "text": "requests",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "decimals": 0,
+          "displayName": "${__field.labels.worker}"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Worker errors per hour",
+      "description": "Runs that Cloudflare counts as failed: a crash or an exceeded limit.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cloudflare-metrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cloudflare-metrics"
+          },
+          "type": "graphql",
+          "source": "url",
+          "format": "timeseries",
+          "parser": "backend",
+          "url": "https://api.cloudflare.com/client/v4/graphql",
+          "url_options": {
+            "method": "POST",
+            "body_type": "graphql",
+            "body_content_type": "application/json",
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName_in: [\"wealth-inbox-app\", \"wealth-inbox-extractor\"]}) { sum { errors } dimensions { datetimeHour scriptName } } } } }"
+          },
+          "root_selector": "data.viewer.accounts[0].workersInvocationsAdaptive",
+          "columns": [
+            {
+              "selector": "dimensions.datetimeHour",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "dimensions.scriptName",
+              "text": "worker",
+              "type": "string"
+            },
+            {
+              "selector": "sum.errors",
+              "text": "errors",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "decimals": 0,
+          "displayName": "${__field.labels.worker}"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "App: CPU time per request",
+      "description": "",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cloudflare-metrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cloudflare-metrics"
+          },
+          "type": "graphql",
+          "source": "url",
+          "format": "timeseries",
+          "parser": "backend",
+          "url": "https://api.cloudflare.com/client/v4/graphql",
+          "url_options": {
+            "method": "POST",
+            "body_type": "graphql",
+            "body_content_type": "application/json",
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName: \"wealth-inbox-app\"}) { quantiles { cpuTimeP50 cpuTimeP99 } dimensions { datetimeHour } } } } }"
+          },
+          "root_selector": "data.viewer.accounts[0].workersInvocationsAdaptive",
+          "columns": [
+            {
+              "selector": "dimensions.datetimeHour",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "quantiles.cpuTimeP50",
+              "text": "median",
+              "type": "number"
+            },
+            {
+              "selector": "quantiles.cpuTimeP99",
+              "text": "p99",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "µs",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "always",
+            "spanNulls": false,
+            "insertNulls": 7200000
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "App: memory",
+      "description": "The red line is Cloudflare's limit of 128 MB. Over it, the Worker is replaced.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cloudflare-metrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cloudflare-metrics"
+          },
+          "type": "graphql",
+          "source": "url",
+          "format": "timeseries",
+          "parser": "backend",
+          "url": "https://api.cloudflare.com/client/v4/graphql",
+          "url_options": {
+            "method": "POST",
+            "body_type": "graphql",
+            "body_content_type": "application/json",
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName: \"wealth-inbox-app\"}) { quantiles { memoryUsageBytesP50 } max { memoryUsageBytes } dimensions { datetimeHour } } } } }"
+          },
+          "root_selector": "data.viewer.accounts[0].workersInvocationsAdaptive",
+          "columns": [
+            {
+              "selector": "dimensions.datetimeHour",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "quantiles.memoryUsageBytesP50",
+              "text": "median",
+              "type": "number"
+            },
+            {
+              "selector": "max.memoryUsageBytes",
+              "text": "highest",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "always",
+            "spanNulls": false,
+            "insertNulls": 7200000,
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 134217728
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Extractor: container CPU",
+      "description": "Share of the allocated CPU; short bursts go over 100%. Every container in the Cloudflare account; this project has the only one. No line while it sleeps.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cloudflare-metrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 28
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cloudflare-metrics"
+          },
+          "type": "graphql",
+          "source": "url",
+          "format": "timeseries",
+          "parser": "backend",
+          "url": "https://api.cloudflare.com/client/v4/graphql",
+          "url_options": {
+            "method": "POST",
+            "body_type": "graphql",
+            "body_content_type": "application/json",
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { containersMetricsAdaptiveGroups(limit: 10000, orderBy: [datetimeFiveMinutes_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\"}) { avg { cpuUtilization } max { cpuUtilization } dimensions { datetimeFiveMinutes } } } } }"
+          },
+          "root_selector": "data.viewer.accounts[0].containersMetricsAdaptiveGroups",
+          "columns": [
+            {
+              "selector": "dimensions.datetimeFiveMinutes",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "avg.cpuUtilization",
+              "text": "average",
+              "type": "number"
+            },
+            {
+              "selector": "max.cpuUtilization",
+              "text": "highest",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "always",
+            "spanNulls": false,
+            "insertNulls": 900000
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Extractor: container memory",
+      "description": "Every container in the Cloudflare account; this project has the only one. No line while it sleeps.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cloudflare-metrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 28
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cloudflare-metrics"
+          },
+          "type": "graphql",
+          "source": "url",
+          "format": "timeseries",
+          "parser": "backend",
+          "url": "https://api.cloudflare.com/client/v4/graphql",
+          "url_options": {
+            "method": "POST",
+            "body_type": "graphql",
+            "body_content_type": "application/json",
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { containersMetricsAdaptiveGroups(limit: 10000, orderBy: [datetimeFiveMinutes_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\"}) { avg { memory } max { memory } dimensions { datetimeFiveMinutes } } } } }"
+          },
+          "root_selector": "data.viewer.accounts[0].containersMetricsAdaptiveGroups",
+          "columns": [
+            {
+              "selector": "dimensions.datetimeFiveMinutes",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "avg.memory",
+              "text": "average",
+              "type": "number"
+            },
+            {
+              "selector": "max.memory",
+              "text": "highest",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "always",
+            "spanNulls": false,
+            "insertNulls": 900000
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
       "id": 6,
       "type": "logs",
       "title": "App log",
@@ -344,7 +771,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 12
+        "y": 36
       },
       "targets": [
         {
