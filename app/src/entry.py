@@ -7,22 +7,12 @@ import js
 import ledger
 import mail
 import web
+from bindings import D1, get_json, settings
 from fastapi import Request
-from workers import Response, asgi, fetch
+from workers import Response, asgi
 
 SETTINGS = ("OWNER_EMAIL", "ACCESS_TEAM_DOMAIN", "ACCESS_AUD", "DEV_LOGIN", "MAIL_SENDERS")
 DEAD_LETTERS = "wealth-inbox-dead"
-
-
-class D1:
-    def __init__(self, binding):
-        self.d1 = binding
-
-    async def rows(self, sql, *params):
-        return [dict(r) for r in (await self.d1.prepare(sql).bind(*params).all()).results]
-
-    async def batch(self, statements):
-        await self.d1.batch([self.d1.prepare(sql).bind(*params) for sql, params in statements])
 
 
 class R2:
@@ -45,11 +35,7 @@ def services(env) -> jobs.Services:
         r = await env.EXTRACTOR.fetch("http://extractor/", method="POST", body=pdf)
         return r.status, await r.text()
 
-    async def get_json(url):
-        return json.loads(await (await fetch(url)).text())
-
-    settings = {name: value for name in SETTINGS if (value := getattr(env, name, None))}
-    return jobs.Services(D1(env.DB), R2(env.FILES), env.JOBS.send, extract, get_json, settings)
+    return jobs.Services(D1(env.DB), R2(env.FILES), env.JOBS.send, extract, get_json, settings(env, SETTINGS))
 
 
 def from_request(request: Request) -> jobs.Services:

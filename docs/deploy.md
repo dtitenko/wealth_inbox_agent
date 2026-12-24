@@ -1,8 +1,8 @@
 # Deploy
 
-Steps 1 to 7 set up an account, once. After that, merging to `main` deploys: see [Releases](#releases).
+Steps 1 to 8 set up an account, once. After that, merging to `main` deploys: see [Releases](#releases).
 
-Two Workers: `extractor/` (starts the container) and `app/` (everything else). You need a Cloudflare account on the Workers Paid plan, Docker 23 or later, Node, uv and OpenTofu. Containers do not build or run under Wrangler on Windows, so deploy the extractor from Linux, macOS or WSL.
+Three Workers: `extractor/` (starts the container), `assistant-worker/` (the MCP server; its code is in `app/src/`) and `app/` (everything else). You need a Cloudflare account on the Workers Paid plan, Docker 23 or later, Node, uv and OpenTofu. Containers do not build or run under Wrangler on Windows, so deploy the extractor from Linux, macOS or WSL.
 
 ## 1. API token
 
@@ -90,9 +90,37 @@ Forwarding by hand sends from your own address. An automatic forwarding rule can
 
 Check: send a synthetic statement from `evals/data/synthetic/` to the address. It should reach *pending review* within a minute or so. Reject it afterwards.
 
+## 8. AI assistants
+
+The MCP server lets Claude read approved balances. Whatever an assistant reads goes to the company that runs it.
+
+1. Deploy it, and set the owner and the team domain to the same values as in steps 5 and 6:
+
+```bash
+cd assistant-worker
+uv sync
+uv run pywrangler deploy
+uv run pywrangler secret put OWNER_EMAIL
+uv run pywrangler secret put ACCESS_TEAM_DOMAIN
+```
+
+2. In the dashboard, open the `wealth-inbox-assistant` Worker and turn on **Cloudflare Access** for its `workers.dev` address. Limit the policy to yourself, as in step 6. It must be its own Access application, so that a web session does not work here.
+3. In **Zero Trust → Access controls → Applications**, edit that application. Under **Advanced settings**, turn on **Managed OAuth**. Allow only the redirect URI `https://claude.ai/api/mcp/auth_callback`. Turn off *localhost* and *loopback* clients, unless you use Claude Code.
+4. Copy this application's audience tag. It is not the one from step 6.
+
+```bash
+uv run pywrangler secret put ACCESS_AUD
+```
+
+5. In Claude, under **Customize → Connectors**, add a custom connector with the address `https://wealth-inbox-assistant.<subdomain>.workers.dev/mcp`.
+
+Check: signed out, `curl -i -X POST` to that address answers 401 with a `WWW-Authenticate` header. In Claude, ask for your net worth and compare it with the web page. Until all secrets are set, the Worker refuses everyone. Never set `DEV_LOGIN` here.
+
+To disconnect, remove the connector in Claude and turn off Managed OAuth.
+
 ## Releases
 
-A push to `main` runs the checks, then applies `infra/`, deploys the extractor, applies the D1 migrations and deploys the app. The first failure stops the rest. Pull requests show the OpenTofu plan in the log of the `infra` job.
+A push to `main` runs the checks, then applies `infra/`, deploys the extractor, applies the D1 migrations and deploys the app and the assistant. The first failure stops the rest. Pull requests show the OpenTofu plan in the log of the `infra` job.
 
 CI reads its credentials from the GitHub environment `production`. Give it tokens of its own, with the permissions from steps 1 and 2:
 
@@ -104,7 +132,7 @@ gh secret set GRAFANA_AUTH --env production
 gh variable set GRAFANA_URL --env production
 ```
 
-The Worker secrets from steps 4 to 7 stay in Cloudflare; a deploy keeps them.
+The Worker secrets from steps 4 to 8 stay in Cloudflare; a deploy keeps them.
 
 - **Migrations run before the new app is live**, so each one must also work with the version still running.
 - **To roll back,** revert the commit on `main`. That restores the code, not the database.

@@ -67,7 +67,7 @@ async def signed_in(request: Request, s: S) -> str:
     if request.method not in ("GET", "HEAD") and urlsplit(request.headers.get("origin", "")).netloc != host:
         raise HTTPException(403, "Cross-origin request refused")
     try:
-        return await auth.user(s, request.headers.get("cf-access-jwt-assertion"), host)
+        return await auth.user(s.settings, s.get_json, request.headers.get("cf-access-jwt-assertion"), host)
     except auth.Denied as e:
         print(f"sign-in refused: {e}")
         raise HTTPException(403, "Not signed in") from None
@@ -104,11 +104,7 @@ async def find(s: jobs.Services, user: str, doc_id: str) -> ledger.Row:
 @app.get("/")
 async def net_worth(s: S, user: User):
     accounts = await ledger.latest_snapshots(s.db, user)
-    totals: dict[str, int | None] = {}  # per currency: converting between them needs a rate source we do not have
-    for a in accounts:
-        known = totals.get(a["currency"], 0)
-        totals[a["currency"]] = None if known is None or a["total"] is None else known + a["total"]
-    return page("net_worth.html", accounts=accounts, totals=totals)
+    return page("net_worth.html", accounts=accounts, totals=ledger.totals(accounts))
 
 
 @app.get("/inbox")

@@ -175,7 +175,7 @@ def sign_in(tok, host="app.example", **settings) -> str:
     w = World(**settings or ACCESS)
     w.jwks = {"keys": [jwt.algorithms.RSAAlgorithm.to_jwk(KEY.public_key(), as_dict=True) | {"kid": "k1"}]}
     auth._keys.clear()
-    return asyncio.run(auth.user(w, tok, host))
+    return asyncio.run(auth.user(w.settings, w.get_json, tok, host))
 
 
 def test_access_token_signs_the_owner_in():
