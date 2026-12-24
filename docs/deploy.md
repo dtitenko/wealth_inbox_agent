@@ -1,6 +1,6 @@
 # Deploy
 
-Steps 1 to 6 set up an account, once. After that, merging to `main` deploys: see [Releases](#releases).
+Steps 1 to 7 set up an account, once. After that, merging to `main` deploys: see [Releases](#releases).
 
 Two Workers: `extractor/` (starts the container) and `app/` (everything else). You need a Cloudflare account on the Workers Paid plan, Docker 23 or later, Node, uv and OpenTofu. Containers do not build or run under Wrangler on Windows, so deploy the extractor from Linux, macOS or WSL.
 
@@ -12,9 +12,21 @@ Create a token of its own at **My Profile → API Tokens**, with *Edit* on Worke
 set -a; . ./.env; set +a
 ```
 
-## 2. Storage
+## 2. Grafana
 
-[OpenTofu](https://opentofu.org) manages the database, the bucket and the two queues, in `infra/`. Its state is in an R2 bucket. `scripts/tofu.sh` runs it with the credentials from `.env`:
+A dashboard and an alert, on [Grafana Cloud](https://grafana.com/products/cloud/)'s free plan. OpenTofu creates both, but not the account or the connection from Cloudflare:
+
+1. Create an account and a stack in an **EU region**.
+2. In the stack, under **Administration → Users and access → Service accounts**, create an account with the *Editor* role and add a token. Put it in `.env` as `GRAFANA_AUTH`, and the stack's address (`https://<stack>.grafana.net`) as `GRAFANA_URL`.
+3. In the Grafana Cloud portal, open **OpenTelemetry → Configure** on the stack and create a token. Note the endpoint and the `Authorization` header.
+4. In the Cloudflare dashboard, under **Observability → Destinations**, add a *logs* destination named exactly `grafana-logs`: the endpoint followed by `/v1/logs`, with that `Authorization` header.
+5. In Grafana, under **Alerting → Contact points**, put your address in the default contact point and press **Test**.
+
+Check that the Loki data source has the UID `grafanacloud-logs` (it is in the address of its settings page). `infra/grafana.tf` and `infra/dashboard.json` refer to it.
+
+## 3. Storage and dashboard
+
+[OpenTofu](https://opentofu.org) manages the database, the bucket, the two queues, the dashboard and the alert, in `infra/`. Its state is in an R2 bucket. `scripts/tofu.sh` runs it with the credentials from `.env`:
 
 ```bash
 scripts/tofu.sh init
@@ -26,7 +38,7 @@ The EU jurisdiction can only be chosen at creation. Changing it, or a name, woul
 
 For another account, before `init`: create an R2 bucket for the state and put its name in `infra/versions.tf`, and remove the `import` blocks from `infra/storage.tf`. After `apply`, copy the new database ID (`scripts/tofu.sh state show cloudflare_d1_database.ledger`) into `database_id` in `app/wrangler.jsonc`. It is not a secret.
 
-## 3. Extractor
+## 4. Extractor
 
 ```bash
 cd extractor && npm ci
@@ -38,7 +50,7 @@ The key must be scoped to one workspace; an organization-wide key is refused. A 
 
 Optional tracing: also set `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL`.
 
-## 4. App
+## 5. App
 
 ```bash
 cd app
@@ -48,9 +60,9 @@ uv run pywrangler deploy
 uv run pywrangler secret put OWNER_EMAIL
 ```
 
-Until step 5 is done, every page answers 403. That is intended.
+Until step 6 is done, every page answers 403. That is intended.
 
-## 5. Sign-in
+## 6. Sign-in
 
 1. In the dashboard, open the `wealth-inbox-app` Worker and turn on **Cloudflare Access** for its `workers.dev` address.
 2. Limit the policy to yourself. The default, *Cloudflare Account Member*, admits every member of your account; add a **require** rule with your own email address. Never use *Emails ending in* with a public mail domain such as gmail.com.
@@ -63,7 +75,7 @@ uv run pywrangler secret put ACCESS_TEAM_DOMAIN   # <team>.cloudflareaccess.com,
 
 Check: signed out, the address shows the Access login. Signed in, it shows the net-worth page. Never set `DEV_LOGIN` here.
 
-## 6. Email
+## 7. Email
 
 1. Add your domain under **Email Routing** in the dashboard. Existing mail (MX) records for another provider block this, so use a domain without mail. A null MX record counts too.
 2. Create a custom address that cannot be guessed, for example `u-` plus the output of `openssl rand -hex 8`, with the action **Send to a Worker → wealth-inbox-app**.
@@ -81,27 +93,33 @@ Check: send a synthetic statement from `evals/data/synthetic/` to the address. I
 
 A push to `main` runs the checks, then applies `infra/`, deploys the extractor, applies the D1 migrations and deploys the app. The first failure stops the rest. Pull requests show the OpenTofu plan in the log of the `infra` job.
 
-CI reads the token and the account ID from the GitHub environment `production`. Give it a token of its own, with the permissions from step 1:
+CI reads its credentials from the GitHub environment `production`. Give it tokens of its own, with the permissions from steps 1 and 2:
 
 ```bash
 gh secret set CLOUDFLARE_API_TOKEN --env production
 gh variable set CLOUDFLARE_ACCOUNT_ID --env production
+gh secret set GRAFANA_AUTH --env production
+gh variable set GRAFANA_URL --env production
 ```
 
-The Worker secrets from steps 3 to 6 stay in Cloudflare; a deploy keeps them.
+The Worker secrets from steps 4 to 7 stay in Cloudflare; a deploy keeps them.
 
 - **Migrations run before the new app is live**, so each one must also work with the version still running.
 - **To roll back,** revert the commit on `main`. That restores the code, not the database.
 
-## Logs
+## Logs and alerts
 
-Both Workers keep their logs, under **Observability** in the dashboard. A failed job shows there as `job ... will be retried`; the reason is in the container's log, under **Containers**. Our own messages contain no figures or addresses, but Cloudflare also records each request and email event, which can include document IDs and mail addresses.
+The app's logs also go to Grafana, where the **Wealth inbox** dashboard counts extracted and failed documents, retries and refused sign-ins. An alert is sent when a job has used up its retries. The dashboard and the alert search for the text of the log lines, so change them together.
+
+Check: upload a synthetic statement. Within several minutes *Documents extracted* goes up by one.
+
+Both Workers keep their logs, under **Observability** in the dashboard. A failed job shows there as `job ... will be retried`; the reason is in the container's log, under **Containers**. Our own messages contain job IDs but no figures or addresses. Cloudflare can also record each request and email event, with document IDs and mail addresses. That is off for the app (`invocation_logs`), because its logs leave Cloudflare.
 
 Wrangler may warn that `issue_detection` is an unexpected field. The deploy still works.
 
 ## Delete everything
 
-First turn off the `deploy` job, or the next push creates the storage again.
+First turn off the `deploy` job, or the next push creates the storage again. Delete the Grafana stack in its portal, and the `grafana-logs` destination in Cloudflare.
 
 ```bash
 npx wrangler d1 delete wealth-inbox     # D1 can restore deleted rows for 30 days; deleting the database is separate

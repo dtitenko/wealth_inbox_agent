@@ -150,6 +150,7 @@ async def current_job(db: Db, doc_id: str, job: str) -> Row | None:
 async def fail(db: Db, doc_id: str, job: str, error: str) -> None:
     sql = "UPDATE documents SET state = 'failed', error = ?3 WHERE id = ?1 AND job_id = ?2 AND state = 'received'"
     await db.batch([(sql, (doc_id, job, error))])
+    print(f"job {job} failed: {error}")  # the Grafana dashboard and alert match this text
 
 
 # --- proposals ---

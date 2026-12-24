@@ -83,21 +83,23 @@ def test_other_files_are_refused(client, world, data):
     assert r.status_code == 422 and r.json()["error"] and not world.files and not world.queue
 
 
-def test_repeated_job_calls_the_model_once(client, world):
+def test_repeated_job_calls_the_model_once(client, world, capsys):
     client.post("/documents", content=PDF)
     world.queue *= 2
     world.answer = (200, reply(statement()))
     work(world)
     assert world.calls == 1
+    assert capsys.readouterr().out.count(" succeeded\n") == 1
 
 
-def test_outage_leaves_the_job_for_a_retry(client, world):
+def test_outage_leaves_the_job_for_a_retry(client, world, capsys):
     url = client.post("/documents", content=PDF).json()["url"]
     job = world.queue[0]
     with pytest.raises(RuntimeError):
         work(world)
     assert "Extraction is running" in client.get(url).text
     asyncio.run(ledger.fail(world.db, job["document_id"], job["job_id"], "gave_up"))  # what the dead letter queue does
+    assert "failed: gave_up\n" in capsys.readouterr().out  # what the alert in infra/grafana.tf looks for
     assert "Run again" in client.get(url).text
     client.post(f"{url}/rerun")
     client.post(f"{url}/rerun")

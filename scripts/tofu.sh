@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs OpenTofu in infra/. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, from the environment or .env.
+# Runs OpenTofu in infra/. Needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, GRAFANA_URL and GRAFANA_AUTH, from the environment or .env.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ -f .env ]; then set -a; . ./.env; set +a; fi

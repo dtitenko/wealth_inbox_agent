@@ -184,6 +184,7 @@ Documents flow left to right and only reach the ledger after the user approves t
 | Inbound email | Cloudflare Email Routing | No mail server to run, and no extra company sees the documents |
 | MCP | Official MCP Python SDK, streamable HTTP, OAuth | Works with Claude and ChatGPT clients |
 | Observability | Langfuse | Open source, self-hostable, traces plus eval datasets |
+| Monitoring | Grafana Cloud | Free plan, dashboard and alerts as code |
 | Evals in CI | pytest graders + GitHub Actions | Regressions fail the build |
 | UI | Server-rendered templates, sign-in through Cloudflare Access | Thin by design |
 

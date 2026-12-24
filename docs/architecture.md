@@ -102,7 +102,7 @@ The container gets a PDF and returns JSON. It has the Claude API and Langfuse ke
 
 **Jobs can run twice.** Queues deliver [at least once](https://developers.cloudflare.com/queues/reference/delivery-guarantees/). Each message carries a job ID, and the document remembers which job it waits for. Results of a finished or replaced job are ignored. Two deliveries at the same moment can still cost a second model call.
 
-**EU location.** Create D1, R2 and Queues with the `eu` jurisdiction, and constrain the container to it. For D1 this can [only be set at creation](https://developers.cloudflare.com/d1/configuration/data-location/). It covers storage and the container, not everything: Workers can run outside the EU, and documents still go to the Claude API and traces to Langfuse.
+**EU location.** Create D1, R2 and Queues with the `eu` jurisdiction, and constrain the container to it. For D1 this can [only be set at creation](https://developers.cloudflare.com/d1/configuration/data-location/). It covers storage and the container, not everything: Workers can run outside the EU, and documents still go to the Claude API, traces to Langfuse and the app's logs to Grafana.
 
 ## Ingestion to ledger
 
@@ -155,12 +155,14 @@ Every document waits for approval, flagged or not. Flags decide what the reviewe
 | Document text | Prompt injection, fake figures | No tools, typed output, validation, user approval |
 | MCP client | Reading another user's data, unwanted writes | OAuth scopes, user taken from the token, proposals only, rate limits |
 | Trace backend | Financial data leaving the system | Prompts and responses are off by default |
+| Log backend | Personal data leaving the system | Our messages hold only job IDs and error codes; request and email records are off |
 
 Traces carry only the names of failed checks. The full flags contain ISINs, which show what a user owns.
 
-## Tracing and evals (built)
+## Tracing, monitoring and evals (built)
 
 - **Tracing:** each document is one OpenTelemetry trace with the model call, `locate` and `validate`, plus the document hash and the names of failed checks. It is off unless the Langfuse keys are set.
+- **Monitoring:** Cloudflare exports the app's logs to Grafana Cloud. The dashboard and the alert are in `infra/` and match the text of the log lines.
 - **Evals:** `evals/run.py` calls the same `pipeline.run` as production. Each pull request runs the 20-document smoke set against `evals/thresholds.json`. `evals/faults.py` measures how many injected errors validation catches.
 
 ## Decisions
