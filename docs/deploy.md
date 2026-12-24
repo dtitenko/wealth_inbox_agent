@@ -1,6 +1,8 @@
 # Deploy
 
-Two Workers: `extractor/` (starts the container) and `app/` (everything else). You need a Cloudflare account on the Workers Paid plan, Docker 23 or later, Node and uv. Containers do not build or run under Wrangler on Windows, so deploy the extractor from Linux, macOS or WSL.
+Steps 1 to 6 set up an account, once. After that, merging to `main` deploys: see [Releases](#releases).
+
+Two Workers: `extractor/` (starts the container) and `app/` (everything else). You need a Cloudflare account on the Workers Paid plan, Docker 23 or later, Node, uv and OpenTofu. Containers do not build or run under Wrangler on Windows, so deploy the extractor from Linux, macOS or WSL.
 
 ## 1. API token
 
@@ -10,24 +12,24 @@ Create a token of its own at **My Profile → API Tokens**, with *Edit* on Worke
 set -a; . ./.env; set +a
 ```
 
-## 2. Create the storage, once
+## 2. Storage
 
-The EU jurisdiction can only be chosen here; it cannot be changed later.
+[OpenTofu](https://opentofu.org) manages the database, the bucket and the two queues, in `infra/`. Its state is in an R2 bucket. `scripts/tofu.sh` runs it with the credentials from `.env`:
 
 ```bash
-cd extractor && npm ci
-npx wrangler d1 create wealth-inbox --jurisdiction=eu
-npx wrangler r2 bucket create wealth-inbox --jurisdiction eu
-npx wrangler queues create wealth-inbox-jobs --jurisdiction eu
-npx wrangler queues create wealth-inbox-dead --jurisdiction eu
+scripts/tofu.sh init
+scripts/tofu.sh plan
+scripts/tofu.sh apply
 ```
 
-Copy the printed database ID into `database_id` in `app/wrangler.jsonc`. It is not a secret.
+The EU jurisdiction can only be chosen at creation. Changing it, or a name, would replace the resource and lose its data, so `prevent_destroy` blocks that. It does not protect a resource whose whole block is removed: read the plan before merging.
+
+For another account, before `init`: create an R2 bucket for the state and put its name in `infra/versions.tf`, and remove the `import` blocks from `infra/storage.tf`. After `apply`, copy the new database ID (`scripts/tofu.sh state show cloudflare_d1_database.ledger`) into `database_id` in `app/wrangler.jsonc`. It is not a secret.
 
 ## 3. Extractor
 
 ```bash
-cd extractor
+cd extractor && npm ci
 npx wrangler deploy
 npx wrangler secret put ANTHROPIC_API_KEY
 ```
@@ -75,6 +77,22 @@ Forwarding by hand sends from your own address. An automatic forwarding rule can
 
 Check: send a synthetic statement from `evals/data/synthetic/` to the address. It should reach *pending review* within a minute or so. Reject it afterwards.
 
+## Releases
+
+A push to `main` runs the checks, then applies `infra/`, deploys the extractor, applies the D1 migrations and deploys the app. The first failure stops the rest. Pull requests show the OpenTofu plan in the log of the `infra` job.
+
+CI reads the token and the account ID from the GitHub environment `production`. Give it a token of its own, with the permissions from step 1:
+
+```bash
+gh secret set CLOUDFLARE_API_TOKEN --env production
+gh variable set CLOUDFLARE_ACCOUNT_ID --env production
+```
+
+The Worker secrets from steps 3 to 6 stay in Cloudflare; a deploy keeps them.
+
+- **Migrations run before the new app is live**, so each one must also work with the version still running.
+- **To roll back,** revert the commit on `main`. That restores the code, not the database.
+
 ## Logs
 
 Both Workers keep their logs, under **Observability** in the dashboard. A failed job shows there as `job ... will be retried`; the reason is in the container's log, under **Containers**. Our own messages contain no figures or addresses, but Cloudflare also records each request and email event, which can include document IDs and mail addresses.
@@ -82,6 +100,8 @@ Both Workers keep their logs, under **Observability** in the dashboard. A failed
 Wrangler may warn that `issue_detection` is an unexpected field. The deploy still works.
 
 ## Delete everything
+
+First turn off the `deploy` job, or the next push creates the storage again.
 
 ```bash
 npx wrangler d1 delete wealth-inbox     # D1 can restore deleted rows for 30 days; deleting the database is separate
