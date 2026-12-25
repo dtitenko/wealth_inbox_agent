@@ -1,8 +1,17 @@
 # wealth_inbox_agent
 
-A personal wealth tracker that updates itself: forward a financial statement, and an agent extracts the figures, reconciles them and flags anything worth acting on. See [PRD.md](PRD.md) and the [architecture](docs/architecture.md).
+A personal wealth tracker that updates itself: forward a financial statement, and it extracts the figures, compares them with what it already knows and updates your net worth once you approve. Claude can then answer questions about it. See [PRD.md](PRD.md) and the [architecture](docs/architecture.md).
 
 Evals come first. This repo starts with the eval harness and a plain-prompt baseline, and every later change has to beat it.
+
+| Phase | Status |
+| --- | --- |
+| 1. Eval harness | Done |
+| 2. Extraction pipeline | Done |
+| 3. Ingestion and reconciliation | Live, PDF only |
+| 4. MCP server | Live |
+| 5. Proactive agent: alerts on anything worth acting on | Not started |
+| 6. Hardening and write-up | Not started |
 
 ## Phase 1: eval harness
 
@@ -94,7 +103,7 @@ uv run --env-file .env python -m evals.run --extractor pipeline --model claude-h
 
 ## Phase 3: ingestion and reconciliation
 
-A web app takes in statements by upload or email, shows each page next to what it would change, and writes to the ledger only on approval. It runs on Cloudflare; upload, email and extraction have all been run there.
+A web app takes in statements by upload or email, shows each page next to what it would change, and writes to the ledger only on approval. It runs on Cloudflare; upload, email and extraction have all been run there. Only PDFs are accepted: CSV, XLSX, email bodies and pension statements are still to do.
 
 | Piece | Where |
 | --- | --- |
