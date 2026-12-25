@@ -20,5 +20,7 @@
     "issue_detection": { "enabled": false }
   },
   // The app owns the migrations.
-  "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "386bc438-16ea-4451-85f7-c7ca7298d6c5" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "386bc438-16ea-4451-85f7-c7ca7298d6c5" }],
+  // Per user and minute. The id only has to be unique in this account.
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "7201", "simple": { "limit": 60, "period": 60 } }]
 }

@@ -92,7 +92,7 @@ Check: send a synthetic statement from `evals/data/synthetic/` to the address. I
 
 ## 8. AI assistants
 
-The MCP server lets Claude read approved balances. Whatever an assistant reads goes to the company that runs it.
+The MCP server lets Claude read approved balances and propose new ones, which wait in the review queue. Whatever an assistant reads goes to the company that runs it.
 
 1. Deploy it, and set the owner and the team domain to the same values as in steps 5 and 6:
 

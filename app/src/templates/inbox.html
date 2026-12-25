@@ -17,7 +17,7 @@
   <tbody>
   {% for d in docs %}
     <tr>
-      <td><a href="/documents/{{ d.id }}">{{ d.filename }}</a>{% if d.sender %}<br><small>from {{ d.sender }}</small>{% endif %}</td>
+      <td><a href="/documents/{{ d.id }}">{{ d.filename }}</a>{% if d.sender %}<br><small>from {{ d.sender }}</small>{% endif %}{% if d.source == "assistant" %}<br><small>proposed by an assistant</small>{% endif %}</td>
       <td>{% if d.provider %}{{ d.provider|upper }} {{ d.account_number }}, {{ d.period_end }}{% endif %}</td>
       <td>{{ d.received_at[:16]|replace("T", " ") }}</td>
       <td>

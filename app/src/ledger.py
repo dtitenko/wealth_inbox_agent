@@ -7,7 +7,7 @@ the SQL, and statements that belong together go through one atomic batch.
 import json
 from datetime import UTC, date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Annotated, Any, Literal, Protocol
+from typing import Annotated, Any, Protocol
 from uuid import uuid4
 
 from pydantic import BaseModel, Field, StringConstraints
@@ -29,7 +29,7 @@ Currency = Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")]
 
 
 class Holding(BaseModel):
-    isin: str
+    isin: str  # empty for something without one, such as a house
     name: str
     quantity: Number
     price: Number
@@ -43,9 +43,9 @@ class FxRate(BaseModel):
 
 
 class Extracted(BaseModel):
-    """The extractor's output, read again here so that no amount ever passes through a float."""
+    """What the extractor or an assistant returned, read again here so that no amount ever passes through a float."""
 
-    provider: Literal["degiro", "ing"]
+    provider: Annotated[str, StringConstraints(min_length=1, max_length=40, strip_whitespace=True, to_lower=True)]
     account_id: Annotated[str, StringConstraints(min_length=1, strip_whitespace=True)]
     currency: Currency
     period_start: date
@@ -85,16 +85,23 @@ def calculated_total(ex: Extracted) -> int | None:
 
 
 async def add_document(
-    db: Db, user: str, doc_id: str, sha256: str, filename: str, sender: str | None = None, quarantined: bool = False
+    db: Db,
+    user: str,
+    doc_id: str,
+    sha256: str,
+    filename: str,
+    sender: str | None = None,
+    quarantined: bool = False,
+    source: str = "file",
 ) -> Row:
     """The stored document, which is an earlier one if this user already sent the same file."""
     state = "quarantined" if quarantined else "received"
     await db.batch(
         [
             (
-                "INSERT INTO documents (id, user_id, sha256, filename, sender, received_at, state, job_id, queued_at)"
-                " VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?6) ON CONFLICT DO NOTHING",
-                (doc_id, user, sha256, filename, sender, now(), state, new_id()),
+                "INSERT INTO documents (id, user_id, sha256, filename, sender, received_at, state, job_id, queued_at,"
+                " source) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?6, ?9) ON CONFLICT DO NOTHING",
+                (doc_id, user, sha256, filename, sender, now(), state, new_id(), source),
             )
         ]
     )
@@ -121,6 +128,8 @@ async def documents(db: Db, user: str, pending_only: bool = False) -> list[Row]:
 
 
 def can_rerun(doc: Row) -> bool:
+    if doc["source"] == "assistant":  # there is no file to extract
+        return False
     stuck = datetime.now(UTC) - datetime.fromisoformat(doc["queued_at"]) > STUCK_AFTER
     return doc["state"] in ("failed", "rejected", "quarantined") or (doc["state"] == "received" and stuck)
 
@@ -159,7 +168,8 @@ async def fail(db: Db, doc_id: str, job: str, error: str) -> None:
 async def propose(db: Db, doc_id: str, job: str, reply: Row) -> None:
     """Store an extraction and what it proposes. Does nothing if the job is finished or superseded.
 
-    reply: the extractor's JSON, parsed with parse_float=Decimal. Raises ValidationError if it cannot be stored exactly.
+    reply: the extractor's JSON, parsed with parse_float=Decimal, or the same built by assistant.py.
+    Raises ValidationError if it cannot be stored exactly.
     """
     ex = Extracted.model_validate(reply["extraction"])
     total = cents(ex.total) if ex.total is not None else calculated_total(ex)
@@ -306,15 +316,16 @@ async def reject(db: Db, user: str, proposal_id: str) -> None:
 
 
 def positions(snapshot: Row | None) -> dict[tuple[str, str], Row]:
-    """Holdings by ISIN and currency. A repeated line is added up, so none can disappear from the diff."""
+    """Holdings by ISIN (or name) and currency. A repeated line is added up, so none can disappear from the diff."""
     out: dict[tuple[str, str], Row] = {}
     for h in json.loads(snapshot["holdings"]) if snapshot else []:
         quantity, value = Decimal(h["quantity"]), Decimal(h["value"])
-        if seen := out.get((h["isin"], h["currency"])):
+        key = (h["isin"] or h["name"], h["currency"])
+        if seen := out.get(key):
             seen["quantity"] += quantity
             seen["value"] += value
         else:
-            out[h["isin"], h["currency"]] = {"name": h["name"], "quantity": quantity, "value": value}
+            out[key] = {"isin": h["isin"], "name": h["name"], "quantity": quantity, "value": value}
     return out
 
 
@@ -325,8 +336,9 @@ def diff(new: Row, old: Row | None) -> Row:
     for key in [*after, *(k for k in before if k not in after)]:
         a, b = after.get(key), before.get(key)
         kind = "closed" if not a else "new" if not b else "unchanged" if a == b | {"name": a["name"]} else "changed"
+        either = a or b or {}
         lines.append(
-            {"isin": key[0], "currency": key[1], "name": (a or b or {})["name"], "kind": kind, "new": a, "old": b}
+            {"isin": either["isin"], "currency": key[1], "name": either["name"], "kind": kind, "new": a, "old": b}
         )
     return {
         "first": old is None,
@@ -336,13 +348,24 @@ def diff(new: Row, old: Row | None) -> Row:
     }
 
 
-async def latest_snapshots(db: Db, user: str) -> list[Row]:
-    """The most recent snapshot of every account."""
+async def snapshots(db: Db, user: str, until: str = "9999-12-31") -> list[Row]:
+    """Every approved snapshot up to a date, oldest first."""
     return await db.rows(
         "SELECT a.provider, a.number, s.* FROM accounts a JOIN snapshots s ON s.account_id = a.id AND s.active = 1"
-        " WHERE a.user_id = ?1 AND s.period_end ="
-        " (SELECT MAX(period_end) FROM snapshots WHERE account_id = a.id AND active = 1) ORDER BY a.provider, a.number",
+        " WHERE a.user_id = ?1 AND s.period_end <= ?2 ORDER BY s.period_end, a.provider, a.number",
         user,
+        until,
+    )
+
+
+async def latest_snapshots(db: Db, user: str, until: str = "9999-12-31") -> list[Row]:
+    """The most recent snapshot of every account, up to a date."""
+    return await db.rows(
+        "SELECT a.provider, a.number, s.* FROM accounts a JOIN snapshots s ON s.account_id = a.id AND s.active = 1"
+        " WHERE a.user_id = ?1 AND s.period_end = (SELECT MAX(period_end) FROM snapshots"
+        " WHERE account_id = a.id AND active = 1 AND period_end <= ?2) ORDER BY a.provider, a.number",
+        user,
+        until,
     )
 
 

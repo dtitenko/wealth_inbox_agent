@@ -2,7 +2,7 @@
 {% block title %}{{ doc.filename }}{% endblock %}
 {% block main %}
 <h1>{{ doc.filename }}</h1>
-<p>{{ doc.state|replace("_", " ")|capitalize }}{% if doc.sender %} · from {{ doc.sender }}{% endif %}</p>
+<p>{{ doc.state|replace("_", " ")|capitalize }}{% if doc.sender %} · from {{ doc.sender }}{% endif %}{% if doc.source == "assistant" %} · proposed by an assistant{% endif %}</p>
 {% if outdated %}<p class="notice" role="alert">Nothing was written: this document or its account changed while the page was open. This is the current version.</p>{% endif %}
 {% if doc.error %}<p class="notice">{{ doc.error|error }}</p>{% endif %}
 {% if doc.state == "quarantined" %}<p class="notice">This came from a sender that is not verified. Run it only if you expected it.</p>{% endif %}
@@ -20,6 +20,7 @@
   {% endif %}
   {% if not p.text_layer %}<p class="notice">This is a scan, so the figures could not be compared with the text on the page. Check them yourself.</p>{% endif %}
 
+  {% if pending and doc.source == "assistant" %}<p class="notice">An assistant wrote these figures. No document backs them, so check every one. A position marked closed was left out of the entry.</p>{% endif %}
   {% if pending %}
   <p>
     {% if diff.first %}No earlier statement for this account.
@@ -32,7 +33,7 @@
     <tbody>
     {% for name, old, new in diff.amounts %}
       <tr{% if base and old != new %} class="changed"{% endif %}>
-        <td>{{ name|capitalize }}{% if name == "total" and p.total_calculated %} <small>calculated, not printed</small>{% endif %}</td>
+        <td>{{ name|capitalize }}{% if name == "total" and p.total_calculated %} <small>calculated{% if doc.source != "assistant" %}, not printed{% endif %}</small>{% endif %}</td>
         {% if base %}<td class="n">{{ old|money }} {{ base.currency }}</td>{% endif %}
         <td class="n">{{ new|money }} {{ p.currency }}</td>
       </tr>
@@ -45,7 +46,7 @@
     <tbody>
     {% for x in diff.positions %}
       <tr{% if base and x.kind != "unchanged" %} class="changed"{% endif %}>
-        <td>{{ x.name }}<br><small>{{ x.isin }}</small></td>
+        <td>{{ x.name }}{% if x.isin %}<br><small>{{ x.isin }}</small>{% endif %}</td>
         {% if base %}<td>{{ x.kind }}</td>{% endif %}
         {% for side in ([x.old, x.new] if base else [x.new]) %}
         <td class="n">{% if side %}{{ "{:,.2f}".format(side.value) }} {{ x.currency }}<br><small>{{ "{:f}".format(side.quantity) }} units</small>{% else %}none{% endif %}</td>
@@ -63,10 +64,12 @@
   </div>
   {% endif %}
 </section>
+{% if p.page_count %}
 <section>
   <p><small>Blue boxes show where values were found. Red boxes need a check.</small></p>
   {% for n in range(1, p.page_count + 1) %}<img src="/documents/{{ doc.id }}/pages/{{ n }}" alt="Page {{ n }} of the statement" loading="lazy">{% endfor %}
 </section>
+{% endif %}
 </div>
 {% endif %}
 {% if can_rerun %}
