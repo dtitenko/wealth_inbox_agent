@@ -135,11 +135,17 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { set: smoke, command: evals.run --extractor pipeline --subset smoke }
+          - { set: mcp, command: evals.mcp_run }
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with: { enable-cache: true }
-      - run: uv sync --locked --no-dev
+      - run: uv sync --locked
       - name: Fetch GitHub OIDC token
         uses: actions/github-script@v8
         with:
@@ -147,10 +153,10 @@ jobs:
             const token = await core.getIDToken('https://api.anthropic.com');
             core.setSecret(token);
             core.exportVariable('ANTHROPIC_IDENTITY_TOKEN', token);
-      - run: uv run --no-dev python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset smoke --name ci-smoke --check
+      - run: uv run python -m ${{ matrix.command }} --model claude-haiku-5-5 --name ci-${{ matrix.set }} --check
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: eval-smoke, path: "evals/results/ci-smoke.*" }
+        with: { name: "eval-${{ matrix.set }}", path: "evals/results/ci-${{ matrix.set }}.*" }
 
   eval-full:
     if: github.event_name == 'workflow_dispatch'

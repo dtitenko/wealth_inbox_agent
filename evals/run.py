@@ -31,7 +31,12 @@ EXPERIMENTS = ROOT / "experiments.csv"
 THRESHOLDS = ROOT / "thresholds.json"
 
 # shortcut: hardcoded list prices (USD per MTok in/out) and FX; update when pricing changes.
-PRICES = {"claude-opus-5-5": (4.00, 20.00), "claude-sonnet-5-5": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50)}
+PRICES = {
+    "claude-opus-5-6": (4.00, 20.00),
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+}
 USD_TO_EUR = 0.90
 
 

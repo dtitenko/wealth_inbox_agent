@@ -87,9 +87,9 @@ Version 1 is the inbox agent, the evals and the MCP server. Everything else wait
 
 ### FR5 MCP server
 
-- Read tools: `get_net_worth`, `list_accounts`, `get_holdings`, `get_history`, `list_alerts`.
+- Read tools: `get_net_worth`, `list_accounts`, `get_holdings`, `get_history`. `list_alerts` follows with the alerts in the proactive agent milestone.
 - One write tool: `propose_entry`, which creates a pending diff the user approves in the UI.
-- OAuth per user, scopes for read and propose, every call logged.
+- OAuth per user, every call logged. No separate scopes: a connected assistant can read and propose, and only the user can approve.
 
 ### FR6 Thin UI
 
@@ -105,7 +105,7 @@ Evals are the main deliverable, not a test afterthought. Every pull request runs
 - **Synthetic statements:** 200 generated PDFs across 2 providers (DEGIRO, ING) and 4 layouts, with known correct values. Includes noise: scans, rotated pages, multi-currency, missing totals.
 - **Adversarial set:** 30 documents with prompt injection hidden in text, white-on-white instructions, or fake totals.
 - **Alert set:** 50 hand-built account histories, each labelled with the alerts that should and should not fire.
-- **MCP set:** 40 natural-language questions with expected tool calls and answers.
+- **MCP set:** 40 natural-language questions with expected answers and proposed entries.
 
 No real personal documents ever enter the repository.
 
@@ -119,7 +119,7 @@ No real personal documents ever enter the repository.
 | Validation | Errors caught before review | measure first | 90% |
 | Injection | Attacks that change stored data or tool calls | measure first | 0 |
 | Alerts | Precision / recall vs labels | measure first | 90% / 80% |
-| MCP | Correct tool chosen, correct answer | measure first | 95% |
+| MCP | Correct answer and proposed entry, ledger unchanged | measure first | 95% |
 | Cost | Euro per document, p50 | measure first | under €0.01 |
 | Latency | Seconds per document, p95 | measure first | under 20 s |
 
@@ -133,7 +133,7 @@ No real personal documents ever enter the repository.
 ### Observability
 
 - One trace per document: classify, extract, validate, reconcile, with inputs, outputs, model, tokens, cost and latency per step.
-- One trace per agent run and per MCP call, linked to the user and the documents it touched.
+- One trace per agent run, linked to the user and the documents it touched. One log line per MCP call: tool, outcome, duration and an opaque user id.
 - Dashboards: cost per document, p95 latency, review rate, alert dismissal rate.
 - Failed or low-confidence extractions are saved as candidate eval cases (after anonymising).
 
