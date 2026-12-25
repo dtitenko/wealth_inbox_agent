@@ -105,7 +105,7 @@ uv run pywrangler secret put ACCESS_TEAM_DOMAIN
 ```
 
 2. In the dashboard, open the `wealth-inbox-assistant` Worker and turn on **Cloudflare Access** for its `workers.dev` address. Limit the policy to yourself, as in step 6. It must be its own Access application, so that a web session does not work here.
-3. In **Zero Trust → Access controls → Applications**, edit that application. Under **Advanced settings**, turn on **Managed OAuth**. Allow only the redirect URI `https://claude.ai/api/mcp/auth_callback`. Turn off *localhost* and *loopback* clients, unless you use Claude Code.
+3. In **Zero Trust → Access controls → Applications**, edit that application. Under **Advanced settings**, turn on **Managed OAuth**. Allow only the redirect URI `https://claude.ai/api/mcp/auth_callback`. Turn off *localhost* and *loopback* clients, unless you use Claude Code, which needs both.
 4. Copy this application's audience tag. It is not the one from step 6.
 
 ```bash
@@ -114,7 +114,7 @@ uv run pywrangler secret put ACCESS_AUD
 
 5. In Claude, under **Customize → Connectors**, add a custom connector with the address `https://wealth-inbox-assistant.<subdomain>.workers.dev/mcp`.
 
-Check: signed out, `curl -i -X POST` to that address answers 401 with a `WWW-Authenticate` header. In Claude, ask for your net worth and compare it with the web page. Until all secrets are set, the Worker refuses everyone. Never set `DEV_LOGIN` here.
+Check: signed out, `curl -i -X POST` to that address answers 401 with a `WWW-Authenticate` header. In Claude, ask for your net worth and compare it with the web page. Then ask it to add a balance: it should wait in the review queue, and change nothing until you approve it. Until all secrets are set, the Worker refuses everyone. Never set `DEV_LOGIN` here.
 
 To disconnect, remove the connector in Claude and turn off Managed OAuth.
 

@@ -6,5 +6,8 @@
     "pointer_rate": 0.97,
     "false_flag_rate": 0.1,
     "cost_eur_p50": 0.01
+  },
+  "mcp": {
+    "correct": 0.95
   }
 }

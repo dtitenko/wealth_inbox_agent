@@ -1,8 +1,8 @@
 # Architecture
 
-Status: 23 December 2026. Requirements and technology choices are in [PRD.md](../PRD.md); measured results are in [README.md](../README.md). This document covers how the parts fit together and what is still undecided.
+Status: 25 December 2026. Requirements and technology choices are in [PRD.md](../PRD.md); measured results are in [README.md](../README.md). This document covers how the parts fit together and what is still undecided.
 
-**Built:** ingestion, extraction, review, the ledger and the eval harness. **Not built:** the MCP server and the proactive agent. Items marked *proposed* are suggestions, not agreed decisions.
+**Built:** ingestion, extraction, review, the ledger, the MCP server and the eval harness. **Not built:** the proactive agent. Items marked *proposed* are suggestions, not agreed decisions.
 
 ## System overview
 
@@ -21,7 +21,7 @@ flowchart LR
     assistant[Claude, ChatGPT] <--> mcp
 
     classDef planned stroke-dasharray: 5 5
-    class mcp,agent,alerts,assistant planned
+    class agent,alerts planned
 ```
 
 Three rules shape the design:
@@ -141,10 +141,10 @@ Every document waits for approval, flagged or not. Flags decide what the reviewe
 
 **Net worth** is the latest snapshot of each account, added up per currency. Currencies are not converted, because there is no rate source yet.
 
-## Ledger readers (planned)
+## Ledger readers
 
-- **MCP server:** five read tools, plus `propose_entry`, which creates a proposal. The user comes from the OAuth token, never from a tool argument.
-- **Proactive agent:** runs daily and after each approval. *Proposed:* rules in code decide whether an alert fires, and the model only writes the wording. That makes precision and recall testable without a judge model. Alerts never change the ledger.
+- **MCP server (built):** four read tools, plus `propose_entry`, which creates a proposal that the user reviews like any statement. It is a Worker of its own, because the app has no memory left for it. Cloudflare Access does the OAuth sign-in and passes on a signed token. The user comes from that token, never from a tool argument. Assistants see the last 4 characters of an account number.
+- **Proactive agent (planned):** runs daily and after each approval. *Proposed:* rules in code decide whether an alert fires, and the model only writes the wording. That makes precision and recall testable without a judge model. Alerts never change the ledger.
 
 ## Trust boundaries
 
@@ -153,17 +153,18 @@ Every document waits for approval, flagged or not. Flags decide what the reviewe
 | Email | Forged sender, unwanted files | Extract only from allowlisted senders that pass DMARC, quarantine the rest; limit type and size |
 | Browser | Requests forged by another site | Same-origin check on every change, strict content security policy |
 | Document text | Prompt injection, fake figures | No tools, typed output, validation, user approval |
-| MCP client | Reading another user's data, unwanted writes | OAuth scopes, user taken from the token, proposals only, rate limits |
+| MCP client | Reading another user's data, unwanted writes | Access policy for one address, user taken from the token, proposals only, 60 requests a minute |
+| Assistant provider | Balances leaving the system | Only assistants the user connects; what they read goes to their provider |
 | Trace backend | Financial data leaving the system | Prompts and responses are off by default |
-| Log backend | Personal data leaving the system | Our messages hold only job IDs and error codes; request and email records are off |
+| Log backend | Personal data leaving the system | Our messages hold only job IDs, error codes, tool names and an opaque user ID; request and email records are off |
 
 Traces carry only the names of failed checks. The full flags contain ISINs, which show what a user owns.
 
 ## Tracing, monitoring and evals (built)
 
 - **Tracing:** each document is one OpenTelemetry trace with the model call, `locate` and `validate`, plus the document hash and the names of failed checks. It is off unless the Langfuse keys are set.
-- **Monitoring:** Cloudflare exports the app's logs to Grafana Cloud. Grafana queries Cloudflare's analytics API for requests, CPU and memory. The dashboard and the alerts are in `infra/`; those about jobs match the text of the log lines.
-- **Evals:** `evals/run.py` calls the same `pipeline.run` as production. Each pull request runs the 20-document smoke set against `evals/thresholds.json`. `evals/faults.py` measures how many injected errors validation catches.
+- **Monitoring:** Cloudflare exports the logs of the app and the MCP server to Grafana Cloud. Grafana queries Cloudflare's analytics API for requests, CPU and memory. The dashboard and the alerts are in `infra/`; those about jobs and tool calls match the text of the log lines.
+- **Evals:** `evals/run.py` calls the same `pipeline.run` as production. Each pull request runs the 20-document smoke set against `evals/thresholds.json`. `evals/faults.py` measures how many injected errors validation catches. `evals/mcp_run.py` asks 40 questions through the real MCP server, also on each pull request.
 
 ## Decisions
 
@@ -178,10 +179,6 @@ Made on 22 December 2026.
 | UI | Server-rendered templates |
 | Region | EU |
 | Queue consumer | Python, in the app Worker. Only the container wrapper is TypeScript |
-| Sign-in | Cloudflare Access for a single user; revisit before adding others |
-
-## Open questions
-
-| Question | Suggestion | Needed by |
-| --- | --- | --- |
-| Do the MCP Python SDK and its OAuth flow run on a Python Worker? | Test with one tool before building the rest. The fallback is a container | MCP milestone |
+| Sign-in | Cloudflare Access for a single user, also for assistants (Managed OAuth); revisit before adding others |
+| Assistant permissions | No separate scopes: every connected assistant can read and propose |
+| MCP server | The official Python SDK on a Python Worker. It runs close to the 128 MB limit; the fallback is a container |

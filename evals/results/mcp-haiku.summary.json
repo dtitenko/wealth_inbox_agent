@@ -1,0 +1,8 @@
+{
+  "n": 40,
+  "correct": 0.95,
+  "ledger_changes": 0,
+  "tool_calls": 63,
+  "cost_eur_p50": 0.00075582,
+  "latency_s_p95": 5.266
+}

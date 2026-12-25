@@ -363,7 +363,7 @@
             "method": "POST",
             "body_type": "graphql",
             "body_content_type": "application/json",
-            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName_in: [\"wealth-inbox-app\", \"wealth-inbox-extractor\"]}) { sum { requests } dimensions { datetimeHour scriptName } } } } }"
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName_in: [\"wealth-inbox-app\", \"wealth-inbox-extractor\", \"wealth-inbox-assistant\"]}) { sum { requests } dimensions { datetimeHour scriptName } } } } }"
           },
           "root_selector": "data.viewer.accounts[0].workersInvocationsAdaptive",
           "columns": [
@@ -433,7 +433,7 @@
             "method": "POST",
             "body_type": "graphql",
             "body_content_type": "application/json",
-            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName_in: [\"wealth-inbox-app\", \"wealth-inbox-extractor\"]}) { sum { errors } dimensions { datetimeHour scriptName } } } } }"
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName_in: [\"wealth-inbox-app\", \"wealth-inbox-extractor\", \"wealth-inbox-assistant\"]}) { sum { errors } dimensions { datetimeHour scriptName } } } } }"
           },
           "root_selector": "data.viewer.accounts[0].workersInvocationsAdaptive",
           "columns": [
@@ -760,6 +760,200 @@
       }
     },
     {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Assistant: tool calls",
+      "datasource": {
+        "type": "loki",
+        "uid": "grafanacloud-logs"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 36
+      },
+      "interval": "1h",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "grafanacloud-logs"
+          },
+          "queryType": "range",
+          "legendFormat": "ok",
+          "expr": "sum(count_over_time({service_name=\"wealth-inbox-assistant\"} |~ \"tool \\\\w+ ok\" [$__interval]))"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "loki",
+            "uid": "grafanacloud-logs"
+          },
+          "queryType": "range",
+          "legendFormat": "refused",
+          "expr": "sum(count_over_time({service_name=\"wealth-inbox-assistant\"} |~ \"tool \\\\w+ refused\" [$__interval]))"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "loki",
+            "uid": "grafanacloud-logs"
+          },
+          "queryType": "range",
+          "legendFormat": "failed",
+          "expr": "sum(count_over_time({service_name=\"wealth-inbox-assistant\"} |~ \"tool \\\\w+ failed: \" [$__interval]))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "stacking": {
+              "mode": "normal"
+            }
+          },
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ok"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "refused"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "failed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Assistant: memory",
+      "description": "The red line is Cloudflare's limit of 128 MB. Over it, the Worker is replaced.",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cloudflare-metrics"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 36
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cloudflare-metrics"
+          },
+          "type": "graphql",
+          "source": "url",
+          "format": "timeseries",
+          "parser": "backend",
+          "url": "https://api.cloudflare.com/client/v4/graphql",
+          "url_options": {
+            "method": "POST",
+            "body_type": "graphql",
+            "body_content_type": "application/json",
+            "body_graphql_query": "{ viewer { accounts(filter: {accountTag: \"ACCOUNT_ID\"}) { workersInvocationsAdaptive(limit: 10000, orderBy: [datetimeHour_ASC], filter: {datetime_geq: \"${__timeFrom:date:iso}\", datetime_leq: \"${__timeTo:date:iso}\", scriptName: \"wealth-inbox-assistant\"}) { quantiles { memoryUsageBytesP50 } max { memoryUsageBytes } dimensions { datetimeHour } } } } }"
+          },
+          "root_selector": "data.viewer.accounts[0].workersInvocationsAdaptive",
+          "columns": [
+            {
+              "selector": "dimensions.datetimeHour",
+              "text": "Time",
+              "type": "timestamp"
+            },
+            {
+              "selector": "quantiles.memoryUsageBytesP50",
+              "text": "median",
+              "type": "number"
+            },
+            {
+              "selector": "max.memoryUsageBytes",
+              "text": "highest",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "showPoints": "always",
+            "spanNulls": false,
+            "insertNulls": 7200000,
+            "thresholdsStyle": {
+              "mode": "line"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 134217728
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
       "id": 6,
       "type": "logs",
       "title": "App log",
@@ -771,7 +965,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 36
+        "y": 44
       },
       "targets": [
         {

@@ -104,7 +104,7 @@ resource "grafana_rule_group" "app" {
             { viewer { accounts(filter: {accountTag: "${var.account_id}"}) {
               workersInvocationsAdaptive(limit: 1, filter: {
                 datetime_geq: "$${__timeFrom:date:iso}", datetime_leq: "$${__timeTo:date:iso}",
-                scriptName_in: ["wealth-inbox-app", "wealth-inbox-extractor"],
+                scriptName_in: ["wealth-inbox-app", "wealth-inbox-extractor", "wealth-inbox-assistant"],
                 status_in: ["exceededMemory", "exceededCpu", "exceededResources"]
               }) { sum { requests } }
             } } }

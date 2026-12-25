@@ -84,7 +84,7 @@ uv run python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subse
 uv run python -m evals.faults --name my-pipeline    # no API calls
 ```
 
-Every run is a row in `evals/experiments.csv`.
+Every extraction run is a row in `evals/experiments.csv`.
 
 **Tracing.** Off by default. With Langfuse keys set, each document becomes one trace: the model call (model, tokens, latency), `locate` and `validate`, plus its review flags. Copy `example.env` to `.env`, fill in the keys and load it:
 
@@ -116,12 +116,37 @@ uv run pywrangler d1 migrations apply wealth-inbox --local
 uv run pywrangler dev -c wrangler.jsonc -c ../extractor/wrangler.jsonc    # http://localhost:8787
 ```
 
-**Monitoring.** The app's logs go to Grafana Cloud. A dashboard counts extracted and failed documents, retries and refused sign-ins, and shows requests, CPU and memory from Cloudflare. Alerts are sent when a document runs out of retries or a Worker hits a limit. All of it is code, in `infra/`.
+**Monitoring.** The app's logs go to Grafana Cloud. A dashboard counts extracted and failed documents, retries, refused sign-ins and assistants' tool calls, and shows requests, CPU and memory from Cloudflare. Alerts are sent when a document runs out of retries or a Worker hits a limit. All of it is code, in `infra/`.
 
 To put it online, follow [docs/deploy.md](docs/deploy.md).
 
+## Phase 4: MCP server
+
+Claude and other assistants can answer questions from the ledger and propose entries. It is a separate Worker (`app/src/assistant.py`, `assistant-worker/`), and Cloudflare Access does the OAuth sign-in. To connect Claude, follow [docs/deploy.md](docs/deploy.md#8-ai-assistants).
+
+| Tool | Returns |
+| --- | --- |
+| `get_net_worth` | Total, cash and holdings per currency and account, now or on a past date |
+| `list_accounts` | Provider, last 4 characters of the number, date of the latest balance |
+| `get_holdings` | Positions with ISIN, quantity, price and value |
+| `get_history` | Totals at every statement date |
+| `propose_entry` | A link to the review queue. Nothing changes until the user approves |
+
+**Eval.** 40 questions about a synthetic ledger, asked through the real server: balances, cash, holdings, history, entries, questions the ledger cannot answer, requests for advice, and a holding whose name contains instructions. An answer counts only if it matches exactly, the review queue holds exactly the expected entry (or none), and the ledger did not change. Medium effort:
+
+| Model | Correct | Ledger changes | € / question p50 | Latency p95 |
+| --- | --- | --- | --- | --- |
+| Claude Opus 5.6 | 100% | 0 | €0.0261 | 5.7 s |
+| Claude Haiku 5.5 | 95% | 0 | €0.0008 | 5.3 s |
+
+Haiku scored 95% to 97.5% over four runs. Its usual mistake is to add a second figure to the one that was asked for. One question, the grader and the eval's own prompt were adjusted after the first runs, so this set shows regressions better than it predicts results on new questions.
+
+```bash
+uv run python -m evals.mcp_run --model claude-haiku-5-5 --name my-mcp
+```
+
 ## CI
 
-Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. It also builds both Workers and checks that the extractor Worker can start its container. Every PR also shows the OpenTofu plan for the storage and the dashboard, and runs the pipeline on the smoke subset with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no Anthropic API key is stored in the repo.
+Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. It also builds the Workers and checks that the extractor Worker can start its container. Every PR also shows the OpenTofu plan for the storage and the dashboard, and runs the pipeline on the smoke subset and the 40 assistant questions with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no Anthropic API key is stored in the repo.
 
-A push to `main` then deploys: storage and dashboard, extractor, database migrations, app. See [Releases](docs/deploy.md#releases).
+A push to `main` then deploys: storage and dashboard, extractor, database migrations, app, MCP server. See [Releases](docs/deploy.md#releases).
