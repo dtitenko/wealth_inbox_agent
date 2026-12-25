@@ -1,6 +1,7 @@
 import asyncio
 import time
 
+import assistant
 import auth
 import jobs
 import jwt
@@ -9,6 +10,7 @@ import pytest
 import web
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
+from mcp import Client
 
 from tests.app_fakes import World, reply
 from tests.test_ledger import statement
@@ -158,6 +160,23 @@ def test_other_users_documents_do_not_exist(client, world):
     for method, path in [("GET", ""), ("GET", "/pages/1"), ("POST", "/rerun"), ("POST", "/reject?proposal=p")]:
         assert client.request(method, "/documents/theirs" + path).status_code == 404
     assert "theirs" not in client.get("/inbox").text and not world.queue
+
+
+def test_an_assistants_entry_is_reviewed_without_a_file(client, world):
+    async def propose():
+        entry = dict(provider="Bank", account_number="1", currency="EUR", as_of="2026-01-01", cash=5)
+        async with Client(assistant.build(world.db, U, "")) as c:
+            await c.call_tool("propose_entry", entry)
+
+    asyncio.run(propose())
+    queue = client.get("/review").text
+    assert "proposed by an assistant" in queue
+    html = client.get(form_action(queue, "documents")).text
+    assert "No document backs them" in html
+    for absent in ("This is a scan", "Blue boxes", "not printed", "Run again"):
+        assert absent not in html
+    client.post(form_action(html, "approve"))
+    assert "5.00 EUR" in client.get("/").text
 
 
 # --- sign-in ---

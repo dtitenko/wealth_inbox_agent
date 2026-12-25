@@ -203,10 +203,11 @@ def test_rejected_document_can_run_again():
 
 
 def test_only_stuck_documents_can_be_rerun_while_waiting():
-    fresh = {"state": "received", "queued_at": ledger.now()}
+    fresh = {"source": "file", "state": "received", "queued_at": ledger.now()}
     assert not ledger.can_rerun(fresh)
     assert ledger.can_rerun(fresh | {"queued_at": "2026-01-01T00:00:00+00:00"})
     assert not ledger.can_rerun(fresh | {"state": "approved"})
+    assert not ledger.can_rerun(fresh | {"state": "rejected", "source": "assistant"})
 
 
 def test_total_is_unknown_when_a_rate_is_missing():

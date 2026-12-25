@@ -1,4 +1,4 @@
-"""Stand-ins for the Cloudflare services. The database is real SQLite, with the real migration."""
+"""Stand-ins for the Cloudflare services. The database is real SQLite, with the real migrations."""
 
 import base64
 import json
@@ -15,7 +15,8 @@ class SqliteDb:
         self.con = sqlite3.connect(":memory:", isolation_level=None, check_same_thread=False)
         self.con.row_factory = sqlite3.Row
         self.con.execute("PRAGMA foreign_keys = ON")  # as D1 does
-        self.con.executescript((ROOT / "app/migrations/0001_init.sql").read_text(encoding="utf-8"))
+        for migration in sorted((ROOT / "app/migrations").glob("*.sql")):
+            self.con.executescript(migration.read_text(encoding="utf-8"))
 
     async def rows(self, sql, *params):
         return [dict(r) for r in self.con.execute(sql, params)]
