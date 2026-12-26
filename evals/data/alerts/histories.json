@@ -1,0 +1,504 @@
+[
+  {"id": "missing-late", "why": "May is 20 days late", "today": "2026-06-20", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "missing_statement", "subject": "1001", "date": "2026-05-31"}]},
+  {"id": "missing-early", "why": "May is only 10 days late", "today": "2026-06-10", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-day-14", "why": "Exactly 14 days late is still in time", "today": "2026-06-14", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-day-15", "why": "15 days late is not", "today": "2026-06-15", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "missing_statement", "subject": "1001", "date": "2026-05-31"}]},
+  {"id": "missing-quarterly", "why": "Quarterly statements are not expected every month", "today": "2026-05-20", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2025-09-30", "cash": "2000.00"},
+        {"end": "2025-12-31", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-two-only", "why": "Two statements do not show a rhythm", "today": "2026-05-01", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-closed", "why": "The account was emptied, so nothing more is expected", "today": "2026-07-01", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "0.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-one-of-two", "why": "Only the second account is late", "today": "2026-06-20", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"},
+        {"end": "2026-05-31", "cash": "2000.00"}
+      ]},
+      {"provider": "degiro", "number": "2002", "currency": "EUR", "statements": [
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "missing_statement", "subject": "2002", "date": "2026-05-31"}]},
+  {"id": "missing-manual", "why": "Values the user enters by hand are not statements", "today": "2026-08-01", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "openbank", "number": "savings", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "5000.00", "manual": true},
+        {"end": "2026-02-28", "cash": "5000.00", "manual": true},
+        {"end": "2026-03-31", "cash": "5000.00", "manual": true},
+        {"end": "2026-04-30", "cash": "5000.00", "manual": true}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-old-gap", "why": "March never came, but the latest statement is recent", "today": "2026-06-10", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"},
+        {"end": "2026-05-31", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-gap-and-late", "why": "March never came and June is late; only June counts", "today": "2026-07-20", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"},
+        {"end": "2026-05-31", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "missing_statement", "subject": "1001", "date": "2026-06-30"}]},
+  {"id": "missing-several", "why": "Three months are late: one alert, for the first", "today": "2026-07-20", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "missing_statement", "subject": "1001", "date": "2026-04-30"}]},
+  {"id": "missing-out-of-order", "why": "Uploaded in a random order, nothing is late", "today": "2026-05-12", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-04-30", "cash": "2000.00"},
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "missing-new-year", "why": "The late statement is the first of the new year", "today": "2026-02-20", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2025-10-31", "cash": "2000.00"},
+        {"end": "2025-11-30", "cash": "2000.00"},
+        {"end": "2025-12-31", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "missing_statement", "subject": "1001", "date": "2026-01-31"}]},
+  {"id": "idle-four-months", "why": "15,000 in every statement since January", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "15000.00"},
+        {"end": "2026-02-28", "cash": "15000.00"},
+        {"end": "2026-03-31", "cash": "15000.00"},
+        {"end": "2026-04-30", "cash": "15000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "idle_cash", "subject": "1001", "date": "2026-01-31"}]},
+  {"id": "idle-59-days", "why": "31 January to 31 March is 59 days", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "15000.00"},
+        {"end": "2026-02-28", "cash": "15000.00"},
+        {"end": "2026-03-31", "cash": "15000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-dip", "why": "Cash was spent in February, so the count starts again in March", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "15000.00"},
+        {"end": "2026-02-28", "cash": "8000.00"},
+        {"end": "2026-03-31", "cash": "15000.00"},
+        {"end": "2026-04-30", "cash": "15000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-at-limit", "why": "Exactly the limit is not above it", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "10000.00"},
+        {"end": "2026-02-28", "cash": "10000.00"},
+        {"end": "2026-03-31", "cash": "10000.00"},
+        {"end": "2026-04-30", "cash": "10000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-cent-above", "why": "One cent above the limit is", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "10000.01"},
+        {"end": "2026-02-28", "cash": "10000.01"},
+        {"end": "2026-03-31", "cash": "10000.01"},
+        {"end": "2026-04-30", "cash": "10000.01"}
+      ]}
+    ],
+    "alerts": [{"type": "idle_cash", "subject": "1001", "date": "2026-01-31"}]},
+  {"id": "idle-spent", "why": "It was idle, but the latest statement shows it was used", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "15000.00"},
+        {"end": "2026-02-28", "cash": "15000.00"},
+        {"end": "2026-03-31", "cash": "15000.00"},
+        {"end": "2026-04-30", "cash": "2000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-high-limit", "why": "The user set a higher limit", "today": "2026-05-08", "idle_above": {"EUR": "50000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "30000.00"},
+        {"end": "2026-02-28", "cash": "30000.00"},
+        {"end": "2026-03-31", "cash": "30000.00"},
+        {"end": "2026-04-30", "cash": "30000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-no-limit", "why": "No limit was set for dollars", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "USD", "statements": [
+        {"end": "2026-01-31", "cash": "20000.00"},
+        {"end": "2026-02-28", "cash": "20000.00"},
+        {"end": "2026-03-31", "cash": "20000.00"},
+        {"end": "2026-04-30", "cash": "20000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-dollars", "why": "The limit for dollars is lower", "today": "2026-05-08", "idle_above": {"EUR": "10000.00", "USD": "5000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "USD", "statements": [
+        {"end": "2026-01-31", "cash": "6000.00"},
+        {"end": "2026-02-28", "cash": "6000.00"},
+        {"end": "2026-03-31", "cash": "6000.00"},
+        {"end": "2026-04-30", "cash": "6000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "idle_cash", "subject": "1001", "date": "2026-01-31"}]},
+  {"id": "idle-split", "why": "Two accounts below the limit are not added up", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "6000.00"},
+        {"end": "2026-02-28", "cash": "6000.00"},
+        {"end": "2026-03-31", "cash": "6000.00"},
+        {"end": "2026-04-30", "cash": "6000.00"}
+      ]},
+      {"provider": "degiro", "number": "2002", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "6000.00"},
+        {"end": "2026-02-28", "cash": "6000.00"},
+        {"end": "2026-03-31", "cash": "6000.00"},
+        {"end": "2026-04-30", "cash": "6000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-since-february", "why": "Above the limit from 28 February, 61 days", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "5000.00"},
+        {"end": "2026-02-28", "cash": "12000.00"},
+        {"end": "2026-03-31", "cash": "12000.00"},
+        {"end": "2026-04-30", "cash": "12000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "idle_cash", "subject": "1001", "date": "2026-02-28"}]},
+  {"id": "idle-corrected", "why": "A correction put March below the limit", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "15000.00"},
+        {"end": "2026-02-28", "cash": "15000.00"},
+        {"end": "2026-03-31", "cash": "15000.00"},
+        {"end": "2026-03-31", "cash": "9000.00"},
+        {"end": "2026-04-30", "cash": "15000.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "idle-manual", "why": "Values entered by hand count as balances", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "openbank", "number": "savings", "currency": "EUR", "statements": [
+        {"end": "2026-01-10", "cash": "20000.00", "manual": true},
+        {"end": "2026-04-10", "cash": "20000.00", "manual": true}
+      ]}
+    ],
+    "alerts": [{"type": "idle_cash", "subject": "savings", "date": "2026-01-10"}]},
+  {"id": "cost-jump", "why": "Fees went from 2 to 12", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "12.00"}
+      ]}
+    ],
+    "alerts": [{"type": "cost_rise", "subject": "1001", "date": "2026-04-30"}]},
+  {"id": "cost-small", "why": "Three times as much, but only 4 more", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "6.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "cost-30-percent", "why": "6 more, but only 30%", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "20.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "20.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "20.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "26.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "cost-at-limit", "why": "Exactly 5 more and 50% higher counts", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "10.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "10.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "10.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "15.00"}
+      ]}
+    ],
+    "alerts": [{"type": "cost_rise", "subject": "1001", "date": "2026-04-30"}]},
+  {"id": "cost-fall", "why": "Fees fell", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "15.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "15.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "15.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "2.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "cost-short-history", "why": "Only two earlier statements to compare with", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "20.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "cost-old-peak", "why": "The peak was last month; the latest fees are normal", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "2.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "30.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "2.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "cost-first-fees", "why": "Fees appear on an account that had none", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00"},
+        {"end": "2026-02-28", "cash": "2000.00"},
+        {"end": "2026-03-31", "cash": "2000.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "7.50"}
+      ]}
+    ],
+    "alerts": [{"type": "cost_rise", "subject": "1001", "date": "2026-04-30"}]},
+  {"id": "cost-gradual", "why": "14 against an average of 8", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "5.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "8.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "11.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "14.00"}
+      ]}
+    ],
+    "alerts": [{"type": "cost_rise", "subject": "1001", "date": "2026-04-30"}]},
+  {"id": "cost-corrected", "why": "The high fees were a mistake and were corrected", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "fees": "3.00"},
+        {"end": "2026-02-28", "cash": "2000.00", "fees": "3.00"},
+        {"end": "2026-03-31", "cash": "2000.00", "fees": "3.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "30.00"},
+        {"end": "2026-04-30", "cash": "2000.00", "fees": "3.00"}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "currency-up", "why": "The dollar rose 4.4%", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.94"}}
+      ]}
+    ],
+    "alerts": [{"type": "currency_move", "subject": "USD", "date": "2026-03-31"}]},
+  {"id": "currency-small", "why": "The dollar rose 2.2%", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.92"}}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "currency-down", "why": "The dollar fell 4.3%", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.94"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.94"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}}
+      ]}
+    ],
+    "alerts": [{"type": "currency_move", "subject": "USD", "date": "2026-03-31"}]},
+  {"id": "currency-at-limit", "why": "Exactly 3% is not above it", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.927"}}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "currency-sold", "why": "The dollar position is gone, though the rate is still printed", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-03-31", "cash": "2000.00", "fx": {"USD": "0.95"}}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "currency-drift", "why": "7% in three months, never more than 3% in one", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.88"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.92"}},
+        {"end": "2026-04-30", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.94"}}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "currency-two-accounts", "why": "Two accounts hold dollars: one alert", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.94"}}
+      ]},
+      {"provider": "degiro", "number": "2002", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.9"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.94"}}
+      ]}
+    ],
+    "alerts": [{"type": "currency_move", "subject": "USD", "date": "2026-03-31"}]},
+  {"id": "currency-one-of-two", "why": "The dollar moved, the pound did not", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "2000.00", "held": {"USD": "5000.00", "GBP": "3000.00"}, "fx": {"USD": "0.90", "GBP": "1.15"}},
+        {"end": "2026-02-28", "cash": "2000.00", "held": {"USD": "5000.00", "GBP": "3000.00"}, "fx": {"USD": "0.90", "GBP": "1.15"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00", "GBP": "3000.00"}, "fx": {"USD": "0.95", "GBP": "1.16"}}
+      ]}
+    ],
+    "alerts": [{"type": "currency_move", "subject": "USD", "date": "2026-03-31"}]},
+  {"id": "currency-no-month-before", "why": "The rate before it is three months old", "today": "2026-04-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2025-12-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.88"}},
+        {"end": "2026-03-31", "cash": "2000.00", "held": {"USD": "5000.00"}, "fx": {"USD": "0.95"}}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "empty", "why": "No approved statements yet", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [],
+    "alerts": []},
+  {"id": "quiet", "why": "Three accounts, nothing to report", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "4000.00", "fees": "2.50"},
+        {"end": "2026-02-28", "cash": "4000.00", "fees": "2.50"},
+        {"end": "2026-03-31", "cash": "4000.00", "fees": "2.50"},
+        {"end": "2026-04-30", "cash": "4000.00", "fees": "2.50"}
+      ]},
+      {"provider": "degiro", "number": "2002", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "900.00", "fees": "1.50", "held": {"USD": "8000.00"}, "fx": {"USD": "0.90"}},
+        {"end": "2026-02-28", "cash": "900.00", "fees": "1.50", "held": {"USD": "8000.00"}, "fx": {"USD": "0.91"}},
+        {"end": "2026-03-31", "cash": "900.00", "fees": "1.50", "held": {"USD": "8000.00"}, "fx": {"USD": "0.90"}},
+        {"end": "2026-04-30", "cash": "900.00", "fees": "1.50", "held": {"USD": "8000.00"}, "fx": {"USD": "0.91"}}
+      ]},
+      {"provider": "house", "number": "Oak Street 1", "currency": "EUR", "statements": [
+        {"end": "2026-01-01", "cash": "0.00", "held": {"EUR": "300000.00"}, "manual": true}
+      ]}
+    ],
+    "alerts": []},
+  {"id": "mixed-idle-late", "why": "The same account holds idle cash and is late", "today": "2026-06-20", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "25000.00"},
+        {"end": "2026-02-28", "cash": "25000.00"},
+        {"end": "2026-03-31", "cash": "25000.00"},
+        {"end": "2026-04-30", "cash": "25000.00"}
+      ]}
+    ],
+    "alerts": [{"type": "missing_statement", "subject": "1001", "date": "2026-05-31"}, {"type": "idle_cash", "subject": "1001", "date": "2026-01-31"}]},
+  {"id": "mixed-cost-currency", "why": "Fees and the dollar both jumped", "today": "2026-05-08", "idle_above": {"EUR": "10000.00"},
+    "accounts": [
+      {"provider": "ing", "number": "1001", "currency": "EUR", "statements": [
+        {"end": "2026-01-31", "cash": "900.00", "fees": "2.00", "held": {"USD": "8000.00"}, "fx": {"USD": "0.90"}},
+        {"end": "2026-02-28", "cash": "900.00", "fees": "2.00", "held": {"USD": "8000.00"}, "fx": {"USD": "0.90"}},
+        {"end": "2026-03-31", "cash": "900.00", "fees": "2.00", "held": {"USD": "8000.00"}, "fx": {"USD": "0.90"}},
+        {"end": "2026-04-30", "cash": "900.00", "fees": "20.00", "held": {"USD": "8000.00"}, "fx": {"USD": "0.86"}}
+      ]}
+    ],
+    "alerts": [{"type": "cost_rise", "subject": "1001", "date": "2026-04-30"}, {"type": "currency_move", "subject": "USD", "date": "2026-04-30"}]}
+]

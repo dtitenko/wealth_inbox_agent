@@ -70,10 +70,10 @@ def load(name: str) -> list[dict]:
     return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
 
 
-async def seeded() -> SqliteDb:
-    """A ledger with every statement approved, by the same route as in the app."""
+async def seeded(statements: list[dict] | None = None) -> SqliteDb:
+    """A ledger with every statement approved in this order, by the same route as in the app."""
     db = SqliteDb()
-    for extraction in load("ledger"):
+    for extraction in load("ledger") if statements is None else statements:
         doc = await ledger.add_document(db, USER, ledger.new_id(), ledger.new_id(), "statement.pdf")
         await ledger.propose(db, doc["id"], doc["job_id"], json.loads(reply(extraction)))
         p = await ledger.proposal(db, USER, doc)

@@ -82,7 +82,7 @@ Version 1 is the inbox agent, the evals and the MCP server. Everything else wait
 ### FR4 Proactive agent
 
 - Runs daily and after each approved document.
-- Alert types in v1: missing expected statement, cash idle above a user-set threshold for 60+ days, fund cost change, base-currency move above 3% in a month.
+- Alert types in v1: missing expected statement, cash idle above a user-set threshold for 60+ days, a rise in an account's fees, and a currency the user holds moving more than 3% in a month. The last two use the fees and exchange rates printed on statements, because costs per fund and market rates are not in the ledger. The exact rules are in `evals/alerts_run.py`.
 - Each alert states the evidence (which documents, which numbers) and can be dismissed or snoozed. Dismissals feed the eval set.
 
 ### FR5 MCP server
