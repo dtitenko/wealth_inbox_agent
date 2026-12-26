@@ -2,6 +2,7 @@
 
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+from math import cos, sin, tau
 from pathlib import Path
 from typing import Annotated, Any
 from urllib.parse import parse_qsl, unquote, urlsplit
@@ -132,10 +133,29 @@ async def find(s: jobs.Services, user: str, doc_id: str) -> ledger.Row:
     return doc
 
 
+def pie(parts: list[tuple[str, int]] | None) -> list[dict[str, Any]]:
+    """Slices of a circle with radius 50, from 12 o'clock. Over five positions become the largest four and the rest."""
+    if not parts:
+        return []
+    held = [(name, v, f"s{i}") for i, (name, v) in enumerate(parts) if name != "Cash"]
+    if len(held) > 5:
+        rest = held[4:]
+        held = held[:4] + [(f"{len(rest)} other positions", sum(v for _, v, _ in rest), "other")]
+    whole, done, slices = sum(v for _, v in parts), 0, []
+    for name, value, color in held + [(name, v, "cash") for name, v in parts if name == "Cash"]:
+        (x0, y0), (x1, y1) = ((50 * sin(a), -50 * cos(a)) for a in (tau * done / whole, tau * (done + value) / whole))
+        path = f"M0 0L{x0:.4f} {y0:.4f}A50 50 0 {int(value * 2 > whole)} 1 {x1:.4f} {y1:.4f}Z"
+        slices.append({"name": name, "value": value, "color": color, "share": value / whole * 100, "path": path})
+        done += value
+    return slices
+
+
 @app.get("/")
 async def net_worth(s: S, user: User):
     accounts = await ledger.latest_snapshots(s.db, user)
-    return page("net_worth.html", accounts=accounts, totals=ledger.totals(accounts))
+    totals = ledger.totals(accounts)
+    pies = {c: pie(ledger.allocation(accounts, c)) for c in totals}
+    return page("net_worth.html", accounts=accounts, totals=totals, pies=pies)
 
 
 def today() -> date:

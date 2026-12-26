@@ -1,4 +1,5 @@
 import asyncio
+import json
 import time
 from datetime import date
 from typing import get_args
@@ -16,6 +17,7 @@ from fastapi.testclient import TestClient
 from mcp import Client
 
 from evals.alerts_run import Kind
+from scripts import demo
 from tests.app_fakes import World, reply
 from tests.test_ledger import _accept, statement
 
@@ -66,6 +68,33 @@ def test_upload_review_approve_shows_in_net_worth(client, world):
     assert "1,255.50 EUR" in client.get("/").text
     again = client.post(approve)  # the double click
     assert "Nothing was written" in again.text and "Approve<" not in again.text
+
+
+def test_pie_converts_adds_up_and_folds():
+    def account(cash, held, rates=()):
+        holdings = [dict(isin=i, name=i, quantity="1", value=v, currency=c) for i, v, c in held]
+        fx = [{"currency": c, "rate": r} for c, r in rates]
+        return dict(currency="EUR", cash=cash, holdings=json.dumps(holdings), fx_rates=json.dumps(fx))
+
+    one = account(1000, [("A", "10", "EUR"), ("B", "100", "USD")], [("USD", "0.9")])
+    two = account(-500, [("A", "5", "EUR")])
+    assert ledger.allocation([one, two], "EUR") == [("B", 9000), ("A", 1500), ("Cash", 500)]
+    assert ledger.allocation([account(0, [("B", "1", "USD")])], "EUR") is None  # no rate
+    assert ledger.allocation([account(-1, [("A", "1", "EUR")])], "EUR") is None  # overdrawn
+    assert web.pie(None) == web.pie([]) == []
+    five = [(n, 100) for n in "ABCDE"]
+    assert [x["name"] for x in web.pie(five)] == list("ABCDE")
+    slices = web.pie([*five, ("F", 100), ("Cash", 200)])
+    assert [(x["name"], x["value"]) for x in slices[4:]] == [("2 other positions", 200), ("Cash", 200)]
+    assert sum(x["share"] for x in slices) == pytest.approx(100)
+    assert slices[0]["path"].startswith("M0 0L0.0000 -50.0000A") and slices[-1]["path"].endswith(" -0.0000 -50.0000Z")
+
+
+def test_demo_statements_pass_the_real_checks():
+    world = asyncio.run(demo.build())
+    docs = asyncio.run(ledger.documents(world.db, jobs.user_id(demo.OWNER)))
+    assert [d["state"] for d in docs].count("approved") == 11 and len(docs) == 12
+    assert not any(d["flags"] for d in docs)
 
 
 def test_page_opened_before_another_approval_is_outdated(client, world):

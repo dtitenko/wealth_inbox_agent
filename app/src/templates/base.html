@@ -7,7 +7,12 @@
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-  <nav><a href="/">Net worth</a> <a href="/alerts">Alerts</a> <a href="/inbox">Inbox</a> <a href="/review">To review</a></nav>
+  <nav>
+    <strong>Wealth inbox</strong>
+    {% for href, name in [("/", "Net worth"), ("/alerts", "Alerts"), ("/inbox", "Inbox"), ("/review", "To review")] %}
+    <a href="{{ href }}"{% if self.title() == name %} aria-current="page"{% endif %}>{{ name }}</a>
+    {% endfor %}
+  </nav>
   <main>{% block main %}{% endblock %}</main>
 </body>
 </html>

@@ -1,16 +1,46 @@
-:root { color-scheme: light dark; --line: light-dark(#d5d8dd, #3a3f47); --bad: light-dark(#a31515, #ff8f8f); --tint: light-dark(#fff6e0, #3a3115); }
-body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1200px; padding: 1rem; }
-nav { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: .75rem; }
+/* Carrot text on white. --ink is the darkest carrot that still reads as orange, at 5.2:1; --carrot is for large text only. */
+:root { color-scheme: light; --carrot: #e8650a; --ink: #b84a00; --line: #f3d9c6; --bad: #a3003c; --tint: #fff4ea; }
+body { font: 16px/1.5 "Segoe UI Variable Text", system-ui, sans-serif; color: var(--ink); background: #fff; margin: 0 auto; max-width: 1120px; padding: 1.25rem 1.5rem 3rem; }
+h1, h2 { color: var(--carrot); line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: 2rem; margin: 2rem 0 1rem; }
+h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--carrot); outline-offset: 2px; }
+nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; }
+nav strong { color: var(--carrot); font-size: 1.25rem; margin-right: auto; }
+nav a { text-decoration: none; padding: .25rem 0; border-bottom: 3px solid transparent; }
+nav a:hover, nav a[aria-current] { border-color: var(--carrot); }
+nav a[aria-current] { font-weight: 600; }
 table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-th, td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .5rem; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+th { font-weight: 600; }
 .n { text-align: right; font-variant-numeric: tabular-nums; }
+@media (min-width: 700px) { .n { white-space: nowrap; } }
+.portfolio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 2rem 4rem; align-items: center; margin-bottom: 3rem; }
+.total { color: var(--carrot); font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; margin: 0; }
+.total span { font-size: .45em; font-weight: 600; letter-spacing: 0; }
+.pie { width: 100%; max-width: 460px; justify-self: center; }
+.pie * { fill: var(--slice); stroke: #fff; stroke-width: .7; stroke-linejoin: round; }
+.pie :hover { opacity: .8; }
+.swatch { width: .8rem; height: .8rem; margin-right: .6rem; }
+.swatch rect { fill: var(--slice); }
+/* Neighbouring slices stay apart for colour-blind readers in this order, so check again before changing it. */
+.s0 { --slice: #f47230; } .s1 { --slice: #00b894; } .s2 { --slice: #f2a600; } .s3 { --slice: #008a17; } .s4 { --slice: #ee7fac; }
+.other { --slice: #a3a3a3; } .cash { --slice: #257de0; }
 .changed { background: var(--tint); }
 .bad { color: var(--bad); }
 .notice { background: var(--tint); border-left: 4px solid var(--bad); padding: .5rem .75rem; }
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2rem; }
+.split section > :first-child { margin-top: 0; }
 .split img { width: 100%; border: 1px solid var(--line); }
 .alert { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
 .actions { display: flex; gap: 1rem; }
-button { font: inherit; padding: .5rem 1.25rem; cursor: pointer; }
-.primary { background: #0b5cad; color: #fff; border: 1px solid #0b5cad; }
-#upload label { display: block; }
+button, input { font: inherit; color: inherit; }
+button { padding: .5rem 1.25rem; cursor: pointer; background: #fff; border: 1px solid currentColor; border-radius: 6px; }
+::file-selector-button { font: inherit; color: inherit; padding: .5rem 1rem; margin-right: .75rem; background: #fff; border: 1px solid currentColor; border-radius: 6px; }
+button:hover { background: var(--tint); }
+button:disabled { opacity: .5; cursor: default; }
+input[type=number] { padding: .4rem .6rem; border: 1px solid currentColor; border-radius: 6px; }
+.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+.primary:hover { background: #963c00; }
+#upload label { display: block; margin-bottom: .5rem; }

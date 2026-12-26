@@ -94,7 +94,7 @@ Version 1 is the inbox agent, the evals and the MCP server. Everything else wait
 ### FR6 Thin UI
 
 - Inbox list with status per document, a review queue with source highlighting, a net-worth table, and an alerts list.
-- No charts in v1 beyond one net-worth line.
+- No charts in v1 beyond one net-worth line and a pie of the portfolio per currency.
 
 ## Evals plan
 

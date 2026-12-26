@@ -115,6 +115,10 @@ A web app takes in statements by upload or email, shows each page next to what i
 - **One approval, one write.** A double click or an outdated diff writes nothing.
 - **Any order.** Months can arrive out of order. A corrected statement replaces the old one, which is kept.
 
+![The net-worth page: a pie chart of the portfolio next to its positions, and the accounts below](docs/net-worth.png)
+
+**See it with made-up statements.** `uv run python -m scripts.demo` serves the app on http://localhost:8787 with four months of synthetic statements, two alerts and one statement waiting for approval. It needs no account or API key and keeps everything in memory. Extraction is simulated, so it cannot read other PDFs.
+
 **Run it locally** (works on Windows without Docker). Copy `app/.dev.vars.example` to `app/.dev.vars`, and put `EXTRACTOR_URL=http://127.0.0.1:8080/` in `extractor/.dev.vars`. Then, in two terminals:
 
 ```bash

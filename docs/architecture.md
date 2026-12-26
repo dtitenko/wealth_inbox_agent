@@ -137,7 +137,7 @@ Every document waits for approval, flagged or not. Flags decide what the reviewe
 
 **Approval is one D1 batch.** Its first statement claims the proposal by writing a random token, and only if the proposal is still pending and the snapshot it was compared with is still the current one. A condition that matches no rows does not roll the batch back, so every later statement acts only on the proposal holding that token. A double click or an outdated diff therefore writes nothing, and the UI shows the current version.
 
-**Net worth** is the latest snapshot of each account, added up per currency. Currencies are not converted, because there is no rate source yet.
+**Net worth** is the latest snapshot of each account, added up per currency. Currencies are not converted, because there is no rate source yet. The pie chart shows what one currency's accounts hold; a position in another currency is converted at the rate printed on its own statement.
 
 ## Ledger readers
 
