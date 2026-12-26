@@ -1,6 +1,6 @@
 # Architecture
 
-Status: 25 December 2026. Requirements and technology choices are in [PRD.md](../PRD.md); measured results are in [README.md](../README.md). This document covers how the parts fit together and what is still undecided.
+Status: 25 December 2026. Requirements and technology choices are in [PRD.md](../PRD.md); measured results are in [evals.md](evals.md). This document covers how the parts fit together and what is still undecided.
 
 **Built:** ingestion, extraction, review, the ledger, the MCP server, the alerts and the eval harness. **Not built:** the rest of the proactive agent, which is wording by a model and `list_alerts`. Items marked *proposed* are suggestions, not agreed decisions.
 

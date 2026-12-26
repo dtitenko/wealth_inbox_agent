@@ -36,7 +36,6 @@ dev = [
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["scripts/check_independence.py"]  # vendored verbatim from voice-delegate
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
