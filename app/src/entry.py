@@ -1,7 +1,9 @@
 """The Worker: connects the app to Cloudflare. Everything testable without Cloudflare lives in the other modules."""
 
 import json
+from datetime import UTC, datetime
 
+import alerts
 import jobs
 import js
 import ledger
@@ -64,6 +66,9 @@ class Default(asgi.entrypoint(web.app)):
             except Exception as e:
                 print(f"job {job['job_id']} will be retried: {type(e).__name__}")  # no message: it could hold figures
                 message.retry()
+
+    async def scheduled(self, *_):
+        await alerts.refresh_all(D1(self.env.DB), datetime.now(UTC).date())
 
     async def email(self, message, *_):
         raw = (await js.Response.new(message.raw).arrayBuffer()).to_bytes()

@@ -1,15 +1,19 @@
-"""The review UI: net worth, inbox, review queue and document pages, rendered on the server."""
+"""The review UI: net worth, alerts, inbox, review queue and document pages, rendered on the server."""
 
+from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
+import alerts
 import auth
 import jobs
 import ledger
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from jinja2 import Environment, FileSystemLoader
+from pydantic import Field, TypeAdapter
 
 HERE = Path(__file__).parent / "templates"
 # Document text is untrusted, so autoescaping must stay on.
@@ -38,6 +42,32 @@ ERRORS = {
     "file_missing": "The stored file is gone.",
     "gave_up": "Extraction kept failing. Try again later.",
 }
+
+# What the numbers show, never what to do about it.
+ALERTS = {
+    "missing_statement": (
+        "Missing statement",
+        "The statement up to {date} is {days_late} days late. The last one ended on {last_statement}.",
+    ),
+    "idle_cash": (
+        "Idle cash",
+        "Cash has been above your limit of {limit:,.2f} {currency} since {date}. It was {cash:,.2f} {currency} on"
+        " {until}, and never below {lowest:,.2f} {currency} in between.",
+    ),
+    "cost_rise": (
+        "Higher fees",
+        "Fees were {fees:,.2f} {currency} in the statement up to {date}, against an average of"
+        " {average_before:,.2f} {currency} in the three before it.",
+    ),
+    "currency_move": (
+        "Exchange rate moved",
+        "1 {subject} was worth {rate} {base} on {date}, against {rate_before} {base} on {before}.",
+    ),
+}
+CURRENCY = TypeAdapter(ledger.Currency)
+LIMIT = TypeAdapter(Annotated[ledger.Money, Field(ge=0)])
+AMOUNTS = {"limit", "cash", "lowest", "fees", "average_before"}
+SNOOZE = timedelta(days=30)
 
 
 def money(cents: int | None) -> str:
@@ -108,6 +138,51 @@ async def net_worth(s: S, user: User):
     return page("net_worth.html", accounts=accounts, totals=ledger.totals(accounts))
 
 
+def today() -> date:
+    return datetime.now(UTC).date()
+
+
+@app.get("/alerts")
+async def alert_list(s: S, user: User):
+    found = []
+    for a in await alerts.current(s.db, user, today()):
+        title, text = ALERTS[a["type"]]
+        figures = {k: Decimal(v) if k in AMOUNTS else v for k, v in a["figures"].items()}
+        found.append(a | {"title": title, "text": text.format(**a, **figures)})
+    saved = await alerts.limits(s.db, user)
+    currencies = sorted({x["currency"] for x in await ledger.latest_snapshots(s.db, user)} | set(saved))
+    limits = {c: alerts.money(saved[c]) if c in saved else "" for c in currencies}
+    return page("alerts.html", alerts=found, limits=limits)
+
+
+@app.post("/alerts/limits")
+async def set_limits(request: Request, s: S, user: User):
+    try:
+        entered = dict(parse_qsl((await request.body()).decode(), keep_blank_values=True))
+        amounts = {
+            CURRENCY.validate_python(c): ledger.cents(LIMIT.validate_python(v)) if v else None
+            for c, v in entered.items()
+        }
+    except ValueError:
+        raise HTTPException(422, "A limit must be an amount of 0 or more, with at most 2 decimals") from None
+    if amounts:
+        await alerts.set_limits(s.db, user, amounts)
+        await alerts.refresh(s.db, user, today())
+    return RedirectResponse("/alerts", 303)
+
+
+@app.post("/alerts/{alert_id}/dismiss")
+async def dismiss(alert_id: str, s: S, user: User):
+    await alerts.dismiss(s.db, user, alert_id)
+    return RedirectResponse("/alerts", 303)
+
+
+@app.post("/alerts/{alert_id}/snooze")
+async def snooze(alert_id: str, s: S, user: User):
+    await alerts.snooze(s.db, user, alert_id, today() + SNOOZE)
+    return RedirectResponse("/alerts", 303)
+
+
 @app.get("/inbox")
 async def inbox(s: S, user: User):
     docs = await ledger.documents(s.db, user)
@@ -162,6 +237,10 @@ async def page_image(doc_id: str, number: int, s: S, user: User):
 @app.post("/documents/{doc_id}/approve")
 async def approve(doc_id: str, proposal: str, s: S, user: User, base: str = ""):
     if await ledger.approve(s.db, user, proposal, base or None):
+        try:
+            await alerts.refresh(s.db, user, today())
+        except Exception as e:  # the approval is saved, and the daily run checks again
+            print(f"alerts not checked: {type(e).__name__}")
         return RedirectResponse("/review", 303)
     return RedirectResponse(f"/documents/{(await find(s, user, doc_id))['id']}?outdated=1", 303)
 

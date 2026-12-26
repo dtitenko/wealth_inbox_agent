@@ -19,6 +19,7 @@
   },
   "d1_databases": [{ "binding": "DB", "database_name": "wealth-inbox", "database_id": "386bc438-16ea-4451-85f7-c7ca7298d6c5", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "wealth-inbox", "jurisdiction": "eu" }],
+  "triggers": { "crons": ["0 5 * * *"] }, // UTC: checks the alerts
   "queues": {
     "producers": [{ "binding": "JOBS", "queue": "wealth-inbox-jobs" }],
     "consumers": [

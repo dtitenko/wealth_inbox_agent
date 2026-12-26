@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block main %}
+<h1>Alerts</h1>
+{% for a in alerts %}
+<section class="alert">
+  <h2>{{ a.title }}{% if a.provider %}: {{ a.provider|upper }} {{ a.subject }}{% endif %}</h2>
+  <p>{{ a.text }}</p>
+  <p><small>Based on {% for d in a.documents %}<a href="/documents/{{ d.document_id }}">{{ d.period_end }}</a>{{ ", " if not loop.last }}{% endfor %}</small></p>
+  <div class="actions">
+    <form method="post" action="/alerts/{{ a.id }}/dismiss"><button>Dismiss</button></form>
+    <form method="post" action="/alerts/{{ a.id }}/snooze"><button>Snooze for 30 days</button></form>
+  </div>
+</section>
+{% else %}
+<p>Nothing needs your attention.</p>
+{% endfor %}
+<h2>Idle cash</h2>
+{% if limits %}
+<p>Get an alert when an account holds more cash than this for 60 days. Leave it empty for no alert.</p>
+<form method="post" action="/alerts/limits">
+  {% for currency, amount in limits.items() %}
+  <p><label>{{ currency }} <input name="{{ currency }}" type="number" min="0" step="0.01" value="{{ amount }}"></label></p>
+  {% endfor %}
+  <button>Save</button>
+</form>
+{% else %}
+<p>You can set a limit once a statement is approved.</p>
+{% endif %}
+{% endblock %}

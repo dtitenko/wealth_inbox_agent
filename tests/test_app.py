@@ -1,6 +1,9 @@
 import asyncio
 import time
+from datetime import date
+from typing import get_args
 
+import alerts
 import assistant
 import auth
 import jobs
@@ -12,8 +15,9 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 from mcp import Client
 
+from evals.alerts_run import Kind
 from tests.app_fakes import World, reply
-from tests.test_ledger import statement
+from tests.test_ledger import _accept, statement
 
 OWNER = "owner@example.com"
 U = jobs.user_id(OWNER)
@@ -162,6 +166,103 @@ def test_other_users_documents_do_not_exist(client, world):
     assert "theirs" not in client.get("/inbox").text and not world.queue
 
 
+def approve(client, w, month: int, cash: float = 20_000, **kw) -> None:
+    html = client.get(upload(client, w, statement(month, cash, **kw), PDF + f"{month} {cash} {kw}".encode())).text
+    client.post(form_action(html, "approve"))
+
+
+def daily_run(w: World, day: date) -> None:
+    asyncio.run(alerts.refresh_all(w.db, day))
+
+
+@pytest.fixture
+def may(monkeypatch):
+    monkeypatch.setattr(web, "today", lambda: date(2026, 5, 8))
+
+
+def test_idle_cash_is_reported_once_a_limit_is_set(client, world, may):
+    assert "once a statement is approved" in client.get("/alerts").text
+    for month in (1, 2, 3, 4):
+        approve(client, world, month)
+    html = client.get("/alerts").text
+    assert "Nothing needs your attention" in html and 'name="EUR"' in html  # no limit, no alert
+    html = client.post("/alerts/limits", content="EUR=10000.50").text
+    assert "above your limit of 10,000.50 EUR since 2026-01-28. It was 20,000.00 EUR on 2026-04-28" in html
+    assert "DEGIRO 1234 5678" in html and html.count('href="/documents/') == 4 and 'value="10000.50"' in html
+    assert "Nothing needs your attention" in client.post("/alerts/limits", content="EUR=").text
+    assert client.get("/alerts").text.count('value=""') == 1
+
+
+@pytest.mark.parametrize("body", ["EUR=-1", "EUR=1.234", "EUR=lots", "EUR=NaN", "euro=5", "EUR=%ff"])
+def test_bad_limits_are_refused(client, world, body):
+    assert client.post("/alerts/limits", content=body).status_code == 422
+    assert not asyncio.run(alerts.limits(world.db, U))
+
+
+def test_a_late_statement_is_reported_until_it_arrives(client, world, monkeypatch):
+    monkeypatch.setattr(web, "today", lambda: date(2026, 6, 20))
+    for month in (2, 3, 4):
+        approve(client, world, month)
+    assert "The statement up to 2026-05-31 is 20 days late" in client.get("/alerts").text
+    daily_run(world, date(2026, 6, 21))
+    html = client.get("/alerts").text
+    assert "21 days late" in html and html.count("days late") == 1  # updated, not repeated
+    approve(client, world, 5)
+    assert "Nothing needs your attention" in client.get("/alerts").text
+
+
+def test_dismissed_stays_away_and_snoozed_comes_back(client, world, monkeypatch):
+    day = date(2026, 6, 20)
+    monkeypatch.setattr(web, "today", lambda: day)
+    for month in (1, 2, 3, 4):
+        approve(client, world, month)
+    client.post("/alerts/limits", content="EUR=10000")
+    daily_run(world, day)
+    html = client.get("/alerts").text
+    assert "Idle cash:" in html and "Missing statement:" in html
+    late = html[html.index("Missing statement:") :]
+    client.post(form_action(late, "snooze"))
+    html = client.get("/alerts").text
+    assert "Idle cash:" in html and "Missing statement:" not in html
+    client.post(form_action(html, "dismiss"))
+    day = date(2026, 7, 19)
+    daily_run(world, day)
+    assert "Nothing needs your attention" in client.get("/alerts").text
+    day = date(2026, 7, 20)
+    html = client.get("/alerts").text
+    assert "Missing statement:" in html and "Idle cash:" not in html
+
+
+def test_alerts_of_another_user_cannot_be_seen_or_changed(client, world, may):
+    async def other():
+        await alerts.set_limits(world.db, "other", {"EUR": 100})
+        for month in (1, 2, 3, 4):
+            await _accept(world.db, statement(month, 20_000), "other")
+        await alerts.refresh(world.db, "other", web.today())
+        return await alerts.current(world.db, "other", web.today())
+
+    (alert,) = asyncio.run(other())
+    assert "Nothing needs your attention" in client.get("/alerts").text
+    for action in ("dismiss", "snooze"):
+        client.post(f"/alerts/{alert['id']}/{action}")
+    assert asyncio.run(alerts.current(world.db, "other", web.today())) == [alert]
+
+
+def test_a_failing_check_does_not_undo_an_approval(client, world, monkeypatch, capsys):
+    async def fail(*_):
+        raise RuntimeError("secret figure")
+
+    monkeypatch.setattr(alerts, "refresh", fail)
+    approve(client, world, 1)
+    assert "20,021.00 EUR" in client.get("/").text
+    out = capsys.readouterr().out
+    assert "alerts not checked: RuntimeError" in out and "secret" not in out
+
+
+def test_every_alert_has_its_text():
+    assert set(web.ALERTS) == set(get_args(Kind))
+
+
 def test_an_assistants_entry_is_reviewed_without_a_file(client, world):
     async def propose():
         entry = dict(provider="Bank", account_number="1", currency="EUR", as_of="2026-01-01", cash=5)
@@ -235,6 +336,6 @@ def test_dev_login_only_works_on_localhost():
 
 def test_every_page_needs_a_sign_in(client, world):
     del world.settings["DEV_LOGIN"]
-    for path in ("/", "/inbox", "/review", "/documents/x", "/documents/x/pages/1", "/static/app.js"):
+    for path in ("/", "/alerts", "/inbox", "/review", "/documents/x", "/documents/x/pages/1", "/static/app.js"):
         assert client.get(path).status_code == 403, path
     assert client.post("/documents", content=PDF).status_code == 403 and not world.files
