@@ -36,12 +36,9 @@ Needs [uv](https://docs.astral.sh/uv/).
 uv sync
 uv run pytest                                     # graders, ISIN, dataset consistency
 uv run ruff check . && uv run ruff format --check . && uv run mypy
-uv run python scripts/check_independence.py
 ant auth login                                    # or set ANTHROPIC_API_KEY
 uv run python -m evals.run --model claude-haiku-5-5 --subset smoke --name my-run
 ```
-
-Optional pre-commit hook running the independence check: `git config core.hooksPath scripts/hooks`.
 
 `uv run python -m evals.synth.generate --seed 42` rebuilds the dataset. The truth JSON is reproducible exactly. Scan PDF bytes are not, so the committed PDFs are the reference.
 
@@ -212,6 +209,6 @@ uv run python -m evals.alerts_run --model claude-haiku-5-5 --name my-alerts
 
 ## CI
 
-Every push runs ruff, mypy, the unit tests and the independence check, and checks that the truth data regenerates identically. It also builds the Workers and checks that the extractor Worker can start its container. Every PR also shows the OpenTofu plan for the storage and the dashboard, and runs the pipeline on the smoke subset and the adversarial set, and the 40 assistant questions, with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no Anthropic API key is stored in the repo.
+Every push runs ruff, mypy and the unit tests, and checks that the truth data regenerates identically. It also builds the Workers and checks that the extractor Worker can start its container. Every PR also shows the OpenTofu plan for the storage and the dashboard, and runs the pipeline on the smoke subset and the adversarial set, and the 40 assistant questions, with Haiku against `evals/thresholds.json`. A manual dispatch runs the full 200 on a chosen extractor and model. Both eval jobs sign in with GitHub's OIDC token through Anthropic workload identity federation, so no Anthropic API key is stored in the repo.
 
 A push to `main` then deploys: storage and dashboard, extractor, database migrations, app, MCP server. See [Releases](docs/deploy.md#releases).
