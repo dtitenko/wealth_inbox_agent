@@ -107,3 +107,7 @@ Every pull request runs the linters, type checks and tests, builds the Workers, 
 | `evals/` | Datasets, graders, runners and the [experiments log](evals/experiments.csv) |
 | `infra/` | Storage, dashboard and monitoring as code |
 | [PRD.md](PRD.md) | Goals, scope and targets |
+
+## License
+
+[AGPL-3.0](LICENSE). PyMuPDF, which reads the PDFs, uses the same license.
