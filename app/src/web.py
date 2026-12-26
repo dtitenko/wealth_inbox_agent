@@ -26,6 +26,7 @@ FLAGS = {
     "period": "The period is reversed or ends in the future",
     "source": "No matching text was quoted for this value",
     "quote_not_on_page": "The quoted text was not found on the page",
+    "hidden_text": "The PDF contains text you cannot see on the page, so compare every figure with the page",
 }
 ERRORS = {
     "password_protected": "The PDF is password-protected.",

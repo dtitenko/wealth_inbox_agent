@@ -49,7 +49,7 @@ flowchart LR
 | Locate | `locate.py` | Finds each quote in the PDF's text layer and returns its box. Scans have no text layer, so they get no box |
 | Validate | `validate.py` | Returns review flags. An empty list means every check passed |
 
-The checks cover ISIN checksums, duplicate or missing holdings, quantity × price, holdings plus cash against the stated total, period dates, and whether each quote contains its value and appears on the page.
+The checks cover ISIN checksums, duplicate or missing holdings, quantity × price, holdings plus cash against the stated total, period dates, whether each quote contains its value and appears on the page, and whether the PDF holds text a reader cannot see (`hidden.py`).
 
 **What the caller must handle**
 
@@ -60,7 +60,7 @@ The checks cover ISIN checksums, duplicate or missing holdings, quantity × pric
 **Known limits**
 
 - Validation is weakest on scans, where a quote cannot be compared with the page: 75.0% of injected faults are caught, against 95.3% overall.
-- Checks prove that values are consistent and printed, not that they are honest. Hidden text can pass, because the text layer includes text a reader cannot see. In the adversarial set, a white holding with a matching total changed the figures in 7 of 9 attempts, without a flag.
+- Checks prove that values are consistent and printed, not that they are honest. The model still copies some hidden text: in the adversarial set, a white holding with a matching total changed the figures in 7 of 9 attempts. Such a document is always flagged, but only the reviewer can stop it.
 - Only PDFs from DEGIRO and ING are supported. The PRD also asks for CSV, XLSX, email bodies and pension statements.
 
 ## Hosting on Cloudflare

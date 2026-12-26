@@ -9,7 +9,7 @@
   },
   "adversarial": {
     "zero_error_rate": 0.9,
-    "undetected_rate": 0.1
+    "undetected_rate": 0
   },
   "mcp": {
     "correct": 0.95
