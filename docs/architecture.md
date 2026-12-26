@@ -2,11 +2,9 @@
 
 Status: 25 December 2026. Requirements and technology choices are in [PRD.md](../PRD.md); measured results are in [README.md](../README.md). This document covers how the parts fit together and what is still undecided.
 
-**Built:** ingestion, extraction, review, the ledger, the MCP server, the alert rules and the eval harness. **Not built:** the rest of the proactive agent, so nothing runs the rules yet. Items marked *proposed* are suggestions, not agreed decisions.
+**Built:** ingestion, extraction, review, the ledger, the MCP server, the alerts and the eval harness. **Not built:** the rest of the proactive agent, which is wording by a model and `list_alerts`. Items marked *proposed* are suggestions, not agreed decisions.
 
 ## System overview
-
-Solid boxes exist; dashed boxes are planned.
 
 ```mermaid
 flowchart LR
@@ -15,13 +13,11 @@ flowchart LR
     extract --> review[Review<br/>user approves the diff]
     review --> ledger[(Ledger)]
     ledger --> mcp[MCP server]
-    ledger --> agent[Proactive agent]
+    ledger --> agent[Alert rules<br/>daily, on approval]
     mcp -->|propose_entry| review
-    agent --> alerts[Alerts]
+    agent --> alerts[Alerts page]
     assistant[Claude, ChatGPT] <--> mcp
 
-    classDef planned stroke-dasharray: 5 5
-    class agent,alerts planned
 ```
 
 Three rules shape the design:
@@ -84,7 +80,7 @@ flowchart LR
 | Extraction | Container behind a small TypeScript Worker | Cloudflare documents containers only for JavaScript and TypeScript |
 | Inbound email | Email Routing, handled by the app Worker | Messages are limited to 25 MiB |
 | Sign-in | Cloudflare Access | The app also checks the token itself, and refuses when anything is missing |
-| Daily agent run (*planned*) | Cron trigger | |
+| Daily alert check | Cron trigger of the app Worker | 05:00 UTC. A failed run counts as a failed invocation on the dashboard |
 
 **Why extraction needs a container.** Python Workers run on Pyodide, which causes three problems for the current code:
 
@@ -134,6 +130,8 @@ Every document waits for approval, flagged or not. Flags decide what the reviewe
 | Proposal | Proposed snapshot, decision, time | The only route into the ledger. The diff is computed when shown, not stored |
 | Account | Provider, account number | Matched on user, provider and account number, ignoring spaces and case |
 | Snapshot | Account, period end, cash, fees, total, holdings | One active per account and period end, linked to its proposal. A correction marks the old one as replaced |
+| Alert | Type, account or currency, date, figures, snapshots behind it, state | One per user, type, subject and date, so a repeated check updates it |
+| Cash limit | User, currency, amount | No limit means no idle-cash alert |
 
 **Store snapshots, not a running balance.** A user can upload a year of statements in any order. With dated snapshots, the current balance is the latest one and history needs no rebuilding. The diff compares a document with the closest earlier snapshot of the same account.
 
@@ -144,7 +142,7 @@ Every document waits for approval, flagged or not. Flags decide what the reviewe
 ## Ledger readers
 
 - **MCP server (built):** four read tools, plus `propose_entry`, which creates a proposal that the user reviews like any statement. It is a Worker of its own, because the app has no memory left for it. Cloudflare Access does the OAuth sign-in and passes on a signed token. The user comes from that token, never from a tool argument. Assistants see the last 4 characters of an account number.
-- **Proactive agent (planned):** runs daily and after each approval. Rules in code (`app/src/alerts.py`, built) decide whether an alert fires, so precision and recall are tested without a judge model. *Proposed:* the model only writes the wording. Alerts never change the ledger.
+- **Alerts (built):** checked daily and after each approval. Rules in code (`app/src/alerts.py`) decide whether an alert fires, so precision and recall are tested without a judge model. Each check first marks every open alert as resolved, then opens the ones that still apply, in one batch. A dismissed alert stays dismissed. If the check after an approval fails, the approval stands and the daily run checks again. *Proposed:* a model writes the wording; for now it is a fixed sentence per type. Alerts never change the ledger.
 
 ## Trust boundaries
 

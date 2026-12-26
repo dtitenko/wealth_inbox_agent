@@ -10,7 +10,7 @@ Evals come first. This repo starts with the eval harness and a plain-prompt base
 | 2. Extraction pipeline | Done |
 | 3. Ingestion and reconciliation | Live, PDF only |
 | 4. MCP server | Live |
-| 5. Proactive agent: alerts on anything worth acting on | Started: adversarial set, alert set and rules. No alerts in the app yet |
+| 5. Proactive agent: alerts on anything worth acting on | Adversarial set, alert rules and the alerts page are done. Model wording and `list_alerts` are not |
 | 6. Hardening and write-up | Not started |
 
 ## Phase 1: eval harness
@@ -179,7 +179,9 @@ The check (`src/wia/extract/hidden.py`) renders each page and flags the document
 uv run python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset adversarial --name my-attacks
 ```
 
-## Phase 5: alert rules
+## Phase 5: alerts
+
+The app checks the ledger every day at 05:00 UTC, after each approval and when a cash limit changes. The alerts page shows what was found, with links to the statements behind it. An alert can be dismissed for good or snoozed for 30 days, and it goes away by itself when it is no longer true. Idle cash is only reported once the user sets a limit. Nothing is sent: the user has to open the page.
 
 50 short account histories, each labelled with the alerts that should fire on a given day (`evals/data/alerts/histories.json`). There are 23 expected alerts, and 29 histories where nothing should fire. Most are near misses: exactly at a limit, a corrected statement, a closed account, a gap in the past. Every history goes through the real ledger. An alert counts only if its type, account or currency, and date are all right.
 

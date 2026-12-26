@@ -9,6 +9,7 @@ th, td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bot
 .notice { background: var(--tint); border-left: 4px solid var(--bad); padding: .5rem .75rem; }
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2rem; }
 .split img { width: 100%; border: 1px solid var(--line); }
+.alert { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
 .actions { display: flex; gap: 1rem; }
 button { font: inherit; padding: .5rem 1.25rem; cursor: pointer; }
 .primary { background: #0b5cad; color: #fff; border: 1px solid #0b5cad; }

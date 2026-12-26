@@ -1,4 +1,6 @@
-"""Which alerts the ledger gives rise to on a given day. Plain rules, no model: the same data gives the same alerts.
+"""Which alerts the ledger gives rise to on a given day, and what the user did with them. It never changes the ledger.
+
+Plain rules, no model: the same data gives the same alerts.
 
 evals/alerts_run.py describes the rules in words, and tests/test_alerts.py checks them against 50 labelled histories.
 """
@@ -10,7 +12,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from statistics import median
 
-from ledger import Row
+from ledger import Db, Row, new_id, now, snapshots
 
 MONTH = range(25, 36)  # days between two monthly statements
 GRACE = 14  # days a statement may be late
@@ -38,9 +40,9 @@ def end(snapshot: Row) -> date:
     return date.fromisoformat(snapshot["period_end"])
 
 
-def statements(snapshots: list[Row]) -> list[Row]:
+def statements(rows: list[Row]) -> list[Row]:
     """Without the balances the user entered by hand, which have no period."""
-    return [s for s in snapshots if s["period_start"] != s["period_end"]]
+    return [s for s in rows if s["period_start"] != s["period_end"]]
 
 
 def missing_statement(balances: list[Row], today: date) -> Alert | None:
@@ -99,10 +101,10 @@ def cost_rise(balances: list[Row]) -> Alert | None:
     return Alert("cost_rise", last["number"], last["period_end"], last["account_id"], figures, [s["id"] for s in seen])
 
 
-def currency_move(currency: str, snapshots: list[Row]) -> Alert | None:
+def currency_move(currency: str, rows: list[Row]) -> Alert | None:
     """Rates are only compared with others in the same base currency."""
     rates: dict[str, list[tuple[Row, Decimal]]] = {}
-    for s in statements(snapshots):
+    for s in statements(rows):
         for r in json.loads(s["fx_rates"]):
             if r["currency"] == currency:
                 rates.setdefault(s["currency"], []).append((s, Decimal(r["rate"])))
@@ -116,10 +118,10 @@ def currency_move(currency: str, snapshots: list[Row]) -> Alert | None:
     return None
 
 
-def check(snapshots: list[Row], today: date, idle_above: dict[str, int]) -> list[Alert]:
-    """snapshots: from ledger.snapshots(), oldest first. idle_above: the user's cash limit per currency, in cents."""
+def check(rows: list[Row], today: date, idle_above: dict[str, int]) -> list[Alert]:
+    """rows: from ledger.snapshots(), oldest first. idle_above: the user's cash limit per currency, in cents."""
     accounts: dict[str, list[Row]] = {}
-    for s in snapshots:
+    for s in rows:
         accounts.setdefault(s["account_id"], []).append(s)
     held = {h["currency"] for balances in accounts.values() for h in json.loads(balances[-1]["holdings"])}
     found = [
@@ -127,5 +129,86 @@ def check(snapshots: list[Row], today: date, idle_above: dict[str, int]) -> list
         for balances in accounts.values()
         for alert in (missing_statement(balances, today), idle_cash(balances, idle_above), cost_rise(balances))
     ]
-    found += [currency_move(c, snapshots) for c in sorted(held)]
+    found += [currency_move(c, rows) for c in sorted(held)]
     return [a for a in found if a]
+
+
+# --- stored alerts ---
+
+
+async def limits(db: Db, user: str) -> dict[str, int]:
+    rows = await db.rows("SELECT currency, amount FROM cash_limits WHERE user_id = ?1", user)
+    return {r["currency"]: r["amount"] for r in rows}
+
+
+async def set_limits(db: Db, user: str, amounts: dict[str, int | None]) -> None:
+    """None removes a limit. Currencies that are not mentioned keep theirs."""
+    remove = "DELETE FROM cash_limits WHERE user_id = ?1 AND currency = ?2"
+    save = "INSERT OR REPLACE INTO cash_limits (user_id, currency, amount) VALUES (?1, ?2, ?3)"
+    await db.batch([(remove, (user, c)) if a is None else (save, (user, c, a)) for c, a in amounts.items()])
+
+
+async def refresh(db: Db, user: str, today: date) -> None:
+    """Store what is true today. An alert the user dismissed stays dismissed."""
+    found = check(await snapshots(db, user), today, await limits(db, user))
+    upsert = (
+        "INSERT INTO alerts (id, user_id, type, subject, date, account_id, figures, evidence, created_at)"
+        " VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ON CONFLICT DO UPDATE SET figures = excluded.figures,"
+        " evidence = excluded.evidence, state = iif(state = 'resolved', 'open', state)"
+    )
+    # Everything open is resolved first; what is still true opens again within the same batch.
+    await db.batch(
+        [("UPDATE alerts SET state = 'resolved' WHERE user_id = ?1 AND state = 'open'", (user,))]
+        + [
+            (
+                upsert,
+                (
+                    new_id(),
+                    user,
+                    a.type,
+                    a.subject,
+                    a.date,
+                    a.account_id or "",
+                    json.dumps(a.figures),
+                    json.dumps(a.evidence),
+                    now(),
+                ),
+            )
+            for a in found
+        ]
+    )
+    print(f"alerts checked: {len(found)} apply (user {user})")
+
+
+async def refresh_all(db: Db, today: date) -> None:
+    for row in await db.rows("SELECT DISTINCT user_id FROM accounts"):
+        await refresh(db, row["user_id"], today)
+
+
+async def current(db: Db, user: str, today: date) -> list[Row]:
+    """Open alerts that are not snoozed, newest first, each with the documents behind it."""
+    alerts = await db.rows(
+        "SELECT x.*, a.provider FROM alerts x LEFT JOIN accounts a ON a.id = x.account_id"
+        " WHERE x.user_id = ?1 AND x.state = 'open' AND x.snoozed_until <= ?2 ORDER BY x.created_at DESC, x.date DESC",
+        user,
+        today.isoformat(),
+    )
+    for alert in alerts:
+        alert["figures"] = json.loads(alert["figures"])
+        alert["documents"] = await db.rows(
+            "SELECT p.document_id, s.period_end FROM json_each(?2) e JOIN snapshots s ON s.id = e.value"
+            " JOIN proposals p ON p.id = s.proposal_id WHERE p.user_id = ?1 ORDER BY s.period_end",
+            user,
+            alert["evidence"],
+        )
+    return alerts
+
+
+async def dismiss(db: Db, user: str, alert_id: str) -> None:
+    sql = "UPDATE alerts SET state = 'dismissed', decided_at = ?3 WHERE id = ?1 AND user_id = ?2 AND state = 'open'"
+    await db.batch([(sql, (alert_id, user, now()))])
+
+
+async def snooze(db: Db, user: str, alert_id: str, until: date) -> None:
+    sql = "UPDATE alerts SET snoozed_until = ?3 WHERE id = ?1 AND user_id = ?2 AND state = 'open'"
+    await db.batch([(sql, (alert_id, user, until.isoformat()))])
