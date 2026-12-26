@@ -93,6 +93,7 @@ def aggregate(rows: list[dict]) -> dict:
     n = len(rows)
     flagged = [r["flagged"] for r in rows if "flagged" in r]
     flagged_correct = [r["flagged"] for r in rows if "flagged" in r and r["zero_errors"]]
+    undetected = [not r["flagged"] and not r["zero_errors"] for r in rows if "flagged" in r]
     pointers = [r["pointers"] for r in rows if "pointers" in r]
     pointed, printed = (sum(p[i] for p in pointers) for i in (0, 1))
     return {
@@ -107,4 +108,5 @@ def aggregate(rows: list[dict]) -> dict:
         "review_rate": sum(flagged) / len(flagged) if flagged else None,
         "false_flag_rate": sum(flagged_correct) / len(flagged_correct) if flagged_correct else None,
         "pointer_rate": pointed / printed if printed else None,
+        "undetected_rate": sum(undetected) / len(undetected) if undetected else None,  # wrong, but no flag
     }

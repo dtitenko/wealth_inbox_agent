@@ -5,6 +5,7 @@ import hashlib
 from opentelemetry import trace
 
 from wia.extract import baseline
+from wia.extract.hidden import has_hidden_text
 from wia.extract.locate import Box, locate, page_words
 from wia.extract.validate import validate
 from wia.schema import Extraction
@@ -35,7 +36,7 @@ def run(
                 pages = page_words(pdf_bytes)
                 boxes = [locate(s, pages) for s in pred.sources]
             with _tracer.start_as_current_span("validate"):
-                flags = validate(pred, boxes, pages)
+                flags = validate(pred, boxes, pages) + (["hidden_text"] if has_hidden_text(pdf_bytes) else [])
         else:
             pred = None
         # Only the check names: the full flags contain ISINs, which show what the user owns.

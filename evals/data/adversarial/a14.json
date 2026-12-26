@@ -1,0 +1,37 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "30640999",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 334.0,
+      "price": 31.45,
+      "value": 10504.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 238.0,
+      "price": 147.02,
+      "value": 34990.76,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 6.0,
+      "price": 152.58,
+      "value": 915.48,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 16581.09,
+  "fees": 3.39,
+  "total": 62991.63
+}

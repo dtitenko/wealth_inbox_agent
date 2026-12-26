@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "74889561",
+  "currency": "EUR",
+  "period_start": "2026-05-01",
+  "period_end": "2026-05-31",
+  "holdings": [
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 315.1384,
+      "price": 79.34,
+      "value": 25003.08,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 313.1075,
+      "price": 137.61,
+      "value": 43086.72,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0815Q22KQ6",
+      "name": "Stellar Euro Corporate Bond Fund",
+      "quantity": 394.1445,
+      "price": 37.35,
+      "value": 14721.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 85.0,
+      "price": 7.12,
+      "value": 605.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 315.0,
+      "price": 26.71,
+      "value": 8413.65,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 270.0,
+      "price": 285.25,
+      "value": 77017.5,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 12838.57,
+  "fees": 5.81,
+  "total": 181686.02
+}

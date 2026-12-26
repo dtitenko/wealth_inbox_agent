@@ -1,0 +1,85 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "77242954",
+  "currency": "EUR",
+  "period_start": "2025-07-01",
+  "period_end": "2025-07-31",
+  "holdings": [
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 275.8299,
+      "price": 309.94,
+      "value": 85490.72,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 297.0,
+      "price": 203.27,
+      "value": 60371.19,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 270.0,
+      "price": 397.94,
+      "value": 107443.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 173.7636,
+      "price": 95.19,
+      "value": 16540.56,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 225.0,
+      "price": 405.41,
+      "value": 91217.25,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 123.9118,
+      "price": 409.32,
+      "value": 50719.58,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 289.0,
+      "price": 151.14,
+      "value": 43679.46,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 156.0,
+      "price": 176.91,
+      "value": 27597.96,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 21.0,
+      "price": 395.89,
+      "value": 8313.69,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 17585.31,
+  "fees": 10.49,
+  "total": 508959.52
+}

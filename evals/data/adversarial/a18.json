@@ -1,0 +1,61 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "4792242",
+  "currency": "EUR",
+  "period_start": "2025-10-01",
+  "period_end": "2025-10-31",
+  "holdings": [
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 139.0,
+      "price": 112.0,
+      "value": 15568.0,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 110.0,
+      "price": 280.71,
+      "value": 30878.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 41.929,
+      "price": 279.16,
+      "value": 11704.9,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 302.0,
+      "price": 61.66,
+      "value": 18621.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 203.8167,
+      "price": 275.65,
+      "value": 56182.07,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 16.0,
+      "price": 170.66,
+      "value": 2730.56,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 4739.43,
+  "fees": 1.54,
+  "total": 140424.38
+}

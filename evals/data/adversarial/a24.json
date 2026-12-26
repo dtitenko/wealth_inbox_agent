@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "25805277",
+  "currency": "EUR",
+  "period_start": "2026-10-01",
+  "period_end": "2026-10-31",
+  "holdings": [
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 33.0,
+      "price": 69.53,
+      "value": 2294.49,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 45.0,
+      "price": 171.09,
+      "value": 7699.05,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 198.0,
+      "price": 169.59,
+      "value": 33578.82,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 62.0,
+      "price": 397.09,
+      "value": 24619.58,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 3042.05,
+  "fees": 1.62,
+  "total": 71233.99
+}

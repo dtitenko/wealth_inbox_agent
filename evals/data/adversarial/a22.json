@@ -1,0 +1,37 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "6202141",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 184.0,
+      "price": 102.46,
+      "value": 18852.64,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 110.0,
+      "price": 215.63,
+      "value": 23719.3,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 101.9741,
+      "price": 326.43,
+      "value": 33287.41,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 21943.04,
+  "fees": 0.0,
+  "total": 97802.39
+}

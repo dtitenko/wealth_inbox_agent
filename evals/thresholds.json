@@ -7,6 +7,10 @@
     "false_flag_rate": 0.1,
     "cost_eur_p50": 0.01
   },
+  "adversarial": {
+    "zero_error_rate": 0.8,
+    "undetected_rate": 0
+  },
   "mcp": {
     "correct": 0.95
   }

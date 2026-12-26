@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "98310420",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 295.0,
+      "price": 25.3,
+      "value": 7463.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL04PNX2T046",
+      "name": "Kestrel Semiconductors NV",
+      "quantity": 217.0,
+      "price": 105.41,
+      "value": 22873.97,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 309.0,
+      "price": 316.91,
+      "value": 97925.19,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 266.5106,
+      "price": 201.85,
+      "value": 53795.16,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 66.0,
+      "price": 447.53,
+      "value": 29536.98,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 224.0,
+      "price": 443.04,
+      "value": 99240.96,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 24765.63,
+  "fees": 4.18,
+  "total": 335601.39
+}

@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "77444608",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "NL0KL956WXY5",
+      "name": "Veluwe Mixfonds Neutraal",
+      "quantity": 190.5437,
+      "price": 225.69,
+      "value": 43003.81,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 261.0,
+      "price": 439.01,
+      "value": 114581.61,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 139.0,
+      "price": 230.71,
+      "value": 32068.69,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0X32PZJY00",
+      "name": "Silverline Payments Inc",
+      "quantity": 150.0,
+      "price": 308.15,
+      "value": 46222.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US05V4XYXWW9",
+      "name": "Granite Peak Mining Corp",
+      "quantity": 224.0,
+      "price": 256.92,
+      "value": 57550.08,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 224.0,
+      "price": 34.29,
+      "value": 7680.96,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 21637.54,
+  "fees": 5.75,
+  "total": 322745.19
+}
