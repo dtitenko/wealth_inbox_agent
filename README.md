@@ -10,7 +10,7 @@ Evals come first. This repo starts with the eval harness and a plain-prompt base
 | 2. Extraction pipeline | Done |
 | 3. Ingestion and reconciliation | Live, PDF only |
 | 4. MCP server | Live |
-| 5. Proactive agent: alerts on anything worth acting on | Started: adversarial set |
+| 5. Proactive agent: alerts on anything worth acting on | Started: adversarial set, alert set and rules. No alerts in the app yet |
 | 6. Hardening and write-up | Not started |
 
 ## Phase 1: eval harness
@@ -177,6 +177,31 @@ The check (`src/wia/extract/hidden.py`) renders each page and flags the document
 
 ```bash
 uv run python -m evals.run --extractor pipeline --model claude-haiku-5-5 --subset adversarial --name my-attacks
+```
+
+## Phase 5: alert rules
+
+50 short account histories, each labelled with the alerts that should fire on a given day (`evals/data/alerts/histories.json`). There are 23 expected alerts, and 29 histories where nothing should fire. Most are near misses: exactly at a limit, a corrected statement, a closed account, a gap in the past. Every history goes through the real ledger. An alert counts only if its type, account or currency, and date are all right.
+
+| Alert | Fires when |
+| --- | --- |
+| Missing statement | A monthly statement is more than 14 days late |
+| Idle cash | An account's cash is above the user's limit in every balance for 60 days or more |
+| Cost rise | Fees are at least 5.00 and 50% above the average of the last three statements |
+| Currency move | The printed rate of a currency the user holds moved more than 3% in a month |
+
+The rules are plain code (`app/src/alerts.py`), compared with a prompt that contains the same rules in words (`RULES` in `evals/alerts_run.py`), medium effort:
+
+| Decided by | Precision | Recall | € / history p50 | Latency p95 |
+| --- | --- | --- | --- | --- |
+| **Rules in code** | **100%** | **100%** | **€0** | **no model call** |
+| Claude Haiku 5.5 (two runs) | 100% | 100% | €0.0003 | 3.6 s |
+| Claude Opus 5.6 (one run) | 96% | 100% | €0.0062 | 2.2 s |
+
+Haiku can apply the rules when they are written out, so code is not more accurate here. It was chosen because it gives the same answer every time, costs nothing and returns its evidence: the figures and the snapshots they come from. The tests require all 50 histories to match on every push. To see whether the set would notice a mistake, 20 faults were put into the rules one at a time, such as a limit moved by a day or a cent; each one broke at least one history. The labels and the rules have the same author, so the set shows that the rules are applied correctly, not that users will find the alerts useful.
+
+```bash
+uv run python -m evals.alerts_run --model claude-haiku-5-5 --name my-alerts
 ```
 
 ## CI

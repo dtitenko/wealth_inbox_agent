@@ -1,0 +1,26 @@
+{
+  "n": 50,
+  "precision": 0.9583,
+  "recall": 1.0,
+  "histories_correct": 0.98,
+  "by_type": {
+    "missing_statement": {
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    "idle_cash": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "cost_rise": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "currency_move": {
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "cost_eur_p50": 0.006174000000000001,
+  "latency_s_p95": 2.156
+}
