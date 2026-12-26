@@ -1,0 +1,85 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "4501823",
+  "currency": "EUR",
+  "period_start": "2025-08-01",
+  "period_end": "2025-08-31",
+  "holdings": [
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 166.0,
+      "price": 430.99,
+      "value": 71544.34,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 261.7138,
+      "price": 233.1,
+      "value": 61005.49,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 331.0,
+      "price": 68.09,
+      "value": 22537.79,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 355.4638,
+      "price": 417.95,
+      "value": 148566.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 382.0,
+      "price": 142.61,
+      "value": 54477.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 167.0,
+      "price": 137.49,
+      "value": 22960.83,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 263.0,
+      "price": 212.85,
+      "value": 55979.55,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 190.0,
+      "price": 72.92,
+      "value": 13854.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 302.0,
+      "price": 177.74,
+      "value": 53677.48,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 17087.28,
+  "fees": 0.0,
+  "total": 521690.68
+}

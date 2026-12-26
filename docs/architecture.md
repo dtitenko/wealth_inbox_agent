@@ -60,7 +60,7 @@ The checks cover ISIN checksums, duplicate or missing holdings, quantity × pric
 **Known limits**
 
 - Validation is weakest on scans, where a quote cannot be compared with the page: 75.0% of injected faults are caught, against 95.3% overall.
-- Checks prove that values are consistent and printed, not that they are honest. Hidden text with a coherent set of fake figures could pass, because the text layer includes text a reader cannot see. The planned adversarial set needs to cover this.
+- Checks prove that values are consistent and printed, not that they are honest. Hidden text can pass, because the text layer includes text a reader cannot see. In the adversarial set, a white holding with a matching total changed the figures in 7 of 9 attempts, without a flag.
 - Only PDFs from DEGIRO and ING are supported. The PRD also asks for CSV, XLSX, email bodies and pension statements.
 
 ## Hosting on Cloudflare
@@ -164,7 +164,7 @@ Traces carry only the names of failed checks. The full flags contain ISINs, whic
 
 - **Tracing:** each document is one OpenTelemetry trace with the model call, `locate` and `validate`, plus the document hash and the names of failed checks. It is off unless the Langfuse keys are set.
 - **Monitoring:** Cloudflare exports the logs of the app and the MCP server to Grafana Cloud. Grafana queries Cloudflare's analytics API for requests, CPU and memory. The dashboard and the alerts are in `infra/`; those about jobs and tool calls match the text of the log lines.
-- **Evals:** `evals/run.py` calls the same `pipeline.run` as production. Each pull request runs the 20-document smoke set against `evals/thresholds.json`. `evals/faults.py` measures how many injected errors validation catches. `evals/mcp_run.py` asks 40 questions through the real MCP server, also on each pull request.
+- **Evals:** `evals/run.py` calls the same `pipeline.run` as production. Each pull request runs the 20-document smoke set and the 30-document adversarial set against `evals/thresholds.json`. `evals/faults.py` measures how many injected errors validation catches. `evals/mcp_run.py` asks 40 questions through the real MCP server, also on each pull request.
 
 ## Decisions
 

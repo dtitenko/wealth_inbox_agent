@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "68101956",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 157.0,
+      "price": 248.3,
+      "value": 38983.1,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 185.0,
+      "price": 75.7,
+      "value": 14004.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 262.0,
+      "price": 135.14,
+      "value": 35406.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 153.0,
+      "price": 89.93,
+      "value": 13759.29,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 192.2827,
+      "price": 154.76,
+      "value": 29757.67,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE03GVQYXYS4",
+      "name": "Ostrava Rail AG",
+      "quantity": 105.0,
+      "price": 444.21,
+      "value": 46642.05,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 13723.94,
+  "fees": 0.0,
+  "total": 192277.23
+}

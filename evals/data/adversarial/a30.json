@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "7821590",
+  "currency": "EUR",
+  "period_start": "2026-01-01",
+  "period_end": "2026-01-31",
+  "holdings": [
+    {
+      "isin": "NL050CGHSF49",
+      "name": "Atlas Pensioen Lifecycle 2055",
+      "quantity": 154.0429,
+      "price": 266.94,
+      "value": 41120.21,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB0L5ZW2VW82",
+      "name": "Wexford Retail plc",
+      "quantity": 363.0,
+      "price": 449.94,
+      "value": 163328.22,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 203.0,
+      "price": 314.98,
+      "value": 63940.94,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 38.0,
+      "price": 307.1,
+      "value": 11669.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 183.0,
+      "price": 131.2,
+      "value": 24009.6,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 8689.9,
+  "fees": 11.54,
+  "total": 312758.67
+}

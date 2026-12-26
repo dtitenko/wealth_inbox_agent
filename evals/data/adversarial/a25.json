@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "1539796",
+  "currency": "EUR",
+  "period_start": "2025-09-01",
+  "period_end": "2025-09-30",
+  "holdings": [
+    {
+      "isin": "NL0YP36R38S2",
+      "name": "Polder Energy NV",
+      "quantity": 15.0,
+      "price": 230.3,
+      "value": 3454.5,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU0QLP7KM1T7",
+      "name": "Lumen Global Index Fund",
+      "quantity": 110.1723,
+      "price": 187.06,
+      "value": 20608.83,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 45.0,
+      "price": 38.49,
+      "value": 1732.05,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 392.0,
+      "price": 67.54,
+      "value": 26475.68,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 391.3987,
+      "price": 277.32,
+      "value": 108542.69,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 24745.98,
+  "fees": 5.03,
+  "total": 185559.73
+}

@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL76 INGB 0359408941",
+  "currency": "EUR",
+  "period_start": "2026-02-01",
+  "period_end": "2026-02-28",
+  "holdings": [],
+  "cash": 8601.29,
+  "fees": 4.21,
+  "total": 8601.29
+}

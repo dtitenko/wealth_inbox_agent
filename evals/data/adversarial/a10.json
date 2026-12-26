@@ -1,0 +1,53 @@
+{
+  "provider": "ing",
+  "doc_type": "broker_statement",
+  "account_id": "5139470",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 70.0,
+      "price": 62.96,
+      "value": 4407.2,
+      "currency": "EUR"
+    },
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 299.0,
+      "price": 214.47,
+      "value": 64126.53,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0J7RTSXC77",
+      "name": "Tulipa Logistics NV",
+      "quantity": 90.0,
+      "price": 336.32,
+      "value": 30268.8,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 13.0,
+      "price": 279.57,
+      "value": 3634.41,
+      "currency": "EUR"
+    },
+    {
+      "isin": "NL0TGY94WDK9",
+      "name": "Zeeland Duurzaam Aandelenfonds",
+      "quantity": 139.552,
+      "price": 124.26,
+      "value": 17340.73,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 19930.23,
+  "fees": 2.83,
+  "total": 139707.9
+}

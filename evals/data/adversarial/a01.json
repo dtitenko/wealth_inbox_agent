@@ -1,0 +1,12 @@
+{
+  "provider": "ing",
+  "doc_type": "bank_statement",
+  "account_id": "NL81 INGB 0172587210",
+  "currency": "EUR",
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "holdings": [],
+  "cash": 350.42,
+  "fees": 3.96,
+  "total": 350.42
+}

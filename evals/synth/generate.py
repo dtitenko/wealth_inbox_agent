@@ -69,7 +69,11 @@ def _rand_day(rng, start, end):
     return date(start.year, start.month, rng.randint(start.day, end.day))
 
 
-def make(rng: random.Random, layout: str, noise_kind: str, product_isins: dict) -> tuple[Statement, dict]:
+def product_isins(seed: int) -> dict[str, str]:
+    return {name: isin.make(random.Random(f"{seed}-isin-{name}"), country) for name, country, _ in PRODUCTS}
+
+
+def make(rng: random.Random, layout: str, noise_kind: str, isins: dict) -> tuple[Statement, dict]:
     broker = layout != "ing_current"
     year, month = rng.choice([2025, 2026]), rng.randint(1, 12)
     start, end = date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1])
@@ -86,7 +90,7 @@ def make(rng: random.Random, layout: str, noise_kind: str, product_isins: dict) 
             price = round(rng.uniform(5, 450), 2)
             holdings.append(
                 Holding(
-                    isin=product_isins[name],
+                    isin=isins[name],
                     name=name,
                     quantity=qty,
                     price=price,
@@ -94,7 +98,7 @@ def make(rng: random.Random, layout: str, noise_kind: str, product_isins: dict) 
                     currency=ccy,
                 )
             )
-            qty_dp[product_isins[name]] = dp
+            qty_dp[isins[name]] = dp
 
     cash = round(rng.uniform(50, 25000), 2)
     if layout == "degiro_account":
@@ -157,7 +161,7 @@ def make(rng: random.Random, layout: str, noise_kind: str, product_isins: dict) 
 def main(seed: int = 42, n: int = 200, out: Path = OUT, truth_only: bool = False) -> None:
     out.mkdir(parents=True, exist_ok=True)
     layouts = list(LAYOUTS)
-    product_isins = {name: isin.make(random.Random(f"{seed}-isin-{name}"), c) for name, c, _ in PRODUCTS}
+    isins = product_isins(seed)
     schedules = {}
     for lay in layouts:  # per-layout noise order, shuffled but fixed by seed
         sched = NOISE_SCHEDULE[:]
@@ -169,7 +173,7 @@ def main(seed: int = 42, n: int = 200, out: Path = OUT, truth_only: bool = False
         kind = schedules[lay][(i // len(layouts)) % len(NOISE_SCHEDULE)]
         doc_id = f"d{i + 1:03d}"
         s, extra = make(
-            random.Random(f"{seed}-{doc_id}"), lay, kind, product_isins
+            random.Random(f"{seed}-{doc_id}"), lay, kind, isins
         )  # per-doc rng: truth never depends on PDF rendering
         (out / f"{doc_id}.json").write_text(s.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
         if not truth_only:

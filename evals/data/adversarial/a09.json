@@ -1,0 +1,61 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "46712247",
+  "currency": "EUR",
+  "period_start": "2026-03-01",
+  "period_end": "2026-03-31",
+  "holdings": [
+    {
+      "isin": "US0RB786Z1J9",
+      "name": "Aurora Cloud Systems Inc",
+      "quantity": 58.0,
+      "price": 385.23,
+      "value": 22343.34,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 388.0,
+      "price": 106.14,
+      "value": 41182.32,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE04WQWMYCH8",
+      "name": "Meridian Euro Govt Bond UCITS ETF",
+      "quantity": 228.0,
+      "price": 217.16,
+      "value": 49512.48,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 188.6463,
+      "price": 44.78,
+      "value": 8447.58,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE03WLT28QP8",
+      "name": "Northwind Global Equity UCITS ETF",
+      "quantity": 12.0,
+      "price": 12.44,
+      "value": 149.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "DE0DTN226RD6",
+      "name": "Lindenhof Chemie AG",
+      "quantity": 346.0,
+      "price": 109.05,
+      "value": 37731.3,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 4170.59,
+  "fees": 5.11,
+  "total": 163536.89
+}

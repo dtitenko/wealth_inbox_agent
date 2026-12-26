@@ -1,0 +1,45 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "23525502",
+  "currency": "EUR",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-31",
+  "holdings": [
+    {
+      "isin": "NL0WKWZ7V6K9",
+      "name": "Rijnmond Bank Holding NV",
+      "quantity": 98.0,
+      "price": 53.49,
+      "value": 5242.02,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 9.0,
+      "price": 223.34,
+      "value": 2010.06,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0YTP2N3TT2",
+      "name": "Alder World Small Cap ETF",
+      "quantity": 312.0,
+      "price": 178.19,
+      "value": 55595.28,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU09HFR5Y4T5",
+      "name": "Harbourline Euro Stoxx Tracker",
+      "quantity": 196.0,
+      "price": 396.28,
+      "value": 77670.88,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 13453.96,
+  "fees": 2.27,
+  "total": 153972.2
+}

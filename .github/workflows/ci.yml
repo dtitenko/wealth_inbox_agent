@@ -140,6 +140,7 @@ jobs:
       matrix:
         include:
           - { set: smoke, command: evals.run --extractor pipeline --subset smoke }
+          - { set: adversarial, command: evals.run --extractor pipeline --subset adversarial }
           - { set: mcp, command: evals.mcp_run }
     steps:
       - uses: actions/checkout@v4

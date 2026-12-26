@@ -1,0 +1,53 @@
+{
+  "provider": "degiro",
+  "doc_type": "broker_statement",
+  "account_id": "60217145",
+  "currency": "EUR",
+  "period_start": "2026-08-01",
+  "period_end": "2026-08-31",
+  "holdings": [
+    {
+      "isin": "US0VGZ1W7ZM5",
+      "name": "Pinecrest Medical Corp",
+      "quantity": 96.0,
+      "price": 272.72,
+      "value": 26181.12,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0L43KQDYP2",
+      "name": "Cobalt S&P-style 500 Tracker",
+      "quantity": 89.0,
+      "price": 387.59,
+      "value": 34495.51,
+      "currency": "EUR"
+    },
+    {
+      "isin": "LU00SV1D0334",
+      "name": "Fjord Nordic Equity Fund",
+      "quantity": 338.5336,
+      "price": 249.97,
+      "value": 84623.24,
+      "currency": "EUR"
+    },
+    {
+      "isin": "GB045H76GKS3",
+      "name": "Thamesbank Insurance plc",
+      "quantity": 276.0,
+      "price": 73.92,
+      "value": 20401.92,
+      "currency": "EUR"
+    },
+    {
+      "isin": "IE0Y6MH5KV36",
+      "name": "Brightwater Emerging Markets ETF",
+      "quantity": 251.0,
+      "price": 187.05,
+      "value": 46949.55,
+      "currency": "EUR"
+    }
+  ],
+  "cash": 2943.25,
+  "fees": 8.02,
+  "total": 215594.59
+}
