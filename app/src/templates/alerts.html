@@ -22,7 +22,7 @@
   {% for currency, amount in limits.items() %}
   <p><label>{{ currency }} <input name="{{ currency }}" type="number" min="0" step="0.01" value="{{ amount }}"></label></p>
   {% endfor %}
-  <button>Save</button>
+  <button class="primary">Save</button>
 </form>
 {% else %}
 <p>You can set a limit once a statement is approved.</p>

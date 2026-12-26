@@ -376,3 +376,26 @@ def totals(snapshots: list[Row]) -> dict[str, int | None]:
         known = out.get(s["currency"], 0)
         out[s["currency"]] = None if known is None or s["total"] is None else known + s["total"]
     return out
+
+
+def allocation(snapshots: list[Row], currency: str) -> list[tuple[str, int]] | None:
+    """What the accounts in one currency hold, in cents: positions from large to small, then cash.
+
+    Other currencies are converted at the rates printed on the same statement. None if a rate is missing or a part is
+    negative, because such parts are not shares of a whole.
+    """
+    names: dict[str, str] = {}
+    amounts: dict[str, int] = {}
+    cash = 0
+    for s in snapshots:
+        if s["currency"] != currency:
+            continue
+        rates = {r["currency"]: Decimal(r["rate"]) for r in json.loads(s["fx_rates"])} | {currency: Decimal(1)}
+        cash += s["cash"]
+        for (key, held_in), h in positions(s).items():
+            if held_in not in rates:
+                return None
+            names[key] = h["name"]
+            amounts[key] = amounts.get(key, 0) + cents(h["value"] * rates[held_in])
+    parts = sorted(((names[k], v) for k, v in amounts.items()), key=lambda p: -p[1]) + [("Cash", cash)]
+    return None if any(v < 0 for _, v in parts) else [p for p in parts if p[1]]
