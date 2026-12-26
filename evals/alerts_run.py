@@ -1,4 +1,4 @@
-"""Score alerts against 50 labelled account histories. For now a plain prompt decides; rules in code come next.
+"""Score alerts against 50 labelled account histories. Here a prompt decides; the app uses app/src/alerts.py.
 
     python -m evals.alerts_run --model claude-haiku-5-5 --name alerts-baseline-haiku
 
@@ -26,7 +26,7 @@ from wia.extract.baseline import Effort
 
 HISTORIES = Path(__file__).resolve().parent / "data" / "alerts" / "histories.json"
 
-# The labels follow these rules.
+# The labels follow these rules, and app/src/alerts.py implements them.
 RULES = """\
 missing_statement: a monthly statement is late. Only for an account with at least 3 statements, a median of 25 to 35 \
 days between their end dates, and a latest total that is not zero. The next statement is due at the end of the month \

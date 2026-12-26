@@ -2,7 +2,7 @@
 
 Status: 25 December 2026. Requirements and technology choices are in [PRD.md](../PRD.md); measured results are in [README.md](../README.md). This document covers how the parts fit together and what is still undecided.
 
-**Built:** ingestion, extraction, review, the ledger, the MCP server and the eval harness. **Not built:** the proactive agent. Items marked *proposed* are suggestions, not agreed decisions.
+**Built:** ingestion, extraction, review, the ledger, the MCP server, the alert rules and the eval harness. **Not built:** the rest of the proactive agent, so nothing runs the rules yet. Items marked *proposed* are suggestions, not agreed decisions.
 
 ## System overview
 
@@ -144,7 +144,7 @@ Every document waits for approval, flagged or not. Flags decide what the reviewe
 ## Ledger readers
 
 - **MCP server (built):** four read tools, plus `propose_entry`, which creates a proposal that the user reviews like any statement. It is a Worker of its own, because the app has no memory left for it. Cloudflare Access does the OAuth sign-in and passes on a signed token. The user comes from that token, never from a tool argument. Assistants see the last 4 characters of an account number.
-- **Proactive agent (planned):** runs daily and after each approval. *Proposed:* rules in code decide whether an alert fires, and the model only writes the wording. That makes precision and recall testable without a judge model. Alerts never change the ledger.
+- **Proactive agent (planned):** runs daily and after each approval. Rules in code (`app/src/alerts.py`, built) decide whether an alert fires, so precision and recall are tested without a judge model. *Proposed:* the model only writes the wording. Alerts never change the ledger.
 
 ## Trust boundaries
 
